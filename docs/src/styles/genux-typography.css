@@ -1,0 +1,144 @@
+.genux-demo .genux-typography {
+  overflow-wrap: anywhere;
+  font-weight: var(--font-weight-body, 400);
+}
+.genux-demo p.genux-typography,
+.genux-demo .genux-typography-copy,
+.genux-demo .genux-typography-edit {
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  color: var(--ink);
+  margin: 0;
+}
+.genux-demo .genux-typography :is(code, kbd) {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: max(14px, var(--font-size-code, var(--text)));
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.genux-demo .genux-typography.ant-typography-secondary {
+  color: var(--muted);
+}
+.genux-demo .genux-typography strong {
+  font-weight: max(var(--font-weight-body, 400), var(--font-weight-strong, 600));
+}
+.genux-demo a.genux-typography:not([aria-disabled='true']) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.genux-demo a.genux-typography[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+/* Constrain each level to the provider's heading and body roles in the published docs profile. */
+.genux-demo[data-genux-appearance='docs'] .genux-typography {
+  --type-body: var(--font-size-body, var(--text));
+  --type-section: max(var(--type-body), var(--text-section));
+  --type-subsection: clamp(var(--type-body), var(--text-subsection), var(--type-section));
+  --type-minor: clamp(var(--type-body), var(--text-large), var(--type-subsection));
+  font-size: var(--type-body);
+  line-height: var(--line-height);
+}
+.genux-demo[data-genux-appearance='docs'] :is(h1, [data-heading-sample='1']).genux-typography {
+  font-size: max(var(--type-section), var(--text-title));
+  line-height: 1.25;
+}
+.genux-demo[data-genux-appearance='docs'] :is(h2, [data-heading-sample='2']).genux-typography {
+  font-size: var(--type-section);
+  line-height: 1.3;
+}
+.genux-demo[data-genux-appearance='docs'] :is(h3, [data-heading-sample='3']).genux-typography {
+  font-size: var(--type-subsection);
+  line-height: 1.4;
+}
+.genux-demo[data-genux-appearance='docs'] :is(h4, [data-heading-sample='4']).genux-typography {
+  font-size: var(--type-minor);
+  line-height: 1.5;
+}
+.genux-demo[data-genux-appearance='docs'] :is(h5, [data-heading-sample='5']).genux-typography {
+  font-weight: max(var(--font-weight-body, 400), var(--font-weight-strong, 600));
+}
+.genux-demo .genux-typography-disclosure p {
+  position: relative;
+  overflow: hidden;
+}
+.genux-demo .genux-typography-measure {
+  position: absolute;
+  visibility: hidden;
+  inset-inline: 0;
+  top: 0;
+  pointer-events: none;
+  user-select: none;
+}
+.genux-demo .genux-typography-clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.genux-demo .genux-typography-file {
+  display: flex;
+}
+.genux-demo .genux-typography-file span:first-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.genux-demo .genux-typography-file span:last-child {
+  flex-shrink: 0;
+  max-width: 50%;
+}
+.genux-demo
+  :is(
+    .genux-typography-copy,
+    .genux-typography-edit,
+    .genux-typography-stack,
+    .genux-typography-disclosure
+  ) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-typography-disclosure > button {
+  justify-self: start;
+}
+.genux-demo .genux-typography-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.genux-demo .genux-typography-row > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.genux-demo .genux-typography-stack {
+  max-width: 640px;
+  margin-inline: auto;
+  gap: var(--space-md);
+}
+.genux-demo .genux-typography-stack :is(h1, h2, h3, h4, h5).genux-typography {
+  margin: 0;
+}
+.genux-demo .genux-typography-sample {
+  display: grid;
+  grid-template-columns: minmax(48px, auto) minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-md);
+}
+.genux-demo .genux-typography-sample > span:first-child,
+.genux-demo .genux-typography-edit > span:first-child,
+.genux-demo .genux-typography-copy > span:first-child {
+  color: var(--muted);
+}
+.genux-demo .genux-typography-copy code {
+  user-select: all;
+}
+.genux-demo .genux-typography-stack > .genux-typography-disclosure {
+  max-width: 360px;
+}
+.genux-demo .genux-typography-stack > .genux-typography-disclosure + .genux-typography-disclosure {
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--line);
+}

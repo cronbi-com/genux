@@ -75,6 +75,8 @@ export { default as GenUXBadge } from '../../../docs/src/react/GenUXBadge';
 export * from '../../../docs/src/react/GenUXPill';
 export { default as GenUXPill } from '../../../docs/src/react/GenUXPill';
 export { usePillColor } from '../../../docs/src/react/GenUXPillColors';
+export * from '../../../docs/src/react/GenUXTypography';
+export { default as GenUXTypography } from '../../../docs/src/react/GenUXTypography';
 export * from '../../../docs/src/react/GenUXAvatar';
 export { default as GenUXAvatar } from '../../../docs/src/react/GenUXAvatar';
 export * from '../../../docs/src/react/GenUXAvatarGroup';
