@@ -54,6 +54,11 @@ import Area, * as AreaPage from './components/Area';
 import Bar, * as BarPage from './components/Bar';
 import DualAxes, * as DualAxesPage from './components/DualAxes';
 import Tiny, * as TinyPage from './components/Tiny';
+import Scatter, * as ScatterPage from './components/Scatter';
+import Histogram, * as HistogramPage from './components/Histogram';
+import Stock, * as StockPage from './components/Stock';
+import Box, * as BoxPage from './components/Box';
+import Violin, * as ViolinPage from './components/Violin';
 import Chart, * as ChartPage from './components/Chart';
 import Listy, * as ListyPage from './components/Listy';
 import Badge, * as BadgePage from './components/Badge';
@@ -387,6 +392,36 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: TinyPage.title,
     description: TinyPage.description,
     sourcePath: 'docs/src/templates/components/Tiny.tsx',
+  },
+  scatter: {
+    Template: Scatter,
+    title: ScatterPage.title,
+    description: ScatterPage.description,
+    sourcePath: 'docs/src/templates/components/Scatter.tsx',
+  },
+  histogram: {
+    Template: Histogram,
+    title: HistogramPage.title,
+    description: HistogramPage.description,
+    sourcePath: 'docs/src/templates/components/Histogram.tsx',
+  },
+  stock: {
+    Template: Stock,
+    title: StockPage.title,
+    description: StockPage.description,
+    sourcePath: 'docs/src/templates/components/Stock.tsx',
+  },
+  box: {
+    Template: Box,
+    title: BoxPage.title,
+    description: BoxPage.description,
+    sourcePath: 'docs/src/templates/components/Box.tsx',
+  },
+  violin: {
+    Template: Violin,
+    title: ViolinPage.title,
+    description: ViolinPage.description,
+    sourcePath: 'docs/src/templates/components/Violin.tsx',
   },
   chart: {
     Template: Chart,

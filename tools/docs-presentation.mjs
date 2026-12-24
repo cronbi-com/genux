@@ -201,6 +201,11 @@ const nativeReferences = new Map([
   ['bar', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/rect'],
   ['dual-axes', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg'],
   ['tiny', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg'],
+  ['scatter', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/circle'],
+  ['histogram', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/rect'],
+  ['stock', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg'],
+  ['box', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/rect'],
+  ['violin', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path'],
   ['carousel', 'https://www.w3.org/WAI/ARIA/apg/patterns/carousel/'],
 ]);
 

@@ -75,6 +75,11 @@ import AreaDemo from '../../react/AreaDemo';
 import BarDemo from '../../react/BarDemo';
 import DualAxesDemo from '../../react/DualAxesDemo';
 import TinyDemo from '../../react/TinyDemo';
+import ScatterDemo from '../../react/ScatterDemo';
+import HistogramDemo from '../../react/HistogramDemo';
+import StockDemo from '../../react/StockDemo';
+import BoxDemo from '../../react/BoxDemo';
+import ViolinDemo from '../../react/ViolinDemo';
 import ChartDemo from '../../react/ChartDemo';
 import ListyDemo from '../../react/ListyDemo';
 import BadgeDemo from '../../react/BadgeDemo';
@@ -133,6 +138,7 @@ import uploadStyles from '../../styles/genux-upload.css?url';
 import richMenuStyles from '../../styles/genux-rich-menu.css?url';
 import lineStyles from '../../styles/genux-line.css?url';
 import chartVariantsStyles from '../../styles/genux-chart-variants.css?url';
+import statisticsStyles from '../../styles/genux-statistics.css?url';
 import chartStyles from '../../styles/genux-chart.css?url';
 import listyStyles from '../../styles/genux-listy.css?url';
 import badgeStyles from '../../styles/genux-badge.css?url';
@@ -200,6 +206,11 @@ const demos = {
   bar: BarDemo,
   'dual-axes': DualAxesDemo,
   tiny: TinyDemo,
+  scatter: ScatterDemo,
+  histogram: HistogramDemo,
+  stock: StockDemo,
+  box: BoxDemo,
+  violin: ViolinDemo,
   chart: ChartDemo,
   listy: ListyDemo,
   badge: BadgeDemo,
@@ -263,6 +274,7 @@ const stylesheetUrls: Record<string, string> = {
   'genux-rich-menu.css': richMenuStyles,
   'genux-line.css': lineStyles,
   'genux-chart-variants.css': chartVariantsStyles,
+  'genux-statistics.css': statisticsStyles,
   'genux-chart.css': chartStyles,
   'genux-badge.css': badgeStyles,
   'genux-fab.css': fabStyles,
@@ -415,6 +427,11 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'bar' && <BarDemo documentation client:load />}
             {component.slug === 'dual-axes' && <DualAxesDemo documentation client:load />}
             {component.slug === 'tiny' && <TinyDemo documentation client:load />}
+            {component.slug === 'scatter' && <ScatterDemo documentation client:load />}
+            {component.slug === 'histogram' && <HistogramDemo documentation client:load />}
+            {component.slug === 'stock' && <StockDemo documentation client:load />}
+            {component.slug === 'box' && <BoxDemo documentation client:load />}
+            {component.slug === 'violin' && <ViolinDemo documentation client:load />}
             {component.slug === 'chart' && <ChartDemo documentation client:load />}
             {component.slug === 'listy' && <ListyDemo documentation client:load />}
             {component.slug === 'badge' && <BadgeDemo documentation client:load />}

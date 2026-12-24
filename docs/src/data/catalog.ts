@@ -7,6 +7,11 @@ import { areaComponent } from './catalog-area';
 import { barComponent } from './catalog-bar';
 import { dualAxesComponent } from './catalog-dual-axes';
 import { tinyComponent } from './catalog-tiny';
+import { scatterComponent } from './catalog-scatter';
+import { histogramComponent } from './catalog-histogram';
+import { stockComponent } from './catalog-stock';
+import { boxComponent } from './catalog-box';
+import { violinComponent } from './catalog-violin';
 import { timelineComponent } from './catalog-timeline';
 import { calendarComponent } from './catalog-calendar';
 import { masonryComponent } from './catalog-masonry';
@@ -3713,6 +3718,11 @@ export default function PeerCards() {
   barComponent,
   dualAxesComponent,
   tinyComponent,
+  scatterComponent,
+  histogramComponent,
+  stockComponent,
+  boxComponent,
+  violinComponent,
   ...listyComponents,
   ...badgeComponents,
   ...fabComponents,
