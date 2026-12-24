@@ -1,3 +1,4 @@
+import exampleOptions from './example-options.json';
 import splitterRefresh from './splitter-refresh.json';
 import breadcrumbRefresh from './breadcrumb-refresh.json';
 import paginationRefresh from './pagination-refresh.json';
@@ -84,6 +85,7 @@ import adaptive from './adaptive.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
+  ...exampleOptions,
   ...fabDocs,
   ...fabApi,
   ...fab,
