@@ -5,7 +5,7 @@ import { writeFile, unlink } from 'node:fs/promises';
 import { mountPattern } from './harness.mjs';
 
 // One behavior contract for the Ant Design additions: Layout, Menu, Tabs, Grid, Flex, Space, Affix
-// and Anchor. Rendered geometry and paint belong to the browser checks, not to jsdom.
+// and Anchor, plus the Ant Design X set: XProvider, Welcome, Prompts and Think. Rendered geometry and paint belong to the browser checks, not to jsdom.
 async function mount(t, source) {
   const file = `docs/tests/.component-additions-${randomUUID()}.tsx`;
   await writeFile(
@@ -129,4 +129,35 @@ test('Grid, Flex, Space, Affix and Anchor keep source order, group names and lin
   const leave = new h.window.MouseEvent('click', { bubbles: true, cancelable: true });
   await h.act(() => links[3].dispatchEvent(leave));
   assert.equal(leave.defaultPrevented, false, 'an address outside the page opens as usual');
+});
+
+test('XProvider words, Welcome, Prompts and Think work with named native buttons', async t => {
+  const h = await mount(
+    t,
+    `import GenUXXProvider,{useGenUXXText} from '../src/react/GenUXXProvider';import GenUXWelcome from '../src/react/GenUXWelcome';import GenUXPrompts from '../src/react/GenUXPrompts';import GenUXThink from '../src/react/GenUXThink';
+    function Words(){return <output data-words>{useGenUXXText('Conversations').create+'|'+useGenUXXText('Sender').stopLoading}</output>}
+    export default function Demo(){const[log,setLog]=useState([]);const add=v=>setLog(l=>[...l,v]);return <GenUXProvider appearance="docs"><GenUXXProvider messages={{Conversations:{create:'New question'}}}><Words/><GenUXWelcome title="Good morning" description="Ask about your orders."/><GenUXPrompts label="Suggestions" onSelect={p=>add(p.key)} items={[{key:'late',label:'Late orders'},{key:'team',label:'Team',items:[{key:'plan',label:'Plan the week',description:'Monday to Friday'},{key:'off',label:'Payroll',disabled:true}]}]}/><GenUXThink title="Checked two lists" onExpandedChange={v=>add('open='+v)}>Compared the dates.</GenUXThink></GenUXXProvider><output data-log>{log.join()}</output></GenUXProvider>}`,
+  );
+  const log = () => text(h.document.querySelector('[data-log]'));
+  const button = name =>
+    [...h.document.querySelectorAll('button')].find(node => text(node).startsWith(name));
+  assert.equal(text(h.document.querySelector('[data-words]')), 'New question|Stop loading');
+  assert.equal(text(h.document.querySelector('h4')), 'Good morning');
+  const group = h.document.querySelector('[role="group"][aria-label="Suggestions"]');
+  assert.equal(group.querySelectorAll('button').length, 3);
+  const team = button('Plan the week').closest('[role="group"]');
+  assert.equal(text(h.document.getElementById(team.getAttribute('aria-labelledby'))), 'Team');
+  await h.click(button('Late orders'));
+  await h.click(button('Plan the week'));
+  await h.click(button('Payroll'));
+  assert.equal(log(), 'late,plan', 'each press reports once and a disabled one never does');
+  const toggle = button('Checked two lists');
+  assert.equal(toggle.getAttribute('aria-expanded'), 'false');
+  toggle.focus();
+  await h.click(toggle);
+  assert.equal(log(), 'late,plan,open=true', 'one press opens the steps once');
+  assert.equal(toggle.getAttribute('aria-expanded'), 'true');
+  const steps = h.document.getElementById(toggle.getAttribute('aria-controls'));
+  assert.equal(text(steps), 'Compared the dates.');
+  assert.ok(h.document.activeElement === toggle, 'focus stays on the toggle');
 });
