@@ -26,3 +26,7 @@ export {
   default as GenUXSurface,
   genuxComponentNames,
 } from '../../../docs/src/react/genux/GenUXSurface';
+
+// Conversation parts on Ant Design X; GenUXXProvider shares the theme and the language.
+export * from '../../../docs/src/react/GenUXXProvider';
+export { default as GenUXXProvider } from '../../../docs/src/react/GenUXXProvider';

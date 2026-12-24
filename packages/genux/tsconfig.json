@@ -27,7 +27,8 @@
     "src/**/*.tsx",
     "../../docs/src/adaptive/spatial.ts",
     "../../docs/src/adaptive/pointer.ts",
-    "../../docs/src/adaptive/webos.ts"
+    "../../docs/src/adaptive/webos.ts",
+    "../../docs/src/ant-design-x.d.ts"
   ],
   "exclude": ["dist"]
 }

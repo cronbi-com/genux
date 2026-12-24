@@ -1,5 +1,5 @@
 {
   "extends": "./tsconfig.json",
-  "include": [".checks/*.tsx"],
+  "include": [".checks/*.tsx", "src/ant-design-x.d.ts"],
   "exclude": ["dist"]
 }
