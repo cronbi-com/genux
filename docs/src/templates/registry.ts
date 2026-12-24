@@ -55,6 +55,7 @@ import Welcome, * as WelcomePage from './components/Welcome';
 import Prompts, * as PromptsPage from './components/Prompts';
 import Think, * as ThinkPage from './components/Think';
 import FlowGraph, * as FlowGraphPage from './components/FlowGraph';
+import FlowDirectionGraph, * as FlowDirectionGraphPage from './components/FlowDirectionGraph';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -390,6 +391,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: FlowGraphPage.title,
     description: FlowGraphPage.description,
     sourcePath: 'docs/src/templates/components/FlowGraph.tsx',
+  },
+  'flow-direction-graph': {
+    Template: FlowDirectionGraph,
+    title: FlowDirectionGraphPage.title,
+    description: FlowDirectionGraphPage.description,
+    sourcePath: 'docs/src/templates/components/FlowDirectionGraph.tsx',
   },
 };
 

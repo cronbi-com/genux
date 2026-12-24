@@ -80,6 +80,7 @@ import welcomeDocs from './welcome.json';
 import promptsDocs from './prompts.json';
 import thinkDocs from './think.json';
 import flowGraphDocs from './flow-graph.json';
+import flowDirectionGraphDocs from './flow-direction-graph.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
@@ -96,6 +97,7 @@ const messages: Readonly<Record<string, string>> = {
   ...promptsDocs,
   ...thinkDocs,
   ...flowGraphDocs,
+  ...flowDirectionGraphDocs,
   ...fabDocs,
   ...fabApi,
   ...fab,

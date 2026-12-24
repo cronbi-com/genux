@@ -9,3 +9,5 @@ export type {
 } from '../../../docs/src/react/GenUXGraphModel';
 export * from '../../../docs/src/react/GenUXFlowGraph';
 export { default as GenUXFlowGraph } from '../../../docs/src/react/GenUXFlowGraph';
+export * from '../../../docs/src/react/GenUXFlowDirectionGraph';
+export { default as GenUXFlowDirectionGraph } from '../../../docs/src/react/GenUXFlowDirectionGraph';

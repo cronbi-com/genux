@@ -17,6 +17,7 @@ import { welcomeComponents } from './catalog-welcome';
 import { promptsComponents } from './catalog-prompts';
 import { thinkComponents } from './catalog-think';
 import { flowGraphComponents } from './catalog-flow-graph';
+import { flowDirectionGraphComponents } from './catalog-flow-direction-graph';
 
 export type ComponentDoc = {
   slug: string;
@@ -3710,4 +3711,5 @@ export default function PeerCards() {
   ...promptsComponents,
   ...thinkComponents,
   ...flowGraphComponents,
+  ...flowDirectionGraphComponents,
 ];

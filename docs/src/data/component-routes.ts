@@ -103,6 +103,7 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   prompts: route('PromptsDemo', 'default', 'genux-prompts'),
   think: route('ThinkDemo', 'default', 'genux-space genux-think'),
   'flow-graph': route('FlowGraphDemo', 'default', 'genux-graph'),
+  'flow-direction-graph': route('FlowDirectionGraphDemo', 'default', 'genux-graph'),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */
