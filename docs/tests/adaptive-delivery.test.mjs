@@ -82,6 +82,7 @@ const CATALOG_SLUGS = Object.freeze([
   'mind-map',
   'network-graph',
   'dendrogram',
+  'fishbone',
 ]);
 
 const pick = (source, keys) => Object.fromEntries(keys.map(key => [key, source?.[key]]));

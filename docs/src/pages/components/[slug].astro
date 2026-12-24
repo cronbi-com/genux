@@ -82,6 +82,7 @@ import IndentedTreeDemo from '../../react/IndentedTreeDemo';
 import MindMapDemo from '../../react/MindMapDemo';
 import NetworkGraphDemo from '../../react/NetworkGraphDemo';
 import DendrogramDemo from '../../react/DendrogramDemo';
+import FishboneDemo from '../../react/FishboneDemo';
 import { extractDemoStyles } from '../../ssr/styles';
 import { sourceHref } from '../../published-sources';
 import workspaceStyles from '../../styles/workspace.css?url';
@@ -212,6 +213,7 @@ const demos = {
   'mind-map': MindMapDemo,
   'network-graph': NetworkGraphDemo,
   dendrogram: DendrogramDemo,
+  fishbone: FishboneDemo,
 };
 // Hashed URLs of the route stylesheets; the component route contract decides which a route loads
 // and in which cascade order. The head links and the generated Astro example read the same list.
@@ -436,6 +438,7 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'mind-map' && <MindMapDemo documentation client:load />}
             {component.slug === 'network-graph' && <NetworkGraphDemo documentation client:load />}
             {component.slug === 'dendrogram' && <DendrogramDemo documentation client:load />}
+            {component.slug === 'fishbone' && <FishboneDemo documentation client:load />}
           </div>
           <noscript>
             <p>

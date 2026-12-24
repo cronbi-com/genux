@@ -109,6 +109,7 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   'mind-map': route('MindMapDemo', 'default', 'genux-graph'),
   'network-graph': route('NetworkGraphDemo', 'default', 'genux-graph'),
   dendrogram: route('DendrogramDemo', 'default', 'genux-graph'),
+  fishbone: route('FishboneDemo', 'default', 'genux-graph'),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */

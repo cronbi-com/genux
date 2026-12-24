@@ -21,3 +21,5 @@ export * from '../../../docs/src/react/GenUXNetworkGraph';
 export { default as GenUXNetworkGraph } from '../../../docs/src/react/GenUXNetworkGraph';
 export * from '../../../docs/src/react/GenUXDendrogram';
 export { default as GenUXDendrogram } from '../../../docs/src/react/GenUXDendrogram';
+export * from '../../../docs/src/react/GenUXFishbone';
+export { default as GenUXFishbone } from '../../../docs/src/react/GenUXFishbone';
