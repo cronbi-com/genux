@@ -49,6 +49,7 @@ import uxDepartmentSelect from './ux-department-select.json';
 import bubble from './bubble.json';
 import sources from './sources.json';
 import thoughtChain from './thought-chain.json';
+import line from './line.json';
 import timeline from './timeline.json';
 import calendar from './calendar.json';
 import masonry from './masonry.json';
@@ -95,6 +96,7 @@ const messages: Readonly<Record<string, string>> = {
   ...bubble,
   ...sources,
   ...thoughtChain,
+  ...line,
   ...timeline,
   ...calendar,
   ...masonry,

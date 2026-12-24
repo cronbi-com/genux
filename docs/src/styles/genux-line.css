@@ -1,0 +1,164 @@
+.genux-demo .genux-line-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  min-width: 0;
+  max-width: 880px;
+  margin-inline: auto;
+  gap: var(--space-md);
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-line-example > button {
+  justify-self: start;
+}
+.genux-demo .genux-chart:has(.genux-line-scroll) .genux-chart-table th {
+  overflow-wrap: normal;
+}
+.genux-demo .genux-line-scroll {
+  min-width: 0;
+  padding-block: 1em var(--space-xs);
+}
+.genux-demo .genux-line-grid {
+  display: grid;
+  grid-template-columns: max-content minmax(calc(var(--genux-chart-categories) * 48px), 1fr);
+  grid-template-rows: 12em auto;
+  column-gap: var(--space-sm);
+  row-gap: var(--space-sm);
+  width: 100%;
+}
+.genux-demo .genux-line-axis {
+  display: grid;
+  grid-template-rows: 100%;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.genux-demo .genux-line-axis span {
+  grid-area: 1/1;
+  align-self: start;
+  position: relative;
+  transform: translateY(-50%);
+  white-space: nowrap;
+}
+.genux-demo .genux-line-plot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  overflow: visible;
+}
+.genux-demo .genux-line-guide {
+  stroke: var(--muted);
+  stroke-dasharray: 3 4;
+  stroke-width: 1;
+}
+.genux-demo :is(.genux-line-series, .genux-line-symbol) {
+  fill: var(--panel);
+  stroke: var(--genux-chart-stroke);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+.genux-demo .genux-line-symbol {
+  flex: none;
+}
+.genux-demo :is(.genux-line-series, .genux-line-symbol)[data-series-style='1'] line {
+  stroke-dasharray: 8 4;
+}
+.genux-demo :is(.genux-line-series, .genux-line-symbol)[data-series-style='2'] line {
+  stroke-dasharray: 2 4;
+}
+.genux-demo :is(.genux-line-series, .genux-line-symbol)[data-series-style='3'] line {
+  stroke-dasharray: 9 3 2 3;
+}
+.genux-demo .genux-line-point {
+  overflow: visible;
+}
+.genux-demo .genux-line-halo {
+  stroke-width: 1.5;
+}
+.genux-demo .genux-line-controls {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(var(--genux-chart-categories), minmax(0, 1fr));
+}
+.genux-demo .genux-line-controls label {
+  display: grid;
+  position: relative;
+  min-width: 0;
+  cursor: pointer;
+}
+.genux-demo .genux-line-controls input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.genux-demo .genux-line-controls span {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding-inline: 2px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius);
+  color: var(--muted);
+  border-block-end: var(--focus-marker) solid transparent;
+}
+.genux-demo .genux-line-controls input:checked + span {
+  color: var(--ink);
+  font-weight: var(--font-weight-strong, 600);
+  background: var(--panel);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.genux-demo .genux-line-controls label:hover span {
+  color: var(--ink);
+}
+.genux-demo .genux-line-controls input:focus-visible + span {
+  border-block-end-color: var(--focus-color);
+}
+.genux-demo .genux-line-selection,
+.genux-demo .genux-line-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-xs) var(--space-md);
+  padding: var(--space-sm) var(--space-md);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-line-selection b,
+.genux-demo .genux-line-selection strong {
+  font-weight: var(--font-weight-strong, 600);
+}
+.genux-demo .genux-line-state {
+  flex-direction: column;
+}
+@media (max-width: 480px) {
+  .genux-demo .genux-chart:has(.genux-line-scroll) .genux-chart-table :is(td, th) {
+    padding-inline: var(--space-sm);
+  }
+}
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-line-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

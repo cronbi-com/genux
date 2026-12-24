@@ -110,6 +110,8 @@ export * from '../../../docs/src/react/GenUXCarousel';
 export { default as GenUXCarousel } from '../../../docs/src/react/GenUXCarousel';
 export * from '../../../docs/src/react/GenUXScreenshot';
 export { default as GenUXScreenshot } from '../../../docs/src/react/GenUXScreenshot';
+export * from '../../../docs/src/react/GenUXLine';
+export { default as GenUXLine } from '../../../docs/src/react/GenUXLine';
 export * from '../../../docs/src/react/GenUXChart';
 export { default as GenUXChart } from '../../../docs/src/react/GenUXChart';
 export * from '../../../docs/src/react/GenUXSplitter';
