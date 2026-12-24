@@ -1,4 +1,25 @@
 import { extensionComponents } from './catalog-extensions';
+import { bubbleComponent } from './catalog-bubble';
+import { sourcesComponent } from './catalog-sources';
+import { thoughtChainComponent } from './catalog-thought-chain';
+import { lineComponent } from './catalog-line';
+import { areaComponent } from './catalog-area';
+import { barComponent } from './catalog-bar';
+import { dualAxesComponent } from './catalog-dual-axes';
+import { tinyComponent } from './catalog-tiny';
+import { scatterComponent } from './catalog-scatter';
+import { histogramComponent } from './catalog-histogram';
+import { stockComponent } from './catalog-stock';
+import { boxComponent } from './catalog-box';
+import { violinComponent } from './catalog-violin';
+import { timelineComponent } from './catalog-timeline';
+import { calendarComponent } from './catalog-calendar';
+import { masonryComponent } from './catalog-masonry';
+import { qrCodeComponent } from './catalog-qr-code';
+import { descriptionsComponent } from './catalog-descriptions';
+import { statisticComponent } from './catalog-statistic';
+import { imageComponent } from './catalog-image';
+import { typographyComponent } from './catalog-typography';
 import { contentComponents } from './catalog-content';
 import { uxPatternComponents } from './catalog-ux-patterns';
 import { listyComponents } from './catalog-listy';
@@ -3679,8 +3700,29 @@ export default function PeerCards() {
     ],
   },
   ...extensionComponents,
+  typographyComponent,
   ...contentComponents,
+  bubbleComponent,
+  sourcesComponent,
+  thoughtChainComponent,
+  timelineComponent,
+  calendarComponent,
+  masonryComponent,
+  qrCodeComponent,
+  descriptionsComponent,
+  statisticComponent,
+  imageComponent,
   ...uxPatternComponents,
+  lineComponent,
+  areaComponent,
+  barComponent,
+  dualAxesComponent,
+  tinyComponent,
+  scatterComponent,
+  histogramComponent,
+  stockComponent,
+  boxComponent,
+  violinComponent,
   ...listyComponents,
   ...badgeComponents,
   ...fabComponents,

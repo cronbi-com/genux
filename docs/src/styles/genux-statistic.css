@@ -1,0 +1,55 @@
+.genux-demo .genux-statistic {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-statistic .ant-statistic-title,
+.genux-demo .genux-statistic-hint,
+.genux-demo .genux-statistic-empty {
+  color: var(--muted);
+  font-weight: var(--font-weight-body, 400);
+  font-size: var(--font-size-label, var(--text));
+  line-height: var(--line-height);
+}
+.genux-demo .genux-statistic .ant-statistic-content {
+  color: var(--ink);
+  font-size: max(var(--text-section), var(--font-size-body, var(--text)));
+  font-weight: var(--font-weight-strong, 600);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.genux-demo .genux-statistic .ant-statistic-content-suffix,
+.genux-demo .genux-statistic .ant-statistic-content-prefix {
+  font-size: var(--font-size-body, var(--text));
+}
+.genux-demo .genux-statistic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: var(--space-md);
+  align-items: start;
+}
+.genux-demo .genux-statistic-grid > * {
+  min-width: 0;
+  padding: var(--space-md);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.genux-demo .genux-statistic-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  max-width: 960px;
+  width: 100%;
+  margin-inline: auto;
+}
+.genux-demo .genux-statistic-timer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+.genux-demo .genux-statistic-example button {
+  justify-self: start;
+}
+.genux-demo .genux-statistic-example [role='status']:empty {
+  display: none;
+}

@@ -1,0 +1,181 @@
+.genux-demo
+  :is(
+    .genux-conversation-example,
+    .genux-messages,
+    .genux-references,
+    .genux-references-empty,
+    .genux-checks
+  ) {
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-conversation-example {
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+.genux-demo .genux-conversation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.genux-demo .genux-conversation-example > button {
+  justify-self: start;
+}
+.genux-demo .genux-conversation-example > small,
+.genux-demo .genux-conversation-example > [role='status'] {
+  color: var(--muted);
+  font-size: inherit;
+}
+.genux-demo .genux-message-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.genux-demo
+  .genux-messages
+  :is(.ant-bubble-body, .ant-bubble-footer, .ant-bubble-content, .ant-bubble-header) {
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-messages .ant-bubble-content-default {
+  border-radius: var(--radius);
+}
+.genux-demo .genux-messages .ant-bubble-content {
+  padding: var(--space-sm) var(--space-md);
+}
+.genux-demo .genux-messages .ant-bubble-content-filled {
+  background: var(--panel);
+}
+.genux-demo .genux-messages .ant-bubble-content-outlined {
+  border-color: var(--line);
+  background: transparent;
+}
+.genux-demo .genux-messages .ant-bubble-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  width: 100%;
+}
+.genux-demo .genux-messages .ant-bubble-list-autoscroll {
+  max-height: 480px;
+}
+.genux-demo .genux-messages .ant-bubble-list .ant-bubble {
+  padding-block: var(--space-sm);
+}
+.genux-demo :is(.genux-checks, .genux-references, .genux-messages) strong {
+  font-weight: var(--font-weight-strong, 600);
+}
+.genux-demo
+  .genux-references
+  :is(.ant-sources-title-wrapper, .ant-sources-title, .ant-sources-content) {
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  color: var(--ink);
+  white-space: normal;
+}
+.genux-demo .genux-references ol {
+  padding-inline-start: var(--space-lg);
+  margin: 0;
+}
+.genux-demo .genux-references li {
+  padding-inline-start: var(--space-xs);
+  color: var(--ink);
+}
+.genux-demo .genux-references li + li {
+  margin-block-start: var(--space-sm);
+}
+.genux-demo .genux-references li div {
+  color: var(--muted);
+}
+.genux-demo .genux-references a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding-block: var(--space-xs);
+  border-block-end: 3px solid transparent;
+}
+.genux-demo :is(.genux-reference-toggle, .genux-check-toggle) {
+  font: inherit;
+  font-weight: var(--font-weight-strong, 600);
+  min-width: 0;
+  max-width: 100%;
+  display: inline-block;
+  min-height: 48px;
+  background: transparent;
+  cursor: pointer;
+  color: var(--ink);
+  text-align: start;
+  border: 0;
+  border-block-end: 3px solid transparent;
+  padding: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.genux-demo :is(.genux-reference-toggle, .genux-check-toggle):hover {
+  text-decoration: underline;
+}
+.genux-demo :is(.genux-reference-toggle, .genux-check-toggle, .genux-references a):focus-visible {
+  outline: none;
+  border-block-end-color: var(--focus-color);
+}
+.genux-demo
+  .genux-checks
+  :is(
+    .ant-thought-chain-node-box,
+    .ant-thought-chain-node-title,
+    .ant-thought-chain-node-description,
+    .ant-thought-chain-node-content-box,
+    .ant-thought-chain-node-header
+  ) {
+  min-width: 0;
+  max-width: 100%;
+  font: inherit;
+  color: var(--ink);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-checks .ant-thought-chain-node-description {
+  color: var(--muted);
+}
+.genux-demo .genux-checks .ant-thought-chain-node-content-box {
+  padding: var(--space-sm);
+  background: var(--panel);
+  border-radius: var(--radius);
+}
+.genux-demo .genux-checks .ant-thought-chain-node-index-icon {
+  font-size: var(--font-size-body, var(--text));
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-demo .genux-checks .anticon-spin,
+  .genux-demo .genux-checks .anticon-spin svg {
+    animation: none;
+  }
+}
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-conversation-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

@@ -41,6 +41,17 @@ import AccordionDemo from '../../react/AccordionDemo';
 import FormDemo from '../../react/FormDemo';
 import DrawerDemo from '../../react/DrawerDemo';
 import EmptyStateDemo from '../../react/EmptyStateDemo';
+import BubbleDemo from '../../react/BubbleDemo';
+import SourcesDemo from '../../react/SourcesDemo';
+import ThoughtChainDemo from '../../react/ThoughtChainDemo';
+import TimelineDemo from '../../react/TimelineDemo';
+import CalendarDemo from '../../react/CalendarDemo';
+import MasonryDemo from '../../react/MasonryDemo';
+import QRCodeDemo from '../../react/QRCodeDemo';
+import DescriptionsDemo from '../../react/DescriptionsDemo';
+import StatisticDemo from '../../react/StatisticDemo';
+import ImageDemo from '../../react/ImageDemo';
+import TypographyDemo from '../../react/TypographyDemo';
 import AvatarDemo from '../../react/AvatarDemo';
 import {
   ToastDemo,
@@ -59,6 +70,16 @@ import ContentPatternsDemo from '../../react/ContentPatternsDemo';
 import CarouselDemo from '../../react/CarouselDemo';
 import UploadDemo from '../../react/UploadDemo';
 import RichMenuDemo from '../../react/RichMenuDemo';
+import LineDemo from '../../react/LineDemo';
+import AreaDemo from '../../react/AreaDemo';
+import BarDemo from '../../react/BarDemo';
+import DualAxesDemo from '../../react/DualAxesDemo';
+import TinyDemo from '../../react/TinyDemo';
+import ScatterDemo from '../../react/ScatterDemo';
+import HistogramDemo from '../../react/HistogramDemo';
+import StockDemo from '../../react/StockDemo';
+import BoxDemo from '../../react/BoxDemo';
+import ViolinDemo from '../../react/ViolinDemo';
 import ChartDemo from '../../react/ChartDemo';
 import ListyDemo from '../../react/ListyDemo';
 import BadgeDemo from '../../react/BadgeDemo';
@@ -98,6 +119,15 @@ import dateTimeStyles from '../../styles/genux-date-time.css?url';
 import selectionVariantStyles from '../../styles/genux-selection-variants.css?url';
 import drawerExtensionStyles from '../../styles/genux-drawer-extensions.css?url';
 import kitFormFixes from '../../styles/kit-forms-fixes.css?url';
+import conversationStyles from '../../styles/genux-conversation.css?url';
+import timelineStyles from '../../styles/genux-timeline.css?url';
+import calendarStyles from '../../styles/genux-calendar.css?url';
+import masonryStyles from '../../styles/genux-masonry.css?url';
+import qrCodeStyles from '../../styles/genux-qr-code.css?url';
+import descriptionsStyles from '../../styles/genux-descriptions.css?url';
+import statisticStyles from '../../styles/genux-statistic.css?url';
+import imageStyles from '../../styles/genux-image.css?url';
+import typographyStyles from '../../styles/genux-typography.css?url';
 import avatarStyles from '../../styles/genux-avatar.css?url';
 import kitIdentityStyles from '../../styles/kit-identity.css?url';
 import mediaStyles from '../../styles/genux-media.css?url';
@@ -106,6 +136,9 @@ import contentPatternStyles from '../../styles/genux-content-patterns.css?url';
 import carouselStyles from '../../styles/genux-carousel.css?url';
 import uploadStyles from '../../styles/genux-upload.css?url';
 import richMenuStyles from '../../styles/genux-rich-menu.css?url';
+import lineStyles from '../../styles/genux-line.css?url';
+import chartVariantsStyles from '../../styles/genux-chart-variants.css?url';
+import statisticsStyles from '../../styles/genux-statistics.css?url';
 import chartStyles from '../../styles/genux-chart.css?url';
 import listyStyles from '../../styles/genux-listy.css?url';
 import badgeStyles from '../../styles/genux-badge.css?url';
@@ -140,6 +173,17 @@ const demos = {
   form: FormDemo,
   drawer: DrawerDemo,
   'empty-state': EmptyStateDemo,
+  bubble: BubbleDemo,
+  sources: SourcesDemo,
+  'thought-chain': ThoughtChainDemo,
+  timeline: TimelineDemo,
+  calendar: CalendarDemo,
+  masonry: MasonryDemo,
+  'qr-code': QRCodeDemo,
+  descriptions: DescriptionsDemo,
+  statistic: StatisticDemo,
+  image: ImageDemo,
+  typography: TypographyDemo,
   avatar: AvatarDemo,
   toast: ToastDemo,
   alert: AlertDemo,
@@ -157,6 +201,16 @@ const demos = {
   carousel: CarouselDemo,
   upload: UploadDemo,
   'rich-menu': RichMenuDemo,
+  line: LineDemo,
+  area: AreaDemo,
+  bar: BarDemo,
+  'dual-axes': DualAxesDemo,
+  tiny: TinyDemo,
+  scatter: ScatterDemo,
+  histogram: HistogramDemo,
+  stock: StockDemo,
+  box: BoxDemo,
+  violin: ViolinDemo,
   chart: ChartDemo,
   listy: ListyDemo,
   badge: BadgeDemo,
@@ -190,6 +244,15 @@ const stylesheetUrls: Record<string, string> = {
   'data-entry-catalog.css': dataEntryCatalogStyles,
   'genux-selection-variants.css': selectionVariantStyles,
   'genux-drawer-extensions.css': drawerExtensionStyles,
+  'genux-conversation.css': conversationStyles,
+  'genux-timeline.css': timelineStyles,
+  'genux-calendar.css': calendarStyles,
+  'genux-masonry.css': masonryStyles,
+  'genux-qr-code.css': qrCodeStyles,
+  'genux-descriptions.css': descriptionsStyles,
+  'genux-statistic.css': statisticStyles,
+  'genux-image.css': imageStyles,
+  'genux-typography.css': typographyStyles,
   'genux-avatar.css': avatarStyles,
   'genux-feedback.css': feedbackStyles,
   'genux-date-time.css': dateTimeStyles,
@@ -209,6 +272,9 @@ const stylesheetUrls: Record<string, string> = {
   'genux-carousel.css': carouselStyles,
   'genux-upload.css': uploadStyles,
   'genux-rich-menu.css': richMenuStyles,
+  'genux-line.css': lineStyles,
+  'genux-chart-variants.css': chartVariantsStyles,
+  'genux-statistics.css': statisticsStyles,
   'genux-chart.css': chartStyles,
   'genux-badge.css': badgeStyles,
   'genux-fab.css': fabStyles,
@@ -324,6 +390,17 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'form' && <FormDemo documentation client:load />}
             {component.slug === 'drawer' && <DrawerDemo documentation client:load />}
             {component.slug === 'empty-state' && <EmptyStateDemo documentation client:load />}
+            {component.slug === 'bubble' && <BubbleDemo documentation client:load />}
+            {component.slug === 'sources' && <SourcesDemo documentation client:load />}
+            {component.slug === 'thought-chain' && <ThoughtChainDemo documentation client:load />}
+            {component.slug === 'timeline' && <TimelineDemo documentation client:load />}
+            {component.slug === 'calendar' && <CalendarDemo documentation client:load />}
+            {component.slug === 'masonry' && <MasonryDemo documentation client:load />}
+            {component.slug === 'qr-code' && <QRCodeDemo documentation client:load />}
+            {component.slug === 'descriptions' && <DescriptionsDemo documentation client:load />}
+            {component.slug === 'statistic' && <StatisticDemo documentation client:load />}
+            {component.slug === 'image' && <ImageDemo documentation client:load />}
+            {component.slug === 'typography' && <TypographyDemo documentation client:load />}
             {component.slug === 'avatar' && <AvatarDemo documentation client:load />}
             {component.slug === 'toast' && <ToastDemo documentation client:load />}
             {component.slug === 'alert' && <AlertDemo documentation client:load />}
@@ -345,6 +422,16 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'carousel' && <CarouselDemo documentation client:load />}
             {component.slug === 'upload' && <UploadDemo documentation client:load />}
             {component.slug === 'rich-menu' && <RichMenuDemo documentation client:load />}
+            {component.slug === 'line' && <LineDemo documentation client:load />}
+            {component.slug === 'area' && <AreaDemo documentation client:load />}
+            {component.slug === 'bar' && <BarDemo documentation client:load />}
+            {component.slug === 'dual-axes' && <DualAxesDemo documentation client:load />}
+            {component.slug === 'tiny' && <TinyDemo documentation client:load />}
+            {component.slug === 'scatter' && <ScatterDemo documentation client:load />}
+            {component.slug === 'histogram' && <HistogramDemo documentation client:load />}
+            {component.slug === 'stock' && <StockDemo documentation client:load />}
+            {component.slug === 'box' && <BoxDemo documentation client:load />}
+            {component.slug === 'violin' && <ViolinDemo documentation client:load />}
             {component.slug === 'chart' && <ChartDemo documentation client:load />}
             {component.slug === 'listy' && <ListyDemo documentation client:load />}
             {component.slug === 'badge' && <BadgeDemo documentation client:load />}

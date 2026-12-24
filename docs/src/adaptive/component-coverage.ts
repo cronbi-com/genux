@@ -358,10 +358,82 @@ const docSlugCoverage = {
   'empty-state': genux('GenUXEmptyState'),
   avatar: genux('GenUXAvatar'),
   media: genux('GenUXMediaFrame'),
+  bubble: docOnly(contract('ai', 'fluid-fill', DOC_ONLY, { activation: 'delegated' })),
+  sources: docOnly(
+    contract('ai', 'disclosure', DOC_ONLY, { activation: 'delegated', composite: 'disclosure' }),
+  ),
+  'thought-chain': docOnly(
+    contract('ai', 'disclosure', DOC_ONLY, { activation: 'delegated', composite: 'disclosure' }),
+  ),
+  timeline: docOnly(contract('data', 'stack-to-row', DOC_ONLY)),
+  calendar: docOnly(
+    contract('data', 'fluid-fill', DOC_ONLY, { activation: 'delegated', composite: 'grid' }),
+  ),
+  masonry: docOnly(contract('content', 'wrap-flow', DOC_ONLY, { activation: 'delegated' })),
+  'qr-code': docOnly(contract('data', 'fluid-fill', DOC_ONLY, { activation: 'delegated' })),
+  descriptions: docOnly(contract('data', 'stack-to-row', DOC_ONLY, { activation: 'delegated' })),
+  statistic: docOnly(contract('data', 'fluid-fill', DOC_ONLY)),
+  image: docOnly(contract('content', 'wrap-flow', DOC_ONLY, { activation: 'delegated' })),
+  typography: docOnly(contract('content', 'fluid-fill', DOC_ONLY, { activation: 'delegated' })),
   'content-patterns': docOnly(contract('content', 'stack-to-row', DOC_ONLY)),
   carousel: genux('GenUXCarousel'),
   upload: genux('GenUXUpload'),
   'rich-menu': genux('GenUXRichMenu'),
+  line: docOnly(
+    contract('data', 'scroll-region', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  area: docOnly(
+    contract('data', 'scroll-region', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  bar: docOnly(contract('data', 'scroll-region', DOC_ONLY, { activation: 'none' })),
+  'dual-axes': docOnly(
+    contract('data', 'scroll-region', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  tiny: docOnly(
+    contract('data', 'disclosure', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'disclosure',
+    }),
+  ),
+  scatter: docOnly(
+    contract('data', 'scroll-region', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  histogram: docOnly(
+    contract('data', 'scroll-region', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  stock: docOnly(
+    contract('data', 'scroll-region', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  box: docOnly(
+    contract('data', 'scroll-region', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  violin: docOnly(
+    contract('data', 'scroll-region', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
   chart: genux('GenUXSeriesChart'),
   listy: docOnly(contract('data', 'scroll-region', DOC_ONLY, { activation: 'delegated' })),
   badge: docOnly(

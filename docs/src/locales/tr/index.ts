@@ -1,3 +1,4 @@
+import exampleOptions from './example-options.json';
 import splitterRefresh from './splitter-refresh.json';
 import breadcrumbRefresh from './breadcrumb-refresh.json';
 import paginationRefresh from './pagination-refresh.json';
@@ -46,6 +47,20 @@ import dateTime from './date-time.json';
 import uxSelection from './ux-selection.json';
 import uxDateFilter from './ux-date-filter.json';
 import uxDepartmentSelect from './ux-department-select.json';
+import bubble from './bubble.json';
+import sources from './sources.json';
+import thoughtChain from './thought-chain.json';
+import line from './line.json';
+import chartVariants from './chart-variants.json';
+import statistics from './statistics.json';
+import timeline from './timeline.json';
+import calendar from './calendar.json';
+import masonry from './masonry.json';
+import qrCode from './qr-code.json';
+import descriptions from './descriptions.json';
+import statistic from './statistic.json';
+import image from './image.json';
+import typography from './typography.json';
 import contentUx from './content-ux.json';
 import uxCompletion from './ux-completion.json';
 import overlayStandard from './overlay-standard.json';
@@ -70,6 +85,7 @@ import adaptive from './adaptive.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
+  ...exampleOptions,
   ...fabDocs,
   ...fabApi,
   ...fab,
@@ -81,6 +97,20 @@ const messages: Readonly<Record<string, string>> = {
   ...badge,
   ...overlayStandard,
   ...uxCompletion,
+  ...bubble,
+  ...sources,
+  ...thoughtChain,
+  ...line,
+  ...chartVariants,
+  ...statistics,
+  ...timeline,
+  ...calendar,
+  ...masonry,
+  ...qrCode,
+  ...descriptions,
+  ...statistic,
+  ...image,
+  ...typography,
   ...contentUx,
   ...componentExtensions,
   ...buttonExtensions,
