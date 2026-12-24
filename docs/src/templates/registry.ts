@@ -59,6 +59,7 @@ import FlowDirectionGraph, * as FlowDirectionGraphPage from './components/FlowDi
 import OrganizationChart, * as OrganizationChartPage from './components/OrganizationChart';
 import IndentedTree, * as IndentedTreePage from './components/IndentedTree';
 import MindMap, * as MindMapPage from './components/MindMap';
+import NetworkGraph, * as NetworkGraphPage from './components/NetworkGraph';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -418,6 +419,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: MindMapPage.title,
     description: MindMapPage.description,
     sourcePath: 'docs/src/templates/components/MindMap.tsx',
+  },
+  'network-graph': {
+    Template: NetworkGraph,
+    title: NetworkGraphPage.title,
+    description: NetworkGraphPage.description,
+    sourcePath: 'docs/src/templates/components/NetworkGraph.tsx',
   },
 };
 

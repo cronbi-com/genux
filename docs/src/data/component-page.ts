@@ -386,6 +386,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-mind-map.ts'],
   },
+  'network-graph': {
+    adapters: ['GenUXNetworkGraph.tsx', 'GenUXGraph.tsx'],
+    styles: ['genux-graph.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-network-graph.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

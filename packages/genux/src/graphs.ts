@@ -17,3 +17,5 @@ export * from '../../../docs/src/react/GenUXIndentedTree';
 export { default as GenUXIndentedTree } from '../../../docs/src/react/GenUXIndentedTree';
 export * from '../../../docs/src/react/GenUXMindMap';
 export { default as GenUXMindMap } from '../../../docs/src/react/GenUXMindMap';
+export * from '../../../docs/src/react/GenUXNetworkGraph';
+export { default as GenUXNetworkGraph } from '../../../docs/src/react/GenUXNetworkGraph';
