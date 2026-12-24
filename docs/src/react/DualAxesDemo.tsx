@@ -1,3 +1,5 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
+import { useState } from 'react';
 import GenUXProvider from './GenUXProvider';
 import GenUXDualAxes from './GenUXDualAxes';
 import ExamplePreview from './ExamplePreview';
@@ -5,12 +7,36 @@ import { useI18n } from './useI18n';
 
 export default function DualAxesDemo({ documentation = false }: { documentation?: boolean } = {}) {
   const { t } = useI18n();
+  const [interpolation, setInterpolation] = useState<'linear' | 'step'>('linear');
+  const [markers, setMarkers] = useState<'all' | 'selected'>('all');
 
   return (
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
+      <ExampleSettings title="DualAxes">
+        <ExampleChoice
+          label="Line interpolation"
+          value={interpolation}
+          onChange={setInterpolation}
+          options={[
+            ['linear', 'Straight segments'],
+            ['step', 'Steps between values'],
+          ]}
+        />
+        <ExampleChoice
+          label="Point markers"
+          value={markers}
+          onChange={setMarkers}
+          options={[
+            ['all', 'All points'],
+            ['selected', 'Selected and isolated'],
+          ]}
+        />
+      </ExampleSettings>
       <ExamplePreview id="dual-axes-conversion" title={t('Orders and conversion')}>
         <div className="genux-line-example">
           <GenUXDualAxes
+            interpolation={interpolation}
+            markers={markers}
             title={t('Orders and conversion')}
             description={t('Orders peaked on Thursday. Conversion was highest on Friday.')}
             categoryLabel={t('Day')}
@@ -23,6 +49,8 @@ export default function DualAxesDemo({ documentation = false }: { documentation?
       <ExamplePreview id="dual-axes-returns" title={t('Returns and return rate')}>
         <div className="genux-line-example">
           <GenUXDualAxes
+            interpolation={interpolation}
+            markers={markers}
             title={t('Returns and return rate')}
             description={t('Wednesday has a count but no rate. Friday has only a rate.')}
             categoryLabel={t('Day')}

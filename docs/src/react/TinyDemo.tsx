@@ -1,3 +1,4 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
 import { useState } from 'react';
 import GenUXButton from './GenUXButton';
 import GenUXProvider from './GenUXProvider';
@@ -8,17 +9,41 @@ import { useI18n } from './useI18n';
 
 export default function TinyDemo({ documentation = false }: { documentation?: boolean } = {}) {
   const { t } = useI18n();
+  const [mini, setMini] = useState<'line' | 'area' | 'column'>('line');
+  const [tableMode, setTableMode] = useState<'collapse' | 'always'>('collapse');
   const [progress, setProgress] = useState<number | null>(76);
   return (
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
+      <ExampleSettings title="Tiny">
+        <ExampleChoice
+          label="Recent visits chart"
+          value={mini}
+          onChange={setMini}
+          options={[
+            ['line', 'Line'],
+            ['area', 'Area'],
+            ['column', 'Columns'],
+          ]}
+        />
+        <ExampleChoice
+          label="Data table"
+          value={tableMode}
+          onChange={setTableMode}
+          options={[
+            ['collapse', 'Collapsible'],
+            ['always', 'Always visible'],
+          ]}
+        />
+      </ExampleSettings>
       <ExamplePreview id="tiny-line" title={t('Recent visits')}>
         <div className="genux-line-example">
           <div className="genux-tiny-example">
             <GenUXCard title={t('Store summary')} density="compact" outlined>
               <GenUXTiny
+                collapsibleTable={tableMode === 'collapse'}
                 title={t('Recent visits')}
                 description={t('Friday has no reading yet.')}
-                variant="line"
+                variant={mini}
                 categoryLabel={t('Day')}
                 categories={[t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri')]}
                 series={{ id: 'total', label: t('Visits'), values: [160, 192, 144, 228, null] }}
@@ -32,6 +57,7 @@ export default function TinyDemo({ documentation = false }: { documentation?: bo
           <div className="genux-tiny-example">
             <GenUXCard title={t('Store summary')} density="compact" outlined>
               <GenUXTiny
+                collapsibleTable={tableMode === 'collapse'}
                 title={t('Daily shipments')}
                 description={t('Shipment volume rose after Tuesday.')}
                 variant="area"
@@ -48,6 +74,7 @@ export default function TinyDemo({ documentation = false }: { documentation?: bo
           <div className="genux-tiny-example">
             <GenUXCard title={t('Store summary')} density="compact" outlined>
               <GenUXTiny
+                collapsibleTable={tableMode === 'collapse'}
                 title={t('New customers')}
                 description={t('The most customers joined on Wednesday.')}
                 variant="column"
@@ -64,6 +91,7 @@ export default function TinyDemo({ documentation = false }: { documentation?: bo
           <div className="genux-tiny-example">
             <GenUXCard title={t('Store summary')} density="compact" outlined>
               <GenUXTiny
+                collapsibleTable={tableMode === 'collapse'}
                 title={t('Packing progress')}
                 description={
                   progress === null

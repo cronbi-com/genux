@@ -18,19 +18,31 @@ export const lineComponent: ComponentDoc = {
       description: 'Choose a day to inspect its value below the plot.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXLine from '../src/react/GenUXLine';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 
-export default function Example() {
+export default function Example({
+  interpolation = 'linear',
+  markers = 'all',
+}: { interpolation?: 'linear' | 'step'; markers?: 'all' | 'selected' } = {}) {
+  const { t } = useI18n();
+  const week = [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')];
+  const weekdays = week.slice(0, 5);
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXLine
-        title="Daily orders"
-        description="Orders peaked on Thursday."
-        categoryLabel="Day"
-        categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
-        series={[{ id: 'orders', label: 'Orders', values: [62, 84, 73, 112, 98] }]}
-      />
+      <div className="genux-line-example">
+        <GenUXLine
+          interpolation={interpolation}
+          markers={markers}
+          title={t('Daily orders')}
+          description={t('Orders peaked on Thursday. Select a day to read its total.')}
+          categories={weekdays}
+          categoryLabel={t('Day')}
+          series={[{ id: 'orders', label: t('Orders'), values: [62, 84, 73, 112, 98] }]}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -41,30 +53,44 @@ export default function Example() {
       description: 'Compare lines using their markers and stroke patterns.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXLine from '../src/react/GenUXLine';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 
-export default function Example() {
+export default function Example({
+  interpolation = 'linear',
+  markers = 'all',
+}: { interpolation?: 'linear' | 'step'; markers?: 'all' | 'selected' } = {}) {
+  const { t } = useI18n();
+  const week = [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')];
+  const weekdays = week.slice(0, 5);
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXLine
-        title="Orders by channel"
-        description="Website orders overtook the app on Saturday."
-        categoryLabel="Day"
-        categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']}
-        series={[
-          {
-            id: 'app',
-            label: 'Mobile app',
-            values: [1248, 1380, 1150, 1520, 1610, 1330, 1120],
-          },
-          {
-            id: 'web',
-            label: 'Website',
-            values: [920, 1120, 940, 1190, 1420, 1570, 1490],
-          },
-        ]}
-      />
+      <div className="genux-line-example">
+        <GenUXLine
+          interpolation={interpolation}
+          markers={markers}
+          title={t('Orders by channel')}
+          description={t(
+            'The app led on weekdays. Website orders overtook it on Saturday.',
+          )}
+          categories={week}
+          categoryLabel={t('Day')}
+          series={[
+            {
+              id: 'app',
+              label: t('Mobile app'),
+              values: [1248, 1380, 1150, 1520, 1610, 1330, 1120],
+            },
+            {
+              id: 'web',
+              label: t('Website'),
+              values: [920, 1120, 940, 1190, 1420, 1570, 1490],
+            },
+          ]}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -73,21 +99,48 @@ export default function Example() {
       id: 'gaps',
       title: 'Gaps and negative values',
       description: 'Restore the missing measurement to connect the two segments.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXLine from '../src/react/GenUXLine';
+import GenUXButton from '../src/react/GenUXButton';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 
-export default function Example() {
+export default function Example({
+  interpolation = 'linear',
+  markers = 'all',
+}: { interpolation?: 'linear' | 'step'; markers?: 'all' | 'selected' } = {}) {
+  const { t } = useI18n();
+  const [restored, setRestored] = useState(false);
+  const week = [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')];
+  const weekdays = week.slice(0, 5);
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXLine
-        title="Daily change in stock"
-        description="Stock fell on Tuesday. Wednesday was not recorded."
-        categoryLabel="Day"
-        categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
-        series={[{ id: 'stock', label: 'Units', values: [14, -6, null, 0, 9] }]}
-      />
+      <div className="genux-line-example">
+        <GenUXLine
+          interpolation={interpolation}
+          markers={markers}
+          title={t('Daily change in stock')}
+          description={t(
+            restored
+              ? 'Wednesday added five units. Thursday had no change.'
+              : 'Wednesday was not recorded. Stock fell on Tuesday and was unchanged on Thursday.',
+          )}
+          categoryLabel={t('Day')}
+          categories={weekdays}
+          series={[
+            { id: 'stock', label: t('Units'), values: [14, -6, restored ? 5 : null, 0, 9] },
+          ]}
+        />
+        <GenUXButton
+          fill="outline"
+          size="sm"
+          text={t(restored ? 'Remove Wednesday value' : 'Restore missing value')}
+          onClick={() => setRestored(!restored)}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -96,27 +149,67 @@ export default function Example() {
       id: 'empty',
       title: 'Empty data and zero',
       description: 'Compare a period without observations to three measured zeroes.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXLine from '../src/react/GenUXLine';
+import GenUXButton from '../src/react/GenUXButton';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 
-export default function Example() {
+export default function Example({
+  interpolation = 'linear',
+  markers = 'all',
+}: { interpolation?: 'linear' | 'step'; markers?: 'all' | 'selected' } = {}) {
+  const { t } = useI18n();
+  const [loaded, setLoaded] = useState(false);
+  const week = [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')];
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXLine
-        title="Returned items"
-        description="Return counts have not arrived for this period."
-        categoryLabel="Day"
-        categories={[]}
-        series={[]}
-      />
+      <div className="genux-line-example">
+        <GenUXLine
+          interpolation={interpolation}
+          markers={markers}
+          title={t('Returned items')}
+          description={t(
+            loaded
+              ? 'No items were returned on any of the three days.'
+              : 'Return counts have not arrived for this period.',
+          )}
+          categoryLabel={t('Day')}
+          categories={loaded ? week.slice(0, 3) : []}
+          series={
+            loaded ? [{ id: 'items', label: t('Items returned'), values: [0, 0, 0] }] : []
+          }
+        />
+        <GenUXButton
+          size="sm"
+          fill="outline"
+          text={t(loaded ? 'Clear values' : 'Load zero values')}
+          onClick={() => setLoaded(!loaded)}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
     },
   ],
   api: [
+    {
+      property: 'interpolation',
+      type: "'linear' | 'step'",
+      defaultValue: 'linear',
+      description:
+        'Hold the previous value until the next observation in step mode. Gaps stay empty.',
+    },
+    {
+      property: 'markers',
+      type: "'all' | 'selected'",
+      defaultValue: 'all',
+      description: 'Keep every point or only the selected and isolated observations.',
+    },
+
     {
       property: 'title',
       type: 'string',

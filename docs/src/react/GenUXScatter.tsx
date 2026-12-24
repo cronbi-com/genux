@@ -11,6 +11,8 @@ export type GenUXScatterProps = StatHeading & {
   xLabel: string;
   yLabel: string;
   pointLabel?: string;
+  shape?: 'circle' | 'square';
+  radius?: 3 | 5 | 7;
   points: readonly { label: string; x: number; y: number }[];
 };
 export default function GenUXScatter({
@@ -18,6 +20,8 @@ export default function GenUXScatter({
   xLabel,
   yLabel,
   pointLabel,
+  shape = 'circle',
+  radius = 5,
   ...heading
 }: GenUXScatterProps) {
   const { t, number } = useStatFormat();
@@ -64,18 +68,37 @@ export default function GenUXScatter({
               y1={pct(y.y(pick.y))}
               y2="100%"
             />
-            {points.map((p, i) => (
-              <circle
-                className="genux-scatter-point"
-                key={i}
-                r="5"
-                cx={pct(x.at(p.x))}
-                cy={pct(y.y(p.y))}
-              />
-            ))}
+            {points.map((p, i) =>
+              shape === 'square' ? (
+                <svg
+                  key={i}
+                  x={pct(x.at(p.x))}
+                  y={pct(y.y(p.y))}
+                  width="1"
+                  height="1"
+                  overflow="visible"
+                >
+                  <rect
+                    className="genux-scatter-point"
+                    x={-radius}
+                    y={-radius}
+                    width={radius * 2}
+                    height={radius * 2}
+                  />
+                </svg>
+              ) : (
+                <circle
+                  className="genux-scatter-point"
+                  key={i}
+                  r={radius}
+                  cx={pct(x.at(p.x))}
+                  cy={pct(y.y(p.y))}
+                />
+              ),
+            )}
             <circle
               className="genux-stat-ring"
-              r="9"
+              r={shape === 'circle' ? radius + 4 : radius * Math.SQRT2 + 4}
               cx={pct(x.at(pick.x))}
               cy={pct(y.y(pick.y))}
             />

@@ -17,21 +17,36 @@ export const scatterComponent: ComponentDoc = {
       description: 'Compare visit counts with orders.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXScatter from '../src/react/GenUXScatter';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-statistics.css';
 
-export default function Example() {
+export default function Example({
+  shape = 'circle',
+  radius = 5,
+}: { shape?: 'circle' | 'square'; radius?: 5 | 3 | 7 } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXScatter
-        title="Store traffic and orders"
-        description="The east store had the most orders."
-        pointLabel="Store"
-        xLabel="Visits"
-        yLabel="Orders"
-        points={[{ label: 'North', x: 100, y: 8 }, { label: 'South', x: 120, y: 15 }, { label: 'East', x: 180, y: 24 }, { label: 'West', x: 200, y: 18 }]}
-      />
+      <div className="genux-line-example">
+        <GenUXScatter
+          shape={shape}
+          radius={radius}
+          title={t('Store traffic and orders')}
+          description={t('The east store had the most orders.')}
+          pointLabel={t('Store')}
+          xLabel={t('Visits')}
+          yLabel={t('Orders')}
+          points={[
+            { label: t('North'), x: 100, y: 8 },
+            { label: t('South'), x: 120, y: 15 },
+            { label: t('East'), x: 180, y: 24 },
+            { label: t('West'), x: 200, y: 18 },
+          ]}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -42,27 +57,54 @@ export default function Example() {
       description: 'Use the controls to inspect both records at the same position.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXScatter from '../src/react/GenUXScatter';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-statistics.css';
 
-export default function Example() {
+export default function Example({
+  shape = 'circle',
+  radius = 5,
+}: { shape?: 'circle' | 'square'; radius?: 5 | 3 | 7 } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXScatter
-        title="Overlapping measurements"
-        description="A and B share the same two measurements."
-        pointLabel="Batch"
-        xLabel="Items"
-        yLabel="Packing time (min)"
-        points={[{ label: 'A', x: 3, y: 4 }, { label: 'B', x: 3, y: 4 }, { label: 'C', x: 5, y: 7 }]}
-      />
+      <div className="genux-line-example">
+        <GenUXScatter
+          shape={shape}
+          radius={radius}
+          title={t('Overlapping measurements')}
+          description={t('A and B share the same two measurements.')}
+          pointLabel={t('Batch')}
+          xLabel={t('Items')}
+          yLabel={t('Packing time (min)')}
+          points={[
+            { label: 'A', x: 3, y: 4 },
+            { label: 'B', x: 3, y: 4 },
+            { label: 'C', x: 5, y: 7 },
+          ]}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
     },
   ],
   api: [
+    {
+      property: 'shape',
+      type: "'circle' | 'square'",
+      defaultValue: 'circle',
+      description: 'Draw circles or squares at the measured coordinates.',
+    },
+    {
+      property: 'radius',
+      type: '3 | 5 | 7',
+      defaultValue: '5',
+      description: 'Point radius or half the square width in pixels.',
+    },
+
     {
       property: 'title',
       type: 'string',

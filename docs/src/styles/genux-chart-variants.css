@@ -28,11 +28,17 @@
   stroke: var(--accent);
   stroke-width: 1;
 }
+.genux-demo .genux-bar-value[data-comparison='true'] {
+  fill-opacity: 0.2;
+  stroke: var(--accent);
+  stroke-width: 1;
+}
 .genux-demo .genux-bar-list {
   display: grid;
   gap: var(--space-md);
   min-width: 0;
 }
+.genux-demo .genux-bar-group,
 .genux-demo .genux-bar-row {
   display: grid;
   gap: var(--space-xs);

@@ -17,20 +17,30 @@ export const areaComponent: ComponentDoc = {
       description: 'Select a day to read the exact count.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXArea from '../src/react/GenUXArea';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-chart-variants.css';
 
-export default function Example() {
+export default function Example({
+  interpolation = 'linear',
+  markers = 'all',
+}: { interpolation?: 'linear' | 'step'; markers?: 'all' | 'selected' } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXArea
-        title={'Order volume'}
-        description={'Orders peaked on Thursday at 112.'}
-        categoryLabel={'Day'}
-        categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
-        series={[{ id: 'total', label: 'Orders', values: [62,84,73,112,98] }]}
-      />
+      <div className="genux-line-example">
+        <GenUXArea
+          interpolation={interpolation}
+          markers={markers}
+          title={t('Order volume')}
+          description={t('Orders peaked on Thursday at 112.')}
+          categoryLabel={t('Day')}
+          categories={[t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri')]}
+          series={[{ id: 'total', label: t('Orders'), values: [62, 84, 73, 112, 98] }]}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -39,28 +49,71 @@ export default function Example() {
       id: 'gaps',
       title: 'Incomplete visit data',
       description: 'Restore the missing count and inspect the filled area.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXButton from '../src/react/GenUXButton';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXArea from '../src/react/GenUXArea';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-chart-variants.css';
 
-export default function Example() {
+export default function Example({
+  interpolation = 'linear',
+  markers = 'all',
+}: { interpolation?: 'linear' | 'step'; markers?: 'all' | 'selected' } = {}) {
+  const { t } = useI18n();
+  const [restored, setRestored] = useState(false);
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXArea
-        title={'Incomplete visit data'}
-        description={'Wednesday was not recorded. The shaded regions stop at the gap.'}
-        categoryLabel={'Day'}
-        categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
-        series={[{ id: 'total', label: 'Visits', values: [28,40,null,62,55] }]}
-      />
+      <div className="genux-line-example">
+        <GenUXArea
+          interpolation={interpolation}
+          markers={markers}
+          title={t('Incomplete visit data')}
+          description={
+            restored
+              ? t('Wednesday had 45 visits. The series is complete.')
+              : t('Wednesday was not recorded. The shaded regions stop at the gap.')
+          }
+          categoryLabel={t('Day')}
+          categories={[t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri')]}
+          series={[
+            {
+              id: 'total',
+              label: t('Visits'),
+              values: [28, 40, restored ? 45 : null, 62, 55],
+            },
+          ]}
+        />
+        <GenUXButton
+          size="sm"
+          fill="outline"
+          text={t(restored ? 'Remove Wednesday value' : 'Restore missing value')}
+          onClick={() => setRestored(!restored)}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
     },
   ],
   api: [
+    {
+      property: 'interpolation',
+      type: "'linear' | 'step'",
+      defaultValue: 'linear',
+      description:
+        'Hold the previous value until the next observation in step mode. Gaps stay empty.',
+    },
+    {
+      property: 'markers',
+      type: "'all' | 'selected'",
+      defaultValue: 'all',
+      description: 'Keep every point or only the selected and isolated observations.',
+    },
+
     {
       property: 'title',
       type: 'string',

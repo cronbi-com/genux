@@ -1,3 +1,4 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
 import { useState } from 'react';
 import GenUXProvider from './GenUXProvider';
 import GenUXLine from './GenUXLine';
@@ -7,15 +8,39 @@ import { useI18n } from './useI18n';
 
 export default function LineDemo({ documentation = false }: { documentation?: boolean } = {}) {
   const { t } = useI18n();
+  const [interpolation, setInterpolation] = useState<'linear' | 'step'>('linear');
+  const [markers, setMarkers] = useState<'all' | 'selected'>('all');
   const [restored, setRestored] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const week = [t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri'), t('Sat'), t('Sun')];
   const weekdays = week.slice(0, 5);
   return (
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
+      <ExampleSettings title="Line">
+        <ExampleChoice
+          label="Line interpolation"
+          value={interpolation}
+          onChange={setInterpolation}
+          options={[
+            ['linear', 'Straight segments'],
+            ['step', 'Steps between values'],
+          ]}
+        />
+        <ExampleChoice
+          label="Point markers"
+          value={markers}
+          onChange={setMarkers}
+          options={[
+            ['all', 'All points'],
+            ['selected', 'Selected and isolated'],
+          ]}
+        />
+      </ExampleSettings>
       <ExamplePreview id="line-orders" title={t('Daily orders')}>
         <div className="genux-line-example">
           <GenUXLine
+            interpolation={interpolation}
+            markers={markers}
             title={t('Daily orders')}
             description={t('Orders peaked on Thursday. Select a day to read its total.')}
             categories={weekdays}
@@ -27,6 +52,8 @@ export default function LineDemo({ documentation = false }: { documentation?: bo
       <ExamplePreview id="line-channels" title={t('Channel comparison')}>
         <div className="genux-line-example">
           <GenUXLine
+            interpolation={interpolation}
+            markers={markers}
             title={t('Orders by channel')}
             description={t('The app led on weekdays. Website orders overtook it on Saturday.')}
             categories={week}
@@ -45,6 +72,8 @@ export default function LineDemo({ documentation = false }: { documentation?: bo
       <ExamplePreview id="line-gaps" title={t('Gaps and negative values')}>
         <div className="genux-line-example">
           <GenUXLine
+            interpolation={interpolation}
+            markers={markers}
             title={t('Daily change in stock')}
             description={t(
               restored
@@ -68,6 +97,8 @@ export default function LineDemo({ documentation = false }: { documentation?: bo
       <ExamplePreview id="line-empty" title={t('Empty data and zero')}>
         <div className="genux-line-example">
           <GenUXLine
+            interpolation={interpolation}
+            markers={markers}
             title={t('Returned items')}
             description={t(
               loaded

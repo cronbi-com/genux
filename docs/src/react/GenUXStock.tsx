@@ -8,10 +8,16 @@ import StatPlot, {
   type StatHeading,
 } from './StatPlot';
 export type GenUXStockProps = StatHeading & {
+  variant?: 'candle' | 'ohlc';
   unit: string;
   periods: readonly { label: string; open: number; high: number; low: number; close: number }[];
 };
-export default function GenUXStock({ unit, periods, ...heading }: GenUXStockProps) {
+export default function GenUXStock({
+  unit,
+  periods,
+  variant = 'candle',
+  ...heading
+}: GenUXStockProps) {
   const { t, number } = useStatFormat();
   if (!periods.length) return <StatNotice {...heading} />;
   if (
@@ -59,7 +65,13 @@ export default function GenUXStock({ unit, periods, ...heading }: GenUXStockProp
     ),
   }));
   return (
-    <StatPlot {...heading} table={table} axis={unit} scale={scale} legend={legend}>
+    <StatPlot
+      {...heading}
+      table={table}
+      axis={unit}
+      scale={scale}
+      legend={variant === 'candle' ? legend : undefined}
+    >
       {() =>
         periods.map(({ open, close, low, high }, i) => {
           const x = pct(center(i, periods.length));
@@ -69,7 +81,12 @@ export default function GenUXStock({ unit, periods, ...heading }: GenUXStockProp
             <g key={i} data-candle={close === open ? 'flat' : close > open ? 'up' : 'down'}>
               <line x1={x} x2={x} y1={pct(scale.y(low))} y2={pct(scale.y(high))} />
               <svg x={x} y="0" width="1" height="100%" overflow="visible">
-                {open === close ? (
+                {variant === 'ohlc' ? (
+                  <>
+                    <line x1="-10" x2="0" y1={pct(a)} y2={pct(a)} />
+                    <line x1="0" x2="10" y1={pct(b)} y2={pct(b)} />
+                  </>
+                ) : open === close ? (
                   <line x1="-12" x2="12" y1={pct(a)} y2={pct(a)} />
                 ) : (
                   <rect x="-12" width="24" y={pct(Math.min(a, b))} height={pct(Math.abs(a - b))} />

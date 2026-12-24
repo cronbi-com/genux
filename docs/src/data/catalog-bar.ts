@@ -15,22 +15,60 @@ export const barComponent: ComponentDoc = {
       id: 'categories',
       title: 'Orders by category',
       description: 'Switch between the original order and a ranking.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXButton from '../src/react/GenUXButton';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXBar from '../src/react/GenUXBar';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-chart-variants.css';
 
-export default function Example() {
+export default function Example({
+  comparison = 'current',
+  thickness = 14,
+}: { comparison?: 'current' | 'both'; thickness?: 14 | 8 | 18 } = {}) {
+  const { t } = useI18n();
+  const [sorted, setSorted] = useState(false);
+  const records = [
+    { category: t('Home'), count: 175, previous: 163 },
+    { category: t('Electronics'), count: 260, previous: 240 },
+    { category: t('Office'), count: 108, previous: 121 },
+    { category: t('Sports'), count: 215, previous: 205 },
+  ];
+  if (sorted) records.sort((a, b) => b.count - a.count);
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXBar
-        title={'Orders by category'}
-        description={'Electronics leads with 260 orders.'}
-        categoryLabel={'Category'}
-        categories={['Home', 'Electronics', 'Office', 'Sports']}
-        series={{ id: 'total', label: 'Orders', values: [175,260,108,215] }}
-      />
+      <div className="genux-line-example">
+        <GenUXBar
+          thickness={thickness}
+          title={t('Orders by category')}
+          description={t('Electronics leads with 260 orders.')}
+          categoryLabel={t('Category')}
+          categories={records.map((row) => row.category)}
+          compareWith={
+            comparison === 'both'
+              ? {
+                  id: 'previous',
+                  label: t('Previous week'),
+                  values: records.map((row) => row.previous),
+                }
+              : undefined
+          }
+          series={{
+            id: 'total',
+            label: t(comparison === 'both' ? 'This week' : 'Orders'),
+            values: records.map((row) => row.count),
+          }}
+        />
+        <GenUXButton
+          size="sm"
+          fill="outline"
+          text={t(sorted ? 'Restore original order' : 'Sort by orders')}
+          onClick={() => setSorted(!sorted)}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -41,26 +79,47 @@ export default function Example() {
       description: 'Compare gains and losses from a common zero.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXBar from '../src/react/GenUXBar';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-chart-variants.css';
 
-export default function Example() {
+export default function Example({ thickness = 14 }: { thickness?: 14 | 8 | 18 } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXBar
-        title={'Stock changes by warehouse'}
-        description={'The east warehouse was unchanged. The west warehouse did not report.'}
-        categoryLabel={'Warehouse'}
-        categories={['North', 'South', 'East', 'West']}
-        series={{ id: 'total', label: 'Stock change', values: [24,-12,0,null] }}
-      />
+      <div className="genux-line-example">
+        <GenUXBar
+          thickness={thickness}
+          title={t('Stock changes by warehouse')}
+          description={t(
+            'The east warehouse was unchanged. The west warehouse did not report.',
+          )}
+          categoryLabel={t('Warehouse')}
+          categories={[t('North'), t('South'), t('East'), t('West')]}
+          series={{ id: 'total', label: t('Stock change'), values: [24, -12, 0, null] }}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
     },
   ],
   api: [
+    {
+      property: 'compareWith',
+      type: "GenUXBarProps['series']",
+      defaultValue: 'undefined',
+      description: 'Place a second labelled measure on the same scale for each category.',
+    },
+    {
+      property: 'thickness',
+      type: '8 | 14 | 18',
+      defaultValue: '14',
+      description: 'Set the thickness of the horizontal bars in pixels.',
+    },
+
     {
       property: 'title',
       type: 'string',

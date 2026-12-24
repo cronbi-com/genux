@@ -17,19 +17,36 @@ export const stockComponent: ComponentDoc = {
       description: 'Inspect the four prices for a selected day.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXStock from '../src/react/GenUXStock';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-statistics.css';
 
-export default function Example() {
+export default function Example({
+  variant = 'candle',
+  periodCount = 4,
+}: { variant?: 'candle' | 'ohlc'; periodCount?: 4 | 2 | 3 } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXStock
-        title="Daily price range"
-        description="The price rose on Monday, fell on Tuesday and closed unchanged on Wednesday."
-        unit="Price (₺)"
-        periods={[{ label: 'Mon', open: 100, high: 110, low: 98, close: 108 }, { label: 'Tue', open: 108, high: 112, low: 101, close: 104 }, { label: 'Wed', open: 104, high: 107, low: 100, close: 104 }, { label: 'Thu', open: 104, high: 114, low: 103, close: 111 }]}
-      />
+      <div className="genux-line-example">
+        {variant === 'ohlc' && (
+          <span>{t('Left tick shows the open, right tick shows the close.')}</span>
+        )}{' '}
+        <GenUXStock
+          variant={variant}
+          title={t('Daily price range')}
+          description={t('The price rose on Monday and fell on Tuesday.')}
+          unit={t('Price (₺)')}
+          periods={[
+            { label: t('Mon'), open: 100, high: 110, low: 98, close: 108 },
+            { label: t('Tue'), open: 108, high: 112, low: 101, close: 104 },
+            { label: t('Wed'), open: 104, high: 107, low: 100, close: 104 },
+            { label: t('Thu'), open: 104, high: 114, low: 103, close: 111 },
+          ].slice(0, periodCount)}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -38,27 +55,64 @@ export default function Example() {
       id: 'check',
       title: 'Price validation',
       description: 'Correct the high to restore the candle and table.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXButton from '../src/react/GenUXButton';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXStock from '../src/react/GenUXStock';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-statistics.css';
 
-export default function Example() {
+export default function Example({
+  variant = 'candle',
+}: { variant?: 'candle' | 'ohlc' } = {}) {
+  const { t } = useI18n();
+  const [corrected, setCorrected] = useState(false);
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXStock
-        title="Price validation"
-        description="The recorded high is below the closing price."
-        unit="Price (₺)"
-        periods={[{ label: 'Mon', open: 100, high: 102, low: 97, close: 105 }]}
-      />
+      <div className="genux-line-example">
+        <GenUXStock
+          variant={variant}
+          title={t('Price validation')}
+          description={
+            corrected
+              ? t('The corrected high is 109.')
+              : t('The recorded high is below the closing price.')
+          }
+          unit={t('Price (₺)')}
+          periods={[
+            {
+              label: t('Mon'),
+              open: 100,
+              high: corrected ? 109 : 102,
+              low: 97,
+              close: 105,
+            },
+          ]}
+        />
+        <GenUXButton
+          size="sm"
+          fill="outline"
+          text={t(corrected ? 'Restore invalid value' : 'Correct the high')}
+          onClick={() => setCorrected(!corrected)}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
     },
   ],
   api: [
+    {
+      property: 'variant',
+      type: "'candle' | 'ohlc'",
+      defaultValue: 'candle',
+      description:
+        'Show candles or bars with opening ticks on the left and closing ticks on the right.',
+    },
+
     {
       property: 'title',
       type: 'string',

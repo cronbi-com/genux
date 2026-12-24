@@ -17,21 +17,31 @@ export const dualAxesComponent: ComponentDoc = {
       description: 'Read orders on the left and the percentage on the right.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXDualAxes from '../src/react/GenUXDualAxes';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-chart-variants.css';
 
-export default function Example() {
+export default function Example({
+  interpolation = 'linear',
+  markers = 'all',
+}: { interpolation?: 'linear' | 'step'; markers?: 'all' | 'selected' } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXDualAxes
-        title={'Orders and conversion'}
-        description={'Orders peaked on Thursday. Conversion was highest on Friday.'}
-        categoryLabel={'Day'}
-        categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
-        columns={{ id: 'total', label: 'Orders', values: [120,180,145,200,165] }}
-        line={{ id:'rate', label:'Conversion (%)', values:[1.5,2.5,2,3,4] }}
-      />
+      <div className="genux-line-example">
+        <GenUXDualAxes
+          interpolation={interpolation}
+          markers={markers}
+          title={t('Orders and conversion')}
+          description={t('Orders peaked on Thursday. Conversion was highest on Friday.')}
+          categoryLabel={t('Day')}
+          categories={[t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri')]}
+          columns={{ id: 'total', label: t('Orders'), values: [120, 180, 145, 200, 165] }}
+          line={{ id: 'rate', label: t('Conversion (%)'), values: [1.5, 2.5, 2, 3, 4] }}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -42,27 +52,55 @@ export default function Example() {
       description: 'Choose a day with one missing measurement.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXDualAxes from '../src/react/GenUXDualAxes';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-chart-variants.css';
 
-export default function Example() {
+export default function Example({
+  interpolation = 'linear',
+  markers = 'all',
+}: { interpolation?: 'linear' | 'step'; markers?: 'all' | 'selected' } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXDualAxes
-        title={'Returns and return rate'}
-        description={'Wednesday has a count but no rate. Friday has only a rate.'}
-        categoryLabel={'Day'}
-        categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
-        columns={{ id: 'total', label: 'Items returned', values: [8,16,12,15,null] }}
-        line={{ id:'rate', label:'Return rate (%)', values:[3,4,null,5,3.5] }}
-      />
+      <div className="genux-line-example">
+        <GenUXDualAxes
+          interpolation={interpolation}
+          markers={markers}
+          title={t('Returns and return rate')}
+          description={t('Wednesday has a count but no rate. Friday has only a rate.')}
+          categoryLabel={t('Day')}
+          categories={[t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri')]}
+          columns={{
+            id: 'total',
+            label: t('Items returned'),
+            values: [8, 16, 12, 15, null],
+          }}
+          line={{ id: 'rate', label: t('Return rate (%)'), values: [3, 4, null, 5, 3.5] }}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
     },
   ],
   api: [
+    {
+      property: 'interpolation',
+      type: "'linear' | 'step'",
+      defaultValue: 'linear',
+      description:
+        'Hold the previous value until the next observation in step mode. Gaps stay empty.',
+    },
+    {
+      property: 'markers',
+      type: "'all' | 'selected'",
+      defaultValue: 'all',
+      description: 'Keep every point or only the selected and isolated observations.',
+    },
+
     {
       property: 'title',
       type: 'string',

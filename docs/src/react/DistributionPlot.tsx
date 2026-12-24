@@ -10,7 +10,11 @@ import StatPlot, {
   type StatHeading,
 } from './StatPlot';
 
-export type DistributionProps = StatHeading & { unit: string; groups: readonly SampleGroup[] };
+export type DistributionProps = StatHeading & {
+  showSamples?: boolean;
+  unit: string;
+  groups: readonly SampleGroup[];
+};
 
 function quartile(sorted: readonly number[], q: number) {
   const rank = (sorted.length - 1) * q;
@@ -45,6 +49,7 @@ function silhouette(
   y: (value: number) => number,
   cx: number,
   halfWidth: number,
+  factor: number,
 ) {
   const lo = values[0]!,
     hi = values[values.length - 1]!;
@@ -56,7 +61,7 @@ function silhouette(
   const n = unit.length;
   const mean = unit.reduce((sum, v) => sum + v, 0) / n;
   const variance = unit.reduce((sum, v) => sum + (v - mean) ** 2, 0) / (n - 1);
-  const bandwidth = Math.sqrt(variance) * n ** -0.2;
+  const bandwidth = Math.sqrt(variance) * n ** -0.2 * factor;
   const samples = Array.from({ length: 81 }, (_, i) => {
     const f = i / 80;
     const density = unit.reduce((sum, v) => sum + Math.exp(-0.5 * ((f - v) / bandwidth) ** 2), 0);
@@ -72,8 +77,10 @@ export default function DistributionPlot({
   groups,
   unit,
   kind,
+  showSamples = false,
+  bandwidth = 1,
   ...heading
-}: DistributionProps & { kind: 'box' | 'violin' }) {
+}: DistributionProps & { kind: 'box' | 'violin'; bandwidth?: 0.5 | 1 | 2 }) {
   const { t, number } = useStatFormat();
   if (!groups.length) return <StatNotice {...heading} />;
   if (
@@ -94,6 +101,7 @@ export default function DistributionPlot({
   const names = violin
     ? ['Sample size', 'Median', 'Minimum', 'Maximum', 'Measurements']
     : ['Lower whisker', 'Q1', 'Median', 'Q3', 'Upper whisker', 'Outliers'];
+  if (showSamples && !violin) names.push('Measurements');
   const table = {
     rowHeading: t('Group'),
     columns: names.map(id => ({ id, label: t(id) })),
@@ -114,6 +122,7 @@ export default function DistributionPlot({
             number(d.q3),
             number(d.high),
             d.outliers.length ? d.outliers.map(number).join(' · ') : t('None'),
+            ...(showSamples ? [d.sorted.map(number).join(' · ')] : []),
           ],
     })),
   };
@@ -122,7 +131,7 @@ export default function DistributionPlot({
       {active =>
         data.map((d, i) => {
           const cx = center(i, data.length);
-          const path = violin ? silhouette(d.sorted, y, cx, 32 / data.length) : null;
+          const path = violin ? silhouette(d.sorted, y, cx, 32 / data.length, bandwidth) : null;
           const mid = pct(y(d.median));
           return (
             <g key={i} data-active={active === i} className="genux-distribution">
@@ -157,6 +166,16 @@ export default function DistributionPlot({
                     y2={pct(y(d.q1))}
                   />
                 )}
+                {showSamples &&
+                  d.sorted.map((v, index) => (
+                    <circle
+                      key={index}
+                      className="genux-sample"
+                      cx={violin ? 12 : 30}
+                      cy={pct(y(v))}
+                      r="3"
+                    />
+                  ))}
                 {violin ? (
                   <circle className="genux-stat-median" cy={mid} r="5" />
                 ) : (

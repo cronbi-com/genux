@@ -4,10 +4,16 @@ import { useI18n } from './useI18n';
 
 export type GenUXTinyProps = Omit<ChartProps, 'series'> & {
   series: ChartSeries;
+  collapsibleTable?: boolean;
   variant?: 'line' | 'area' | 'column' | 'progress';
 };
 
-export default function GenUXTiny({ series, variant = 'line', ...props }: GenUXTinyProps) {
+export default function GenUXTiny({
+  series,
+  variant = 'line',
+  collapsibleTable = true,
+  ...props
+}: GenUXTinyProps) {
   const { t, locale } = useI18n();
   const progress = variant === 'progress';
   const { values } = series;
@@ -21,7 +27,7 @@ export default function GenUXTiny({ series, variant = 'line', ...props }: GenUXT
   const latest = rows[rows.length - 1]!;
   const x = (i: number) => (100 * (i + 0.5)) / values.length + '%';
   return (
-    <ChartFrame {...frame} tableSummary={t('Chart data table')}>
+    <ChartFrame {...frame} tableSummary={collapsibleTable ? t('Chart data table') : undefined}>
       <div className="genux-tiny-latest">
         <span>{latest.label}</span>
         <strong>

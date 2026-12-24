@@ -5,6 +5,7 @@ export type ChartSeries = {
   label: string;
   values: readonly (number | null)[];
 };
+export type TrendOptions = { interpolation?: 'linear' | 'step'; markers?: 'all' | 'selected' };
 export type ChartProps = {
   title: string;
   description: string;
@@ -108,7 +109,7 @@ export function useChartData(
 }
 
 // Each run closes independently against zero. Never shade across an unknown interval.
-export function areaRuns(values: ChartSeries['values'], y: (v: number) => number) {
+export function areaRuns(values: ChartSeries['values'], y: (v: number) => number, step = false) {
   const paths: string[] = [];
   let start = -1;
   const x = (i: number) => (100 * (i + 0.5)) / values.length;
@@ -119,6 +120,7 @@ export function areaRuns(values: ChartSeries['values'], y: (v: number) => number
       start = i;
       path = 'M' + x(i) + ' ' + y(0);
     }
+    if (step && i > start) path += ' L' + x(i) + ' ' + y(values[i - 1]!);
     path += ' L' + x(i) + ' ' + y(value);
     if (values[i + 1] == null) {
       if (i > start) paths.push(path + ' L' + x(i) + ' ' + y(0) + ' Z');

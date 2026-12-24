@@ -17,19 +17,30 @@ export const boxComponent: ComponentDoc = {
       description: 'Compare the outlier with the upper whisker.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXBox from '../src/react/GenUXBox';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-statistics.css';
 
-export default function Example() {
+export default function Example({ samples = 'hide' }: { samples?: 'hide' | 'show' } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXBox
-        title="Order preparation times"
-        description="One order in the north took 20 minutes. The median was four minutes."
-        unit="Minutes"
-        groups={[{ label: 'North', values: [2, 3, 3, 4, 4, 5, 5, 5, 20] }, { label: 'South', values: [3, 4, 5, 6, 7, 9] }]}
-      />
+      <div className="genux-line-example">
+        <GenUXBox
+          showSamples={samples === 'show'}
+          title={t('Order preparation times')}
+          description={t(
+            'One order in the north took 20 minutes. The median was four minutes.',
+          )}
+          unit={t('Minutes')}
+          groups={[
+            { label: t('North'), values: [2, 3, 3, 4, 4, 5, 5, 5, 20] },
+            { label: t('South'), values: [3, 4, 5, 6, 7, 9] },
+          ]}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -40,25 +51,39 @@ export default function Example() {
       description: 'Inspect interpolated quartiles in an even sample.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXBox from '../src/react/GenUXBox';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-statistics.css';
 
-export default function Example() {
+export default function Example({ samples = 'hide' }: { samples?: 'hide' | 'show' } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXBox
-        title="Dispatch delays"
-        description="The middle two delays are 4 and 6 minutes. The median is 5."
-        unit="Minutes"
-        groups={[{ label: 'North', values: [2, 4, 6, 8] }]}
-      />
+      <div className="genux-line-example">
+        <GenUXBox
+          showSamples={samples === 'show'}
+          title={t('Dispatch delays')}
+          description={t('The middle two delays are 4 and 6 minutes. The median is 5.')}
+          unit={t('Minutes')}
+          groups={[{ label: t('North'), values: [2, 4, 6, 8] }]}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
     },
   ],
   api: [
+    {
+      property: 'showSamples',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'Plot individual observations beside the summary and include their values in the table.',
+    },
+
     {
       property: 'title',
       type: 'string',

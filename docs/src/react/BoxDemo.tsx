@@ -1,3 +1,5 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
+import { useState } from 'react';
 import GenUXProvider from './GenUXProvider';
 import GenUXBox from './GenUXBox';
 import ExamplePreview from './ExamplePreview';
@@ -5,12 +7,25 @@ import { useI18n } from './useI18n';
 
 export default function BoxDemo({ documentation = false }: { documentation?: boolean } = {}) {
   const { t } = useI18n();
+  const [samples, setSamples] = useState<'hide' | 'show'>('hide');
 
   return (
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
+      <ExampleSettings title="Box">
+        <ExampleChoice
+          label="Individual measurements"
+          value={samples}
+          onChange={setSamples}
+          options={[
+            ['hide', 'Hidden'],
+            ['show', 'Visible'],
+          ]}
+        />
+      </ExampleSettings>
       <ExamplePreview id="box-fulfilment" title={t('Order preparation times')}>
         <div className="genux-line-example">
           <GenUXBox
+            showSamples={samples === 'show'}
             title={t('Order preparation times')}
             description={t('One order in the north took 20 minutes. The median was four minutes.')}
             unit={t('Minutes')}
@@ -24,6 +39,7 @@ export default function BoxDemo({ documentation = false }: { documentation?: boo
       <ExamplePreview id="box-quartiles" title={t('Dispatch delays')}>
         <div className="genux-line-example">
           <GenUXBox
+            showSamples={samples === 'show'}
             title={t('Dispatch delays')}
             description={t('The middle two delays are 4 and 6 minutes. The median is 5.')}
             unit={t('Minutes')}

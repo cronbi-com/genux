@@ -17,21 +17,40 @@ export const tinyComponent: ComponentDoc = {
       description: 'Open the table to review the previous days.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXTiny from '../src/react/GenUXTiny';
+import { GenUXCard } from '../src/react/cards/GenUXCard';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-chart-variants.css';
+import '../src/styles/genux-card.css';
 
-export default function Example() {
+export default function Example({
+  mini = 'line',
+  tableMode = 'collapse',
+}: { mini?: 'line' | 'area' | 'column'; tableMode?: 'collapse' | 'always' } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXTiny
-        title={'Recent visits'}
-        description={'Friday has no reading yet.'}
-        variant="line"
-        categoryLabel={'Day'}
-        categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
-        series={{ id: 'total', label: 'Visits', values: [160,192,144,228,null] }}
-      />
+      <div className="genux-line-example">
+        <div className="genux-tiny-example">
+          <GenUXCard title={t('Store summary')} density="compact" outlined>
+            <GenUXTiny
+              collapsibleTable={tableMode === 'collapse'}
+              title={t('Recent visits')}
+              description={t('Friday has no reading yet.')}
+              variant={mini}
+              categoryLabel={t('Day')}
+              categories={[t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri')]}
+              series={{
+                id: 'total',
+                label: t('Visits'),
+                values: [160, 192, 144, 228, null],
+              }}
+            />
+          </GenUXCard>
+        </div>
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -42,21 +61,35 @@ export default function Example() {
       description: 'Use a small filled chart for a single total over time.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXTiny from '../src/react/GenUXTiny';
+import { GenUXCard } from '../src/react/cards/GenUXCard';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-chart-variants.css';
+import '../src/styles/genux-card.css';
 
-export default function Example() {
+export default function Example({
+  tableMode = 'collapse',
+}: { tableMode?: 'collapse' | 'always' } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXTiny
-        title={'Daily shipments'}
-        description={'Shipment volume rose after Tuesday.'}
-        variant="area"
-        categoryLabel={'Day'}
-        categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
-        series={{ id: 'total', label: 'Shipments', values: [24,16,22,35,48] }}
-      />
+      <div className="genux-line-example">
+        <div className="genux-tiny-example">
+          <GenUXCard title={t('Store summary')} density="compact" outlined>
+            <GenUXTiny
+              collapsibleTable={tableMode === 'collapse'}
+              title={t('Daily shipments')}
+              description={t('Shipment volume rose after Tuesday.')}
+              variant="area"
+              categoryLabel={t('Day')}
+              categories={[t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri')]}
+              series={{ id: 'total', label: t('Shipments'), values: [24, 16, 22, 35, 48] }}
+            />
+          </GenUXCard>
+        </div>
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -67,21 +100,35 @@ export default function Example() {
       description: 'Compare the individual days in a compact column chart.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXTiny from '../src/react/GenUXTiny';
+import { GenUXCard } from '../src/react/cards/GenUXCard';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-chart-variants.css';
+import '../src/styles/genux-card.css';
 
-export default function Example() {
+export default function Example({
+  tableMode = 'collapse',
+}: { tableMode?: 'collapse' | 'always' } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXTiny
-        title={'New customers'}
-        description={'The most customers joined on Wednesday.'}
-        variant="column"
-        categoryLabel={'Day'}
-        categories={['Mon', 'Tue', 'Wed', 'Thu', 'Fri']}
-        series={{ id: 'total', label: 'Customers', values: [28,35,58,33,46] }}
-      />
+      <div className="genux-line-example">
+        <div className="genux-tiny-example">
+          <GenUXCard title={t('Store summary')} density="compact" outlined>
+            <GenUXTiny
+              collapsibleTable={tableMode === 'collapse'}
+              title={t('New customers')}
+              description={t('The most customers joined on Wednesday.')}
+              variant="column"
+              categoryLabel={t('Day')}
+              categories={[t('Mon'), t('Tue'), t('Wed'), t('Thu'), t('Fri')]}
+              series={{ id: 'total', label: t('Customers'), values: [28, 35, 58, 33, 46] }}
+            />
+          </GenUXCard>
+        </div>
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -90,29 +137,75 @@ export default function Example() {
       id: 'progress',
       title: 'Packing progress',
       description: 'Reset the percentage and then clear the data.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXButton from '../src/react/GenUXButton';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXTiny from '../src/react/GenUXTiny';
+import { GenUXCard } from '../src/react/cards/GenUXCard';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-chart-variants.css';
+import '../src/styles/genux-card.css';
 
-export default function Example() {
+export default function Example({
+  tableMode = 'collapse',
+}: { tableMode?: 'collapse' | 'always' } = {}) {
+  const { t } = useI18n();
+  const [progress, setProgress] = useState<number | null>(76);
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXTiny
-        title={'Packing progress'}
-        description={'76% of the orders are packed.'}
-        variant="progress"
-        categoryLabel={'Day'}
-        categories={['Today']}
-        series={{ id: 'total', label: 'Packed (%)', values: [76] }}
-      />
+      <div className="genux-line-example">
+        <div className="genux-tiny-example">
+          <GenUXCard title={t('Store summary')} density="compact" outlined>
+            <GenUXTiny
+              collapsibleTable={tableMode === 'collapse'}
+              title={t('Packing progress')}
+              description={
+                progress === null
+                  ? t('Packing data has not arrived.')
+                  : progress === 0
+                    ? t('Packing has not started.')
+                    : t('76% of the orders are packed.')
+              }
+              variant="progress"
+              categoryLabel={t('Day')}
+              categories={progress === null ? [] : [t('Today')]}
+              series={{
+                id: 'total',
+                label: t('Packed (%)'),
+                values: progress === null ? [] : [progress],
+              }}
+            />
+          </GenUXCard>
+        </div>
+        <GenUXButton
+          size="sm"
+          fill="outline"
+          text={t(
+            progress === null
+              ? 'Load progress'
+              : progress === 0
+                ? 'Clear values'
+                : 'Reset progress',
+          )}
+          onClick={() => setProgress(progress === null ? 76 : progress === 0 ? null : 0)}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
     },
   ],
   api: [
+    {
+      property: 'collapsibleTable',
+      type: 'boolean',
+      defaultValue: 'true',
+      description: 'Use a disclosure for the values or leave the table visible.',
+    },
+
     {
       property: 'title',
       type: 'string',

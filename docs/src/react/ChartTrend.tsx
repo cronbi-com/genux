@@ -1,7 +1,14 @@
 import { useId, useState, type CSSProperties } from 'react';
 import ChartFrame from './ChartFrame';
 import { useI18n } from './useI18n';
-import { areaRuns, scaleFor, useChartData, type ChartProps, type ChartSeries } from './ChartData';
+import {
+  areaRuns,
+  scaleFor,
+  useChartData,
+  type ChartProps,
+  type TrendOptions,
+  type ChartSeries,
+} from './ChartData';
 
 function Mark({ index }: { index: number }) {
   switch (index % 4) {
@@ -67,9 +74,12 @@ function unitScale(series: ChartSeries, min: number, max: number) {
   return scaleFor(min < 0 ? -extent : 0, max > 0 ? extent : 0);
 }
 
-export default function ChartTrend(props: ChartProps & { variant: 'line' | 'area' | 'dual' }) {
+export default function ChartTrend(
+  props: ChartProps & TrendOptions & { variant: 'line' | 'area' | 'dual' },
+) {
   const { categories, series, variant } = props;
   const { t } = useI18n();
+  const step = props.interpolation === 'step';
   const dual = variant === 'dual';
   const { frame, rows, min, max, fallback } = useChartData(props);
   const group = useId();
@@ -116,7 +126,7 @@ export default function ChartTrend(props: ChartProps & { variant: 'line' | 'area
             <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
               {series.map((item, i) => (
                 <g key={item.id} data-series-style={i % 4}>
-                  {areaRuns(item.values, y).map((d, j) => (
+                  {areaRuns(item.values, y, step).map((d, j) => (
                     <path key={j} className="genux-area-fill" d={d} />
                   ))}
                 </g>
@@ -142,7 +152,17 @@ export default function ChartTrend(props: ChartProps & { variant: 'line' | 'area
               <g key={item.id} className="genux-line-series" data-series-style={j % 4}>
                 {item.values.map((n, i) => {
                   const previous = item.values[i - 1];
-                  return previous == null || n === null ? null : (
+                  return previous == null || n === null ? null : step ? (
+                    <g key={i}>
+                      <line
+                        x1={x(i - 1)}
+                        y1={lineY(previous) + '%'}
+                        x2={x(i)}
+                        y2={lineY(previous) + '%'}
+                      />
+                      <line x1={x(i)} y1={lineY(previous) + '%'} x2={x(i)} y2={lineY(n) + '%'} />
+                    </g>
+                  ) : (
                     <line
                       key={i}
                       x1={x(i - 1)}
@@ -153,7 +173,10 @@ export default function ChartTrend(props: ChartProps & { variant: 'line' | 'area
                   );
                 })}
                 {item.values.map((n, i) =>
-                  n === null ? null : (
+                  n === null ||
+                  (props.markers === 'selected' &&
+                    i !== active &&
+                    (item.values[i - 1] != null || item.values[i + 1] != null)) ? null : (
                     <svg
                       className="genux-line-point"
                       key={i}

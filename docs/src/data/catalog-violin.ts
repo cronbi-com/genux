@@ -17,19 +17,32 @@ export const violinComponent: ComponentDoc = {
       description: 'Compare the two shapes and inspect their measurements.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXViolin from '../src/react/GenUXViolin';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-statistics.css';
 
-export default function Example() {
+export default function Example({
+  samples = 'hide',
+  bandwidth = 1,
+}: { samples?: 'hide' | 'show'; bandwidth?: 1 | 0.5 | 2 } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXViolin
-        title="Time at checkout"
-        description="The second group has a higher median checkout time."
-        unit="Seconds"
-        groups={[{ label: 'Mobile app', values: [12, 13, 14, 14, 14, 15, 16, 17, 20, 22] }, { label: 'Website', values: [14, 15, 16, 19, 20, 21, 21, 22] }]}
-      />
+      <div className="genux-line-example">
+        <GenUXViolin
+          showSamples={samples === 'show'}
+          bandwidth={bandwidth}
+          title={t('Time at checkout')}
+          description={t('The second group has a higher median checkout time.')}
+          unit={t('Seconds')}
+          groups={[
+            { label: t('Mobile app'), values: [12, 13, 14, 14, 14, 15, 16, 17, 20, 22] },
+            { label: t('Website'), values: [14, 15, 16, 19, 20, 21, 21, 22] },
+          ]}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
@@ -40,25 +53,49 @@ export default function Example() {
       description: 'Read the median when all observations coincide.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXViolin from '../src/react/GenUXViolin';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-chart.css';
 import '../src/styles/genux-line.css';
 import '../src/styles/genux-statistics.css';
 
-export default function Example() {
+export default function Example({
+  samples = 'hide',
+  bandwidth = 1,
+}: { samples?: 'hide' | 'show'; bandwidth?: 1 | 0.5 | 2 } = {}) {
+  const { t } = useI18n();
+
   return (
     <GenUXProvider appearance="docs">
-      <GenUXViolin
-        title="Identical durations"
-        description="Each of the three orders took six minutes."
-        unit="Minutes"
-        groups={[{ label: 'North', values: [6, 6, 6] }]}
-      />
+      <div className="genux-line-example">
+        <GenUXViolin
+          showSamples={samples === 'show'}
+          bandwidth={bandwidth}
+          title={t('Identical durations')}
+          description={t('Each of the three orders took six minutes.')}
+          unit={t('Minutes')}
+          groups={[{ label: t('North'), values: [6, 6, 6] }]}
+        />
+      </div>
     </GenUXProvider>
   );
 }`,
     },
   ],
   api: [
+    {
+      property: 'showSamples',
+      type: 'boolean',
+      defaultValue: 'false',
+      description:
+        'Plot individual observations beside the summary and include their values in the table.',
+    },
+    {
+      property: 'bandwidth',
+      type: '0.5 | 1 | 2',
+      defaultValue: '1',
+      description: 'Multiply the Scott bandwidth. The original values and quartiles stay fixed.',
+    },
+
     {
       property: 'title',
       type: 'string',
