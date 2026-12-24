@@ -13,7 +13,7 @@ export type GenUXTimelineProps = {
   label: string;
   items: readonly GenUXTimelineItem[];
   reverse?: boolean;
-  mode?: 'start' | 'alternate';
+  mode?: 'start' | 'end' | 'alternate';
   emptyText?: ReactNode;
 };
 export default function GenUXTimeline({
@@ -39,7 +39,7 @@ export default function GenUXTimeline({
       {items.length ? (
         <Timeline
           reverse={reverse}
-          mode={wide ? mode : 'start'}
+          mode={mode === 'alternate' && !wide ? 'start' : mode}
           items={items.map(({ key, title, time, detail, pending }) => ({
             key,
             loading: pending,

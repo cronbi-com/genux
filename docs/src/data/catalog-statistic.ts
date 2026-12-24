@@ -17,41 +17,160 @@ export const statisticComponent: ComponentDoc = {
       description: 'Change language to see currency and number formatting update.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXStatistic from '../src/react/GenUXStatistic';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-statistic.css';
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXStatistic title="Net sales" currency="TRY" value={48260.5} precision={2} />
-  </GenUXProvider>;
+export default function Example({
+  precision = 2,
+  currency = 'TRY',
+  rateDigits = 1,
+}: {
+  precision?: 2 | 0 | 1 | 3;
+  currency?: 'TRY' | 'EUR' | 'USD';
+  rateDigits?: 1 | 0 | 2;
+} = {}) {
+  const { t, locale } = useI18n();
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-statistic-example">
+        <div className="genux-statistic-grid">
+          <GenUXStatistic
+            title={t('Net sales')}
+            currency={currency}
+            value={48260.5}
+            precision={precision}
+          />
+          <GenUXStatistic title={t('Orders received')} value={1248} />
+          <GenUXStatistic
+            title={t('Return rate')}
+            value={0.024}
+            formatter={(value) =>
+              new Intl.NumberFormat(locale === 'tr' ? 'tr-TR' : 'en-US', {
+                style: 'percent',
+                minimumFractionDigits: rateDigits,
+                maximumFractionDigits: rateDigits,
+              }).format(value)
+            }
+          />
+        </div>
+        <span className="genux-statistic-hint">
+          {t('Sample totals for the last seven days.')}
+        </span>
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
       id: 'states',
       title: 'Loading, zero and missing data',
       description: 'Compare a confirmed zero with an unknown customer rating.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXProvider from '../src/react/GenUXProvider';
+import GenUXButton from '../src/react/GenUXButton';
 import GenUXStatistic from '../src/react/GenUXStatistic';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-statistic.css';
 
 export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXStatistic title="Cancelled orders" value={0} />
-    <GenUXStatistic title="Customer rating" value={null} suffix="/ 5" />
-  </GenUXProvider>;
+  const { t } = useI18n();
+  const [loading, setLoading] = useState(false);
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-statistic-example">
+        <div className="genux-statistic-grid">
+          <GenUXStatistic title={t('New orders')} value={86} loading={loading} />
+          <GenUXStatistic title={t('Cancelled orders')} value={0} loading={loading} />
+          <GenUXStatistic
+            title={t('Customer rating')}
+            value={null}
+            suffix="/ 5"
+            loading={loading}
+          />
+        </div>
+        <GenUXButton
+          size="sm"
+          fill="outline"
+          text={loading ? t('Show values') : t('Show loading state')}
+          onClick={() => setLoading(!loading)}
+        />
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
       id: 'timers',
       title: 'Countdown and elapsed time',
       description: 'Start the ten-second example or measure time with the stopwatch.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXProvider from '../src/react/GenUXProvider';
+import GenUXButton from '../src/react/GenUXButton';
 import GenUXStatistic from '../src/react/GenUXStatistic';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-statistic.css';
 
-export default function Example({ deadline }: { deadline: number }) {
-  return <GenUXProvider appearance="docs">
-    <GenUXStatistic.Timer title="Time remaining" value={deadline} />
-  </GenUXProvider>;
+export default function Example() {
+  const { t } = useI18n();
+  const [deadline, setDeadline] = useState<number>();
+  const [finished, setFinished] = useState(false);
+  const [start, setStart] = useState<number>();
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-statistic-example">
+        <div className="genux-statistic-grid">
+          <div className="genux-statistic-timer">
+            {deadline === undefined ? (
+              <GenUXStatistic
+                title={t('Time remaining')}
+                value={10}
+                formatter={() => '00:00:10'}
+              />
+            ) : (
+              <GenUXStatistic.Timer
+                title={t('Time remaining')}
+                value={deadline}
+                onFinish={() => setFinished(true)}
+              />
+            )}
+            <GenUXButton
+              size="sm"
+              text={deadline === undefined ? t('Start countdown') : t('Restart countdown')}
+              onClick={() => {
+                setDeadline(Date.now() + 10000);
+                setFinished(false);
+              }}
+            />
+            <span role="status">{finished ? t('Time is up.') : ''}</span>
+          </div>
+          <div className="genux-statistic-timer">
+            {start === undefined ? (
+              <GenUXStatistic
+                title={t('Elapsed time')}
+                value={0}
+                formatter={() => '00:00:00'}
+              />
+            ) : (
+              <GenUXStatistic.Timer
+                type="countup"
+                title={t('Elapsed time')}
+                value={start}
+              />
+            )}
+            <GenUXButton
+              size="sm"
+              fill="outline"
+              text={start === undefined ? t('Start stopwatch') : t('Reset stopwatch')}
+              onClick={() => setStart(start === undefined ? Date.now() : undefined)}
+            />
+          </div>
+        </div>
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
   ],

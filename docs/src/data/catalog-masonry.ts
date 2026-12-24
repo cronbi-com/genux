@@ -17,52 +17,301 @@ export const masonryComponent: ComponentDoc = {
       description: 'Each card goes into the shortest available column.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXMasonry from '../src/react/GenUXMasonry';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-masonry.css';
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXMasonry label="Travel board" items={[
-      { key: 'walk', children: <article>Coastal walk</article> },
-      { key: 'boat', children: <article>Ferry tickets</article> },
-      { key: 'guide', children: <article>City guide</article> }
-    ]} />
-  </GenUXProvider>;
+export default function Example({
+  gutter = 16,
+  columns = 3,
+  minimum = 224,
+}: {
+  gutter?: 16 | 8 | 24 | 32;
+  columns?: 3 | 1 | 2 | 4;
+  minimum?: 224 | 160 | 280 | 320;
+} = {}) {
+  const { t } = useI18n();
+  const cards = [
+    {
+      key: 'coast',
+      children: (
+        <article>
+          <img alt="" src="/selection/coast.svg" />
+          <strong>{t('Coastal walk')}</strong>
+          <span>{t('Take the ferry to Kadıköy and follow the shoreline to Moda.')}</span>
+        </article>
+      ),
+    },
+    {
+      key: 'ticket',
+      children: (
+        <article>
+          <strong>{t('Ferry tickets')}</strong>
+          <span>{t('Two adults · 09:30')}</span>
+        </article>
+      ),
+    },
+    {
+      key: 'forest',
+      children: (
+        <article>
+          <img alt="" src="/selection/forest.svg" />
+          <strong>{t('Forest trail')}</strong>
+        </article>
+      ),
+    },
+    {
+      key: 'packing',
+      children: (
+        <article>
+          <strong>{t('Packing list')}</strong>
+          <span>
+            {t(
+              'Pack a light jacket and a refillable bottle. Keep a rain cover in the outer pocket.',
+            )}
+          </span>
+        </article>
+      ),
+    },
+    {
+      key: 'city',
+      children: (
+        <article>
+          <img alt="" src="/selection/city.svg" />
+          <strong>{t('City guide')}</strong>
+          <span>{t('Bookshops, markets and cafés along the route.')}</span>
+        </article>
+      ),
+    },
+    {
+      key: 'return',
+      children: (
+        <article>
+          <strong>{t('Return ferry')}</strong>
+          <span>{t('Meet at the pier at 18:00.')}</span>
+        </article>
+      ),
+    },
+  ];
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-masonry-example">
+        <GenUXMasonry
+          label={t('Travel board')}
+          items={cards}
+          columns={columns}
+          minColumnWidth={minimum}
+          gutter={gutter}
+        />
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
       id: 'resize',
       title: 'Changing card height',
       description: 'Reveal a longer route to move the cards below.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXMasonry from '../src/react/GenUXMasonry';
+import GenUXButton from '../src/react/GenUXButton';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-masonry.css';
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXMasonry label="Travel board" columns={2} items={[
-      { key: 'walk', children: <article>Coastal walk<p>Start at the ferry terminal and follow the shore.</p></article> },
-      { key: 'boat', children: <article>Ferry tickets</article> },
-      { key: 'guide', children: <article>City guide</article> }
-    ]} />
-  </GenUXProvider>;
+export default function Example({ gutter = 16 }: { gutter?: 16 | 8 | 24 | 32 } = {}) {
+  const { t } = useI18n();
+  const [expanded, setExpanded] = useState(false);
+  const cards = [
+    {
+      key: 'coast',
+      children: (
+        <article>
+          <img alt="" src="/selection/coast.svg" />
+          <strong>{t('Coastal walk')}</strong>
+          <span>{t('Take the ferry to Kadıköy and follow the shoreline to Moda.')}</span>
+        </article>
+      ),
+    },
+    {
+      key: 'ticket',
+      children: (
+        <article>
+          <strong>{t('Ferry tickets')}</strong>
+          <span>{t('Two adults · 09:30')}</span>
+        </article>
+      ),
+    },
+    {
+      key: 'forest',
+      children: (
+        <article>
+          <img alt="" src="/selection/forest.svg" />
+          <strong>{t('Forest trail')}</strong>
+        </article>
+      ),
+    },
+    {
+      key: 'packing',
+      children: (
+        <article>
+          <strong>{t('Packing list')}</strong>
+          <span>
+            {t(
+              'Pack a light jacket and a refillable bottle. Keep a rain cover in the outer pocket.',
+            )}
+          </span>
+        </article>
+      ),
+    },
+    {
+      key: 'city',
+      children: (
+        <article>
+          <img alt="" src="/selection/city.svg" />
+          <strong>{t('City guide')}</strong>
+          <span>{t('Bookshops, markets and cafés along the route.')}</span>
+        </article>
+      ),
+    },
+    {
+      key: 'return',
+      children: (
+        <article>
+          <strong>{t('Return ferry')}</strong>
+          <span>{t('Meet at the pier at 18:00.')}</span>
+        </article>
+      ),
+    },
+  ];
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-masonry-example">
+        <GenUXButton
+          size="sm"
+          fill="outline"
+          text={t(expanded ? 'Hide route' : 'Show route')}
+          onClick={() => setExpanded(!expanded)}
+        />
+        <GenUXMasonry
+          label={t('Route notes')}
+          columns={2}
+          gutter={gutter}
+          items={[
+            {
+              key: 'route',
+              children: (
+                <article>
+                  <strong>{t('Walking route')}</strong>
+                  {expanded && (
+                    <span>
+                      {t(
+                        'Start at the pier. Turn left at the bookshop and follow the signs to the park. Allow an extra half hour for the market on the way back.',
+                      )}
+                    </span>
+                  )}
+                </article>
+              ),
+            },
+            ...cards.slice(1, 4),
+          ]}
+        />
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
       id: 'collection',
       title: 'Add and remove cards',
       description: 'Switch between two cards and the whole collection.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXMasonry from '../src/react/GenUXMasonry';
+import GenUXButton from '../src/react/GenUXButton';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-masonry.css';
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXMasonry label="Travel board" gutter={12} items={[
-      { key: 'walk', children: <article>Coastal walk</article> },
-      { key: 'boat', children: <article>Ferry tickets</article> },
-      { key: 'guide', children: <article>City guide</article> }
-    ]} />
-  </GenUXProvider>;
+export default function Example({ gutter = 16 }: { gutter?: 16 | 8 | 24 | 32 } = {}) {
+  const { t } = useI18n();
+  const [count, setCount] = useState(2);
+  const cards = [
+    {
+      key: 'coast',
+      children: (
+        <article>
+          <img alt="" src="/selection/coast.svg" />
+          <strong>{t('Coastal walk')}</strong>
+          <span>{t('Take the ferry to Kadıköy and follow the shoreline to Moda.')}</span>
+        </article>
+      ),
+    },
+    {
+      key: 'ticket',
+      children: (
+        <article>
+          <strong>{t('Ferry tickets')}</strong>
+          <span>{t('Two adults · 09:30')}</span>
+        </article>
+      ),
+    },
+    {
+      key: 'forest',
+      children: (
+        <article>
+          <img alt="" src="/selection/forest.svg" />
+          <strong>{t('Forest trail')}</strong>
+        </article>
+      ),
+    },
+    {
+      key: 'packing',
+      children: (
+        <article>
+          <strong>{t('Packing list')}</strong>
+          <span>
+            {t(
+              'Pack a light jacket and a refillable bottle. Keep a rain cover in the outer pocket.',
+            )}
+          </span>
+        </article>
+      ),
+    },
+    {
+      key: 'city',
+      children: (
+        <article>
+          <img alt="" src="/selection/city.svg" />
+          <strong>{t('City guide')}</strong>
+          <span>{t('Bookshops, markets and cafés along the route.')}</span>
+        </article>
+      ),
+    },
+    {
+      key: 'return',
+      children: (
+        <article>
+          <strong>{t('Return ferry')}</strong>
+          <span>{t('Meet at the pier at 18:00.')}</span>
+        </article>
+      ),
+    },
+  ];
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-masonry-example">
+        <GenUXButton
+          size="sm"
+          fill="outline"
+          text={t(count === 2 ? 'Show all cards' : 'Show two cards')}
+          onClick={() => setCount(count === 2 ? cards.length : 2)}
+        />
+        <GenUXMasonry label={t('Saved places')} items={cards.slice(0, count)} gutter={12} />
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
   ],

@@ -1,4 +1,5 @@
-import { useSyncExternalStore, useId, useRef, useState, useEffect } from 'react';
+import { useReducedMotion } from './useReducedMotion';
+import { useId, useRef, useState, useEffect } from 'react';
 import GenUXMediaFrame, { type GenUXMediaFrameProps } from './GenUXMediaFrame';
 import GenUXButton from './GenUXButton';
 import GenUXIcon from './GenUXIcon';
@@ -32,6 +33,9 @@ function Preview({
   move: (step: number) => void;
 }) {
   const { t } = useI18n();
+  const [angle, setAngle] = useState(0);
+  const [aspect, setAspect] = useState(1);
+  const sideways = angle % 180 !== 0;
   const [zoom, setZoom] = useState(100);
   const [failed, setFailed] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -42,6 +46,7 @@ function Preview({
     node.scrollTop = 0;
     node.scrollLeft = 0;
     setZoom(100);
+    setAngle(0);
     setFailed(false);
   }, [item.id, item.src]);
   const changeZoom = (next: number) => {
@@ -103,13 +108,25 @@ function Preview({
         {failed ? (
           <p>{t('Image unavailable')}</p>
         ) : (
-          <img
-            src={item.src}
-            alt={item.alt}
-            key={item.src}
-            style={{ width: zoom + '%' }}
-            onError={() => setFailed(true)}
-          />
+          <div
+            className="genux-image-rotation"
+            style={{ width: zoom + '%', aspectRatio: sideways ? 1 / aspect : aspect }}
+          >
+            <img
+              src={item.src}
+              onLoad={e => {
+                const img = e.currentTarget;
+                if (img.naturalHeight) setAspect(img.naturalWidth / img.naturalHeight);
+              }}
+              alt={item.alt}
+              key={item.src}
+              style={{
+                width: sideways ? aspect * 100 + '%' : '100%',
+                transform: 'translate(-50%, -50%) rotate(' + angle + 'deg)',
+              }}
+              onError={() => setFailed(true)}
+            />
+          </div>
         )}
       </div>
       <div className="genux-image-toolbar">
@@ -138,36 +155,36 @@ function Preview({
           disabled={zoom === 300 || failed}
           onClick={() => changeZoom(zoom + 50)}
         />
+        <GenUXButton
+          size="sm"
+          fill="outline"
+          text={t('Rotate 90°')}
+          disabled={failed}
+          onClick={() => {
+            setAngle(v => (v + 90) % 360);
+            changeZoom(100);
+          }}
+        />
       </div>
       <span className="genux-image-help" id={description}>
         {t('Use + or − to zoom. Scroll to see the enlarged image.')}
       </span>
       <span className="genux-image-info" role="status" aria-atomic="true">
-        {item.caption || item.alt} · {zoom}%{count > 1 ? ' · ' + position + ' / ' + count : ''}
+        {item.caption || item.alt} · {zoom}%{angle ? ' · ' + angle + '°' : ''}
+        {count > 1 ? ' · ' + position + ' / ' + count : ''}
       </span>
     </div>
   );
 }
 
-// A suppressed CSS animation cannot fire animationend. Disable native dialog motion too.
-const motionQuery = '(prefers-reduced-motion: reduce)';
-function observeMotion(notify: () => void) {
-  const media = window.matchMedia(motionQuery);
-  media.addEventListener('change', notify);
-  return () => media.removeEventListener('change', notify);
-}
-function motionReduced() {
-  return window.matchMedia(motionQuery).matches;
-}
-function serverMotionReduced() {
-  return false;
-}
-
 function Gallery({ items, preview = true, label, getPreviewContainer }: GenUXGalleryProps) {
   const { t } = useI18n();
-  const reduced = useSyncExternalStore(observeMotion, motionReduced, serverMotionReduced);
+  const reduced = useReducedMotion();
   const [active, setActive] = useState<string>();
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!preview) setOpen(false);
+  }, [preview]);
   const origin = useRef<HTMLButtonElement>(null);
   const [host, setHost] = useState<HTMLElement>();
   const eligible = items.filter(

@@ -1,5 +1,5 @@
 import { QRCode, Spin } from 'antd';
-import type { ReactNode } from 'react';
+import { useRef, type ReactNode } from 'react';
 import GenUXButton from './GenUXButton';
 import { useI18n } from './useI18n';
 
@@ -9,6 +9,8 @@ export type GenUXQRCodeProps = {
   alternative: ReactNode;
   status?: 'active' | 'loading' | 'expired' | 'scanned';
   onRefresh?: () => void;
+  downloadable?: boolean;
+  boostLevel?: boolean;
   size?: number;
   errorLevel?: 'L' | 'M' | 'Q' | 'H';
 };
@@ -18,6 +20,8 @@ export default function GenUXQRCode({
   alternative,
   status = 'active',
   onRefresh,
+  downloadable = false,
+  boostLevel = true,
   size = 192,
   errorLevel = 'M',
 }: GenUXQRCodeProps) {
@@ -27,6 +31,19 @@ export default function GenUXQRCode({
   const capacity = { L: 2953, M: 2331, Q: 1663, H: 1273 }[errorLevel];
   const active =
     status === 'active' && !!value.trim() && new TextEncoder().encode(value).length <= capacity;
+  const surface = useRef<HTMLDivElement>(null);
+  function download() {
+    const svg = surface.current?.querySelector('svg')?.cloneNode(true);
+    if (!active || !(svg instanceof window.SVGSVGElement)) return;
+    svg.setAttribute('width', String(pixels));
+    svg.setAttribute('height', String(pixels));
+    const link = document.createElement('a');
+    link.download = 'qr-code.svg';
+    link.href =
+      'data:image/svg+xml;charset=utf-8,' +
+      encodeURIComponent(new window.XMLSerializer().serializeToString(svg));
+    link.click();
+  }
   const message =
     status === 'expired'
       ? t('Code expired')
@@ -39,7 +56,7 @@ export default function GenUXQRCode({
             : t('Code unavailable');
   return (
     <div className="genux-qr-code" role="group" aria-label={label}>
-      <div className="genux-qr-surface" style={{ width: pixels }} aria-hidden="true">
+      <div ref={surface} className="genux-qr-surface" style={{ width: pixels }} aria-hidden="true">
         {active ? (
           <QRCode
             value={value}
@@ -50,6 +67,7 @@ export default function GenUXQRCode({
             color="black"
             bgColor="white"
             marginSize={4}
+            boostLevel={boostLevel}
             errorLevel={errorLevel}
           />
         ) : status === 'loading' ? (
@@ -60,6 +78,9 @@ export default function GenUXQRCode({
       </div>
       <span role="status">{message}</span>
       {status === 'active' && <div>{alternative}</div>}
+      {downloadable && active && (
+        <GenUXButton size="sm" fill="outline" text={t('Download QR code')} onClick={download} />
+      )}
       {status === 'expired' && onRefresh && (
         <GenUXButton size="sm" fill="outline" text={t('Refresh code')} onClick={onRefresh} />
       )}

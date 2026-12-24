@@ -1,3 +1,4 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
 import { useState } from 'react';
 import GenUXProvider from './GenUXProvider';
 import GenUXMasonry from './GenUXMasonry';
@@ -7,6 +8,9 @@ import { useI18n } from './useI18n';
 
 export default function MasonryDemo({ documentation = false }: { documentation?: boolean } = {}) {
   const { t } = useI18n();
+  const [gutter, setGutter] = useState<16 | 8 | 24 | 32>(16);
+  const [columns, setColumns] = useState<3 | 1 | 2 | 4>(3);
+  const [minimum, setMinimum] = useState<224 | 160 | 280 | 320>(224);
   const [expanded, setExpanded] = useState(false);
   const [count, setCount] = useState(2);
   const cards = [
@@ -73,9 +77,50 @@ export default function MasonryDemo({ documentation = false }: { documentation?:
   ];
   return (
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
+      <ExampleSettings title="Masonry">
+        <ExampleChoice
+          label="Card spacing (px)"
+          value={gutter}
+          onChange={setGutter}
+          options={[
+            [16, '16'],
+            [8, '8'],
+            [24, '24'],
+            [32, '32'],
+          ]}
+        />
+        <ExampleChoice
+          label="Board column limit"
+          value={columns}
+          onChange={setColumns}
+          options={[
+            [3, '3'],
+            [1, '1'],
+            [2, '2'],
+            [4, '4'],
+          ]}
+        />
+        <ExampleChoice
+          label="Minimum column width (px)"
+          value={minimum}
+          onChange={setMinimum}
+          options={[
+            [224, '224'],
+            [160, '160'],
+            [280, '280'],
+            [320, '320'],
+          ]}
+        />
+      </ExampleSettings>
       <ExamplePreview id="masonry-board" title={t('Travel board')}>
         <div className="genux-masonry-example">
-          <GenUXMasonry label={t('Travel board')} items={cards} />
+          <GenUXMasonry
+            label={t('Travel board')}
+            items={cards}
+            columns={columns}
+            minColumnWidth={minimum}
+            gutter={gutter}
+          />
         </div>
       </ExamplePreview>
       <ExamplePreview id="masonry-resize" title={t('Changing card height')}>
@@ -89,6 +134,7 @@ export default function MasonryDemo({ documentation = false }: { documentation?:
           <GenUXMasonry
             label={t('Route notes')}
             columns={2}
+            gutter={gutter}
             items={[
               {
                 key: 'route',

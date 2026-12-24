@@ -1,4 +1,6 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
 import { useState } from 'react';
+import { usePreviewContext } from './PreviewContext';
 import GenUXDescriptions from './GenUXDescriptions';
 import GenUXButton from './GenUXButton';
 import GenUXProvider from './GenUXProvider';
@@ -9,13 +11,61 @@ export default function DescriptionsDemo({
   documentation = false,
 }: { documentation?: boolean } = {}) {
   const { t } = useI18n();
+  const [borders, setBorders] = useState<'shown' | 'hidden'>('shown');
+  const [orderLayout, setOrderLayout] = useState<'horizontal' | 'vertical'>('horizontal');
+  const [columnLimit, setColumnLimit] = useState<3 | 2 | 1>(3);
+  const [density, setDensity] = useState<'middle' | 'small' | 'default'>('middle');
   const [showNote, setShowNote] = useState(false);
-  const [bordered, setBordered] = useState(true);
+  const standalone = usePreviewContext() !== null || !documentation;
+  const bordered = borders === 'shown';
   return (
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
+      <ExampleSettings title="Descriptions">
+        <ExampleChoice
+          label="Product borders"
+          value={borders}
+          onChange={setBorders}
+          options={[
+            ['shown', 'Visible'],
+            ['hidden', 'Hidden'],
+          ]}
+        />
+        <ExampleChoice
+          label="Order layout"
+          value={orderLayout}
+          onChange={setOrderLayout}
+          options={[
+            ['horizontal', 'Horizontal'],
+            ['vertical', 'Vertical'],
+          ]}
+        />
+        <ExampleChoice
+          label="Order column limit"
+          value={columnLimit}
+          onChange={setColumnLimit}
+          options={[
+            [3, '3'],
+            [2, '2'],
+            [1, '1'],
+          ]}
+        />
+        <ExampleChoice
+          label="Record size"
+          value={density}
+          onChange={setDensity}
+          options={[
+            ['middle', 'Medium'],
+            ['small', 'Small'],
+            ['default', 'Large'],
+          ]}
+        />
+      </ExampleSettings>
       <ExamplePreview id="descriptions-order" title={t('Order summary')}>
         <div className="genux-descriptions-example">
           <GenUXDescriptions
+            column={columnLimit}
+            layout={orderLayout}
+            size={density}
             title={t('Order summary')}
             items={[
               { key: 'order', label: t('Order number'), children: 'GX-2026-00482' },
@@ -35,17 +85,20 @@ export default function DescriptionsDemo({
       <ExamplePreview id="descriptions-product" title={t('Product specifications')}>
         <div className="genux-descriptions-example">
           <GenUXDescriptions
+            size={density}
             column={2}
             layout="vertical"
             title={t('Travel backpack')}
             bordered={bordered}
             extra={
-              <GenUXButton
-                size="sm"
-                fill="text"
-                text={bordered ? t('Hide borders') : t('Show borders')}
-                onClick={() => setBordered(!bordered)}
-              />
+              standalone && (
+                <GenUXButton
+                  size="sm"
+                  fill="text"
+                  text={bordered ? t('Hide borders') : t('Show borders')}
+                  onClick={() => setBorders(bordered ? 'hidden' : 'shown')}
+                />
+              )
             }
             items={[
               { key: 'volume', label: t('Capacity'), children: '24 L' },

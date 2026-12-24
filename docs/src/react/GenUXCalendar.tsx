@@ -7,6 +7,7 @@ export type GenUXCalendarProps = {
   value: string;
   onSelect: (date: string) => void;
   defaultMode?: 'month' | 'year';
+  disabledDate?: (date: string) => boolean;
   weekStartsOn?: 0 | 1;
   events?: Readonly<Record<string, readonly string[]>>;
 };
@@ -21,6 +22,7 @@ export default function GenUXCalendar({
   value,
   onSelect,
   defaultMode = 'month',
+  disabledDate,
   weekStartsOn,
   events,
 }: GenUXCalendarProps) {
@@ -139,6 +141,7 @@ export default function GenUXCalendar({
                   : dateOf(year, month, index + 1);
                 const key = iso(date);
                 const selected = yearView ? value.slice(0, 7) === key.slice(0, 7) : value === key;
+                const blocked = !yearView && disabledDate?.(key);
                 const notes = yearView ? undefined : events?.[key];
                 const name = yearView ? header.format(date) : full.format(date);
                 return (
@@ -146,6 +149,7 @@ export default function GenUXCalendar({
                     <button
                       type="button"
                       data-date={key}
+                      aria-disabled={blocked || undefined}
                       tabIndex={key === cursor ? 0 : -1}
                       aria-label={notes?.length ? [name, ...notes].join(', ') : name}
                       onKeyDown={event => keyDown(event, date, col)}
@@ -154,7 +158,7 @@ export default function GenUXCalendar({
                         if (yearView) {
                           restoreFocus.current = true;
                           setMode('month');
-                        } else onSelect(key);
+                        } else if (!blocked) onSelect(key);
                       }}
                     >
                       {yearView ? short.format(date) : index + 1}

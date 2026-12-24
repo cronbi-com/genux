@@ -1,3 +1,4 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
 import { useState } from 'react';
 import GenUXProvider from './GenUXProvider';
 import GenUXTimeline from './GenUXTimeline';
@@ -7,10 +8,33 @@ import { useI18n } from './useI18n';
 
 export default function TimelineDemo({ documentation = false }: { documentation?: boolean } = {}) {
   const { t } = useI18n();
+  const [side, setSide] = useState<'start' | 'end' | 'alternate'>('start');
+  const [pending, setPending] = useState<'pending' | 'complete'>('pending');
   const [reverse, setReverse] = useState(false);
   const [show, setShow] = useState(true);
   return (
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
+      <ExampleSettings title="Timeline">
+        <ExampleChoice
+          label="Shipment layout"
+          value={side}
+          onChange={setSide}
+          options={[
+            ['start', 'Start'],
+            ['end', 'End'],
+            ['alternate', 'Alternating'],
+          ]}
+        />
+        <ExampleChoice
+          label="Quality check"
+          value={pending}
+          onChange={setPending}
+          options={[
+            ['pending', 'In progress'],
+            ['complete', 'Check complete'],
+          ]}
+        />
+      </ExampleSettings>
       <ExamplePreview id="timeline-shipment" title={t('Shipment history')}>
         <div className="genux-timeline-example">
           <GenUXButton
@@ -21,6 +45,7 @@ export default function TimelineDemo({ documentation = false }: { documentation?
           />
           <GenUXTimeline
             label={t('Shipment history')}
+            mode={side}
             reverse={reverse}
             items={[
               {
@@ -78,7 +103,12 @@ export default function TimelineDemo({ documentation = false }: { documentation?
               show
                 ? [
                     { key: 'received', title: t('Return received') },
-                    { key: 'inspect', title: t('Quality check'), pending: true },
+                    {
+                      key: 'inspect',
+                      title: t('Quality check'),
+                      pending: pending === 'pending',
+                      detail: pending === 'complete' ? t('Check complete') : undefined,
+                    },
                   ]
                 : []
             }

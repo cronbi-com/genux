@@ -1,3 +1,4 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
 import { useState, useRef } from 'react';
 import GenUXProvider from './GenUXProvider';
 import { GenUXFeedbackScope } from './GenUXFeedback';
@@ -8,6 +9,9 @@ import { useI18n } from './useI18n';
 
 export default function ImageDemo({ documentation = false }: { documentation?: boolean } = {}) {
   const { t } = useI18n();
+  const [ratio, setRatio] = useState<'landscape' | 'square' | 'portrait'>('landscape');
+  const [fit, setFit] = useState<'cover' | 'contain'>('cover');
+  const [viewer, setViewer] = useState<'enabled' | 'disabled'>('enabled');
   const [available, setAvailable] = useState(false);
   // Place the modal outside the scaled device. An expanded native dialog owns its top layer.
   const host = useRef<HTMLDivElement>(null);
@@ -32,16 +36,53 @@ export default function ImageDemo({ documentation = false }: { documentation?: b
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
       <GenUXFeedbackScope>
         <div className="genux-feedback-portal" ref={host} />
+        <ExampleSettings title="Image">
+          <ExampleChoice
+            label="Frame ratio"
+            value={ratio}
+            onChange={setRatio}
+            options={[
+              ['landscape', 'Landscape'],
+              ['square', 'Square'],
+              ['portrait', 'Portrait'],
+            ]}
+          />
+          <ExampleChoice
+            label="Image fit"
+            value={fit}
+            onChange={setFit}
+            options={[
+              ['cover', 'Fill frame'],
+              ['contain', 'Fit entire image'],
+            ]}
+          />
+          <ExampleChoice
+            label="Single image preview"
+            value={viewer}
+            onChange={setViewer}
+            options={[
+              ['enabled', 'Enabled'],
+              ['disabled', 'Disabled'],
+            ]}
+          />
+        </ExampleSettings>
         <ExamplePreview id="image-preview" title={t('Image preview')}>
           <div className="genux-image-example genux-image-example-single">
             <GenUXImage
               getPreviewContainer={container}
+              fit={fit}
+              ratio={ratio}
+              preview={viewer === 'enabled'}
               src="/selection/coast.svg"
               alt={t('Sailboat near a sandy beach')}
               caption={t('Coast')}
             />
             <span className="genux-image-caption">
-              {t('Open the image to inspect the details.')}
+              {t(
+                viewer === 'enabled'
+                  ? 'Open the image to inspect the details.'
+                  : 'Preview is turned off.',
+              )}
             </span>
           </div>
         </ExamplePreview>
@@ -50,7 +91,7 @@ export default function ImageDemo({ documentation = false }: { documentation?: b
             <GenUXImage.Gallery
               getPreviewContainer={container}
               label={t('Landscape collection')}
-              items={images}
+              items={images.map(image => ({ ...image, fit, ratio }))}
             />
             <span className="genux-image-caption">
               {t(

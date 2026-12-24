@@ -15,17 +15,56 @@ export const timelineComponent: ComponentDoc = {
       id: 'shipment',
       title: 'Shipment history',
       description: 'Switch between the first and most recent scan.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXTimeline from '../src/react/GenUXTimeline';
+import GenUXButton from '../src/react/GenUXButton';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-timeline.css';
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXTimeline label="Shipment history" reverse items={[
-      { key: 'sent', title: 'Dispatched', time: { dateTime: '2026-12-17', label: '17 Dec' } },
-      { key: 'arrived', title: 'Ready for pickup' }
-    ]} />
-  </GenUXProvider>;
+export default function Example({
+  side = 'start',
+}: { side?: 'start' | 'end' | 'alternate' } = {}) {
+  const { t } = useI18n();
+  const [reverse, setReverse] = useState(false);
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-timeline-example">
+        <GenUXButton
+          fill="outline"
+          size="sm"
+          text={t(reverse ? 'Oldest first' : 'Newest first')}
+          onClick={() => setReverse(!reverse)}
+        />
+        <GenUXTimeline
+          label={t('Shipment history')}
+          mode={side}
+          reverse={reverse}
+          items={[
+            {
+              key: 'placed',
+              time: { dateTime: '2026-12-16T09:10:00+03:00', label: t('16 Dec · 09:10') },
+              title: t('Order confirmed'),
+              detail: t('Payment received for order GX-284.'),
+            },
+            {
+              key: 'sent',
+              time: { dateTime: '2026-12-17T14:30:00+03:00', label: t('17 Dec · 14:30') },
+              title: t('Handed to the carrier'),
+              detail: t('The parcel left the İstanbul warehouse.'),
+            },
+            {
+              key: 'arrival',
+              time: { dateTime: '2026-12-18T11:40:00+03:00', label: t('18 Dec · 11:40') },
+              title: t('Ready for pickup'),
+              detail: t('Collect your parcel at the Moda branch.'),
+            },
+          ]}
+        />
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
@@ -34,29 +73,86 @@ export default function Example() {
       description: 'Use both sides of the line when there is room.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXTimeline from '../src/react/GenUXTimeline';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-timeline.css';
 
 export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXTimeline label="Project" mode="alternate" items={[
-      { key: 'review', title: 'Design review' },
-      { key: 'release', title: 'Release' }
-    ]} />
-  </GenUXProvider>;
+  const { t } = useI18n();
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-timeline-example">
+        <GenUXTimeline
+          label={t('Project milestones')}
+          mode="alternate"
+          items={[
+            {
+              key: 'scope',
+              title: t('Scope agreed'),
+              detail: t('The team chose the first three product categories.'),
+            },
+            {
+              key: 'review',
+              title: t('Design review'),
+              detail: t('Product cards were checked on narrow screens.'),
+            },
+            {
+              key: 'release',
+              title: t('Collection published'),
+              detail: t('The new catalogue is available in both languages.'),
+            },
+          ]}
+        />
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
       id: 'updates',
       title: 'Pending and empty states',
       description: 'Clear and restore a return history.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXTimeline from '../src/react/GenUXTimeline';
+import GenUXButton from '../src/react/GenUXButton';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-timeline.css';
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXTimeline label="Returns" items={[{key:'check', title:'Quality check', pending:true}]} />
-  </GenUXProvider>;
+export default function Example({
+  pending = 'pending',
+}: { pending?: 'pending' | 'complete' } = {}) {
+  const { t } = useI18n();
+  const [show, setShow] = useState(true);
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-timeline-example">
+        <GenUXTimeline
+          label={t('Return history')}
+          items={
+            show
+              ? [
+                  { key: 'received', title: t('Return received') },
+                  {
+                    key: 'inspect',
+                    title: t('Quality check'),
+                    pending: pending === 'pending',
+                    detail: pending === 'complete' ? t('Check complete') : undefined,
+                  },
+                ]
+              : []
+          }
+        />
+        <GenUXButton
+          size="sm"
+          fill="outline"
+          text={t(show ? 'Clear history' : 'Restore history')}
+          onClick={() => setShow(!show)}
+        />
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
   ],
@@ -93,7 +189,7 @@ export default function Example() {
     },
     {
       property: 'mode',
-      type: "'start' | 'alternate'",
+      type: "'start' | 'end' | 'alternate'",
       defaultValue: 'start',
       description: 'Place events on one or both sides.',
     },

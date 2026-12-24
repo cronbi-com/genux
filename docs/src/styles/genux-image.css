@@ -78,7 +78,14 @@
   outline: none;
   border-block-end-color: var(--focus-color);
 }
+.genux-image-rotation {
+  position: relative;
+  overflow: clip;
+}
 .genux-image-scroll img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
   display: block;
   height: auto;
   max-width: none;

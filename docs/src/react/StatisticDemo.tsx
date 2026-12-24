@@ -1,3 +1,4 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
 import { useState } from 'react';
 import GenUXProvider from './GenUXProvider';
 import GenUXButton from './GenUXButton';
@@ -7,16 +8,57 @@ import { useI18n } from './useI18n';
 
 export default function StatisticDemo({ documentation = false }: { documentation?: boolean } = {}) {
   const { t, locale } = useI18n();
+  const [precision, setPrecision] = useState<2 | 0 | 1 | 3>(2);
+  const [currency, setCurrency] = useState<'TRY' | 'EUR' | 'USD'>('TRY');
+  const [rateDigits, setRateDigits] = useState<1 | 0 | 2>(1);
   const [loading, setLoading] = useState(false);
   const [deadline, setDeadline] = useState<number>();
   const [finished, setFinished] = useState(false);
   const [start, setStart] = useState<number>();
   return (
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
+      <ExampleSettings title="Statistic">
+        <ExampleChoice
+          label="Net sales · decimal places"
+          value={precision}
+          onChange={setPrecision}
+          options={[
+            [2, '2'],
+            [0, '0'],
+            [1, '1'],
+            [3, '3'],
+          ]}
+        />
+        <ExampleChoice
+          label="Sample currency"
+          value={currency}
+          onChange={setCurrency}
+          options={[
+            ['TRY', 'TRY'],
+            ['EUR', 'EUR'],
+            ['USD', 'USD'],
+          ]}
+        />
+        <ExampleChoice
+          label="Return rate · decimal places"
+          value={rateDigits}
+          onChange={setRateDigits}
+          options={[
+            [1, '1'],
+            [0, '0'],
+            [2, '2'],
+          ]}
+        />
+      </ExampleSettings>
       <ExamplePreview id="statistic-overview" title={t('Sales figures')}>
         <div className="genux-statistic-example">
           <div className="genux-statistic-grid">
-            <GenUXStatistic title={t('Net sales')} currency="TRY" value={48260.5} precision={2} />
+            <GenUXStatistic
+              title={t('Net sales')}
+              currency={currency}
+              value={48260.5}
+              precision={precision}
+            />
             <GenUXStatistic title={t('Orders received')} value={1248} />
             <GenUXStatistic
               title={t('Return rate')}
@@ -24,8 +66,8 @@ export default function StatisticDemo({ documentation = false }: { documentation
               formatter={value =>
                 new Intl.NumberFormat(locale === 'tr' ? 'tr-TR' : 'en-US', {
                   style: 'percent',
-                  minimumFractionDigits: 1,
-                  maximumFractionDigits: 1,
+                  minimumFractionDigits: rateDigits,
+                  maximumFractionDigits: rateDigits,
                 }).format(value)
               }
             />

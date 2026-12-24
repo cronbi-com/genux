@@ -17,47 +17,143 @@ export const qrCodeComponent: ComponentDoc = {
       description: 'Use the same pickup number with or without a camera.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXQRCode from '../src/react/GenUXQRCode';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-qr-code.css';
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXQRCode value="GX-284" label="Pickup code" alternative="GX-284" />
-  </GenUXProvider>;
+export default function Example({
+  pixels = 192,
+  correction = 'M',
+}: { pixels?: 192 | 128 | 160 | 256 | 320; correction?: 'M' | 'L' | 'Q' | 'H' } = {}) {
+  const { t } = useI18n();
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-qr-example">
+        <GenUXQRCode
+          label={t('Pickup code')}
+          downloadable
+          size={pixels}
+          boostLevel={false} errorLevel={correction}
+          value="GX-284"
+          alternative={t('Show this number at pickup · GX-284')}
+        />
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
       id: 'status',
       title: 'Code lifecycle',
       description: 'Refresh an expired ticket and simulate a scan locally.',
-      code: `import { useState } from 'react';
+      code: `import { useEffect, useState } from 'react';
 import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXQRCode from '../src/react/GenUXQRCode';
+import GenUXButton from '../src/react/GenUXButton';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-qr-code.css';
 
 export default function Example() {
-  const [expired, setExpired] = useState(true);
-  return <GenUXProvider appearance="docs">
-    <GenUXQRCode value="DEMO-0001" label="Sample ticket" alternative="DEMO-0001"
-      status={expired?'expired':'active'} onRefresh={()=>setExpired(false)} />
-  </GenUXProvider>;
+  const { t } = useI18n();
+  const [status, setStatus] = useState<'expired' | 'loading' | 'active' | 'scanned'>(
+    'expired',
+  );
+  const [version, setVersion] = useState(0);
+  useEffect(() => {
+    if (status !== 'loading') return;
+    const handle = setTimeout(() => {
+      setVersion((value) => value + 1);
+      setStatus('active');
+    }, 800);
+    return () => clearTimeout(handle);
+  }, [status]);
+  const ticket = 'DEMO-' + String(version).padStart(4, '0');
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-qr-example">
+        <GenUXQRCode
+          label={t('Sample ticket')}
+          value={ticket}
+          alternative={ticket}
+          status={status}
+          onRefresh={() => setStatus('loading')}
+        />
+        {status === 'active' && (
+          <GenUXButton
+            size="sm"
+            fill="outline"
+            text={t('Simulate scan')}
+            onClick={() => setStatus('scanned')}
+          />
+        )}
+        {status === 'scanned' && (
+          <GenUXButton
+            size="sm"
+            fill="outline"
+            text={t('Reset demo')}
+            onClick={() => setStatus('expired')}
+          />
+        )}
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
       id: 'size',
       title: 'Code size',
       description: 'Change the display size without changing the content.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXQRCode from '../src/react/GenUXQRCode';
+import GenUXButton from '../src/react/GenUXButton';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-qr-code.css';
 
 export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXQRCode value="MODA-07" alternative="MODA-07" label="Collection point" size={288} errorLevel="Q" />
-  </GenUXProvider>;
+  const { t } = useI18n();
+  const [collectionSize, setCollectionSize] = useState<160 | 288>(160);
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-qr-example">
+        <GenUXQRCode
+          label={t('Collection point')}
+          value="MODA-07"
+          alternative="MODA-07"
+          size={collectionSize}
+          errorLevel="Q"
+        />
+        {
+          <GenUXButton
+            size="sm"
+            fill="outline"
+            text={t(collectionSize === 288 ? 'Reduce code size' : 'Enlarge code')}
+            onClick={() => setCollectionSize(collectionSize === 288 ? 160 : 288)}
+          />
+        }
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
   ],
   api: [
+    {
+      property: 'boostLevel',
+      type: 'boolean',
+      defaultValue: 'true',
+      description: 'Allow a stronger correction level when it fits. Turn off for an exact level.',
+    },
+
+    {
+      property: 'downloadable',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Offer an SVG download only while the code is active and valid.',
+    },
+
     {
       property: 'value',
       type: 'string',

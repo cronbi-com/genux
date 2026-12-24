@@ -79,7 +79,11 @@
   color: var(--panel);
   font-weight: var(--font-weight-strong, 600);
 }
-.genux-demo .genux-calendar td[aria-selected='false'] button:hover {
+.genux-demo .genux-calendar td button[aria-disabled='true'] {
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+.genux-demo .genux-calendar td[aria-selected='false'] button:not([aria-disabled]):hover {
   background: var(--panel);
   text-decoration: underline;
 }

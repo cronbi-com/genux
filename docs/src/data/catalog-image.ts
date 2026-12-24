@@ -14,17 +14,49 @@ export const imageComponent: ComponentDoc = {
     {
       id: 'preview',
       title: 'Image preview',
-      description: 'Zoom in to inspect the scene and reset to the fitted view.',
+      description: 'Zoom in or rotate the image in 90° steps. Rotation resets the zoom.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
+import { GenUXFeedbackScope } from '../src/react/GenUXFeedback';
 import GenUXImage from '../src/react/GenUXImage';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-media.css';
 import '../src/styles/genux-feedback.css';
 import '../src/styles/genux-image.css';
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXImage src="/selection/coast.svg" alt="Sailboat near a sandy beach" caption="Coast" />
-  </GenUXProvider>;
+export default function Example({
+  ratio = 'landscape',
+  fit = 'cover',
+  viewer = 'enabled',
+}: {
+  ratio?: 'landscape' | 'square' | 'portrait';
+  fit?: 'cover' | 'contain';
+  viewer?: 'enabled' | 'disabled';
+} = {}) {
+  const { t } = useI18n();
+
+  return (
+    <GenUXProvider appearance="docs">
+      <GenUXFeedbackScope>
+        <div className="genux-image-example genux-image-example-single">
+          <GenUXImage
+            fit={fit}
+            ratio={ratio}
+            preview={viewer === 'enabled'}
+            src="/selection/coast.svg"
+            alt={t('Sailboat near a sandy beach')}
+            caption={t('Coast')}
+          />
+          <span className="genux-image-caption">
+            {t(
+              viewer === 'enabled'
+                ? 'Open the image to inspect the details.'
+                : 'Preview is turned off.',
+            )}
+          </span>
+        </div>
+      </GenUXFeedbackScope>
+    </GenUXProvider>
+  );
 }`,
     },
     {
@@ -32,34 +64,96 @@ export default function Example() {
       title: 'Image gallery',
       description: 'Open any thumbnail and move between related illustrations.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
+import { GenUXFeedbackScope } from '../src/react/GenUXFeedback';
 import GenUXImage from '../src/react/GenUXImage';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-media.css';
 import '../src/styles/genux-feedback.css';
 import '../src/styles/genux-image.css';
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXImage.Gallery label="Landscape collection" items={[
-      { id: 'coast', src: '/selection/coast.svg', alt: 'Sailboat near a sandy beach' },
-      { id: 'city', src: '/selection/city.svg', alt: 'City skyline' }
-    ]} />
-  </GenUXProvider>;
+export default function Example({
+  ratio = 'landscape',
+  fit = 'cover',
+}: { ratio?: 'landscape' | 'square' | 'portrait'; fit?: 'cover' | 'contain' } = {}) {
+  const { t } = useI18n();
+  const images = [
+    {
+      id: 'coast',
+      src: '/selection/coast.svg',
+      alt: t('Sailboat near a sandy beach'),
+      caption: t('Coast'),
+    },
+    {
+      id: 'forest',
+      src: '/selection/forest.svg',
+      alt: t('Forest illustration'),
+      caption: t('Forest'),
+    },
+    {
+      id: 'city',
+      src: '/selection/city.svg',
+      alt: t('City illustration'),
+      caption: t('City'),
+    },
+  ];
+
+  return (
+    <GenUXProvider appearance="docs">
+      <GenUXFeedbackScope>
+        <div className="genux-image-example">
+          <GenUXImage.Gallery
+            label={t('Landscape collection')}
+            items={images.map((image) => ({ ...image, fit, ratio }))}
+          />
+          <span className="genux-image-caption">
+            {t(
+              'Choose a scene, then use the arrow keys or the gallery buttons to change the image.',
+            )}
+          </span>
+        </div>
+      </GenUXFeedbackScope>
+    </GenUXProvider>
+  );
 }`,
     },
     {
       id: 'fallback',
       title: 'Unavailable image and recovery',
       description: 'An empty source keeps its space until an image becomes available.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
+      code: `import { useState } from 'react';
+import GenUXProvider from '../src/react/GenUXProvider';
+import { GenUXFeedbackScope } from '../src/react/GenUXFeedback';
+import GenUXButton from '../src/react/GenUXButton';
 import GenUXImage from '../src/react/GenUXImage';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-media.css';
 import '../src/styles/genux-feedback.css';
 import '../src/styles/genux-image.css';
 
 export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <GenUXImage alt="Forest illustration" preview={false} fit="contain" />
-  </GenUXProvider>;
+  const { t } = useI18n();
+  const [available, setAvailable] = useState(false);
+
+  return (
+    <GenUXProvider appearance="docs">
+      <GenUXFeedbackScope>
+        <div className="genux-image-example genux-image-example-single">
+          <GenUXImage
+            src={available ? '/selection/forest.svg' : undefined}
+            fit="contain"
+            alt={t('Forest illustration')}
+            preview={false}
+          />
+          <GenUXButton
+            size="sm"
+            fill="outline"
+            text={available ? t('Remove source') : t('Load sample image')}
+            onClick={() => setAvailable(!available)}
+          />
+        </div>
+      </GenUXFeedbackScope>
+    </GenUXProvider>
+  );
 }`,
     },
   ],

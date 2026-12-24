@@ -19,15 +19,37 @@ export const typographyComponent: ComponentDoc = {
       title: 'Heading levels',
       description: 'Follow a single order from the page heading down to a contact field.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
-import Type from '../src/react/GenUXTypography';
+import GenUXTypography from '../src/react/GenUXTypography';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-typography.css';
+const { Title, Paragraph } = GenUXTypography;
+export default function Example({
+  levelFilter = 'all',
+}: { levelFilter?: 'all' | 1 | 2 | 3 | 4 | 5 } = {}) {
+  const { t } = useI18n();
+  const headings = [
+    t('Your orders'),
+    t('Order details'),
+    t('Delivery address'),
+    t('Contact details'),
+    t('Phone number'),
+  ];
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <Type.Title level={2}>Order details</Type.Title>
-    <Type.Title level={3}>Delivery address</Type.Title>
-    <Type.Paragraph>Ring the bell at the main entrance.</Type.Paragraph>
-  </GenUXProvider>;
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-typography-stack">
+        {([1, 2, 3, 4, 5] as const).map((level, index) =>
+          levelFilter !== 'all' && level !== levelFilter ? null : (
+            <div key={level} className="genux-typography-sample">
+              <span aria-hidden="true">H{level}</span>
+              <Title level={level}>{headings[index]}</Title>
+            </div>
+          ),
+        )}
+        <Paragraph>{t('We will use this number only to arrange your delivery.')}</Paragraph>
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
@@ -35,31 +57,86 @@ export default function Example() {
       title: 'Text styles and status',
       description: 'Combine a clear label with a status, a code or a keyboard hint.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
-import Type from '../src/react/GenUXTypography';
+import GenUXTypography from '../src/react/GenUXTypography';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-typography.css';
+const { Text, Paragraph } = GenUXTypography;
+export default function Example({
+  emphasis = 'strong',
+}: { emphasis?: 'strong' | 'italic' | 'underline' | 'plain' } = {}) {
+  const { t } = useI18n();
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <Type.Text strong>Delivery window</Type.Text>
-    <Type.Text type="success">Payment received</Type.Text>
-    <Type.Text code>GX-402</Type.Text>
-    <Type.Text keyboard>Enter</Type.Text>
-  </GenUXProvider>;
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-typography-stack">
+        <Paragraph>
+          <Text
+            strong={emphasis === 'strong'}
+            italic={emphasis === 'italic'}
+            underline={emphasis === 'underline'}
+          >
+            {t('Delivery window')}
+          </Text>{' '}
+          · <Text>{t('Monday, 09:00–12:00')}</Text>
+        </Paragraph>
+        <div className="genux-typography-row">
+          <Text type="secondary">{t('Previous price')}</Text>
+          <Text delete>₺1.200</Text>
+          <Text mark>₺960</Text>
+          <Text italic>{t('Tax included')}</Text>
+        </div>
+        <div className="genux-typography-row">
+          <Text type="success">{t('Payment received')}</Text>
+          <Text type="warning">{t('Low stock')}</Text>
+          <Text type="danger">{t('Delivery failed')}</Text>
+        </div>
+        <div className="genux-typography-row">
+          <Text underline>{t('Reference')}</Text>
+          <Text code>GX-402</Text>
+          <Text keyboard>Enter</Text>
+          <Text disabled>{t('Expired code')}</Text>
+        </div>
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
       id: 'links',
       title: 'Links and destinations',
       description: 'Use a real destination for navigation and state when a link opens a new tab.',
-      code: `import GenUXProvider from '../src/react/GenUXProvider';
-import Type from '../src/react/GenUXTypography';
+      code: `import { useId } from 'react';
+import GenUXProvider from '../src/react/GenUXProvider';
+import GenUXTypography from '../src/react/GenUXTypography';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-typography.css';
-
+const { Paragraph, Link } = GenUXTypography;
 export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <Type.Link href="https://ant.design/components/typography/" target="_blank">Reference (new tab)</Type.Link>
-    <Type.Link href="#tracking" disabled>Tracking unavailable</Type.Link>
-  </GenUXProvider>;
+  const { t } = useI18n();
+  const destination = useId();
+
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-typography-stack">
+        <div>
+          <Link href={'#' + destination}>{t('Read the delivery note')}</Link>
+        </div>
+        <div>
+          <Link href="https://ant.design/components/typography/" target="_blank">
+            {t('Ant Design reference (new tab)')}
+          </Link>
+        </div>
+        <div>
+          <Link href={'#' + destination} disabled>
+            {t('Tracking unavailable')}
+          </Link>
+        </div>
+        <Paragraph id={destination} tabIndex={-1}>
+          {t('Delivery note: ring the bell at the main entrance.')}
+        </Paragraph>
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
@@ -68,16 +145,27 @@ export default function Example() {
       description:
         'Keep a file extension visible and let readers expand a paragraph without leaving the page.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
-import Type from '../src/react/GenUXTypography';
+import GenUXTypography from '../src/react/GenUXTypography';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-typography.css';
+const { Paragraph } = GenUXTypography;
+export default function Example({ lines = 2 }: { lines?: 2 | 1 | 3 | 4 } = {}) {
+  const { t } = useI18n();
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <div style={{maxWidth: 280}}>
-      <Type.Paragraph ellipsis={{rows:1, suffix:'.pdf'}}>Order-GX-402-delivery-address-and-payment-confirmation.pdf</Type.Paragraph>
-      <Type.Paragraph ellipsis={{rows:2}}>Keep your order number and the original packaging. Select the items you want to return and choose a collection date.</Type.Paragraph>
-    </div>
-  </GenUXProvider>;
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-typography-stack">
+        <Paragraph ellipsis={{ rows: 1, suffix: '.pdf' }}>
+          {t('Order-GX-402-delivery-address-and-payment-confirmation.pdf')}
+        </Paragraph>
+        <Paragraph ellipsis={{ rows: lines }}>
+          {t(
+            'Keep your order number and the original packaging. Open the order details, select the items you want to return and choose a collection date. You can follow each step from the same screen.',
+          )}
+        </Paragraph>
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
@@ -85,13 +173,26 @@ export default function Example() {
       title: 'Copy an order number',
       description: 'If clipboard access is blocked, the complete order number stays selectable.',
       code: `import GenUXProvider from '../src/react/GenUXProvider';
-import Type from '../src/react/GenUXTypography';
+import GenUXTypography from '../src/react/GenUXTypography';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-typography.css';
+const { Copyable } = GenUXTypography;
+export default function Example({
+  actions = 'enabled',
+}: { actions?: 'enabled' | 'disabled' } = {}) {
+  const { t } = useI18n();
 
-export default function Example() {
-  return <GenUXProvider appearance="docs">
-    <Type.Copyable text="GX-2026-00482" label="Order number" />
-  </GenUXProvider>;
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-typography-stack">
+        <Copyable
+          disabled={actions === 'disabled'}
+          text="GX-2026-00482"
+          label={t('Order number')}
+        />
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
     {
@@ -100,14 +201,34 @@ export default function Example() {
       description: 'Change the address label, save it or undo the edit with Escape.',
       code: `import { useState } from 'react';
 import GenUXProvider from '../src/react/GenUXProvider';
-import Type from '../src/react/GenUXTypography';
+import GenUXTypography from '../src/react/GenUXTypography';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-typography.css';
+const { Text, Editable } = GenUXTypography;
+export default function Example({
+  actions = 'enabled',
+}: { actions?: 'enabled' | 'disabled' } = {}) {
+  const { t } = useI18n();
+  const [name, setName] = useState<string>();
 
-export default function Example() {
-  const [name, setName] = useState('Home address');
-  return <GenUXProvider appearance="docs">
-    <Type.Editable label="Address label" value={name} onChange={setName} maxLength={40} />
-  </GenUXProvider>;
+  return (
+    <GenUXProvider appearance="docs">
+      <div className="genux-typography-stack">
+        <Editable
+          disabled={actions === 'disabled'}
+          label={t('Address label')}
+          value={name ?? t('Home address')}
+          onChange={setName}
+          maxLength={40}
+        />
+        <Text type="secondary">
+          {t(
+            'Enter or leaving the editor saves the label here. Escape cancels. Nothing is sent.',
+          )}
+        </Text>
+      </div>
+    </GenUXProvider>
+  );
 }`,
     },
   ],
