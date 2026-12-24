@@ -6,6 +6,7 @@ import { badgeComponents } from './catalog-badge';
 import { fabComponents } from './catalog-fab';
 import { gridComponents } from './catalog-grid';
 import { flexComponents } from './catalog-flex';
+import { spaceComponents } from './catalog-space';
 
 export type ComponentDoc = {
   slug: string;
@@ -3688,4 +3689,5 @@ export default function PeerCards() {
   ...fabComponents,
   ...gridComponents,
   ...flexComponents,
+  ...spaceComponents,
 ];

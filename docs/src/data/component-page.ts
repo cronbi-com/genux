@@ -290,6 +290,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-flex.ts'],
   },
+  space: {
+    adapters: ['GenUXSpace.tsx'],
+    styles: ['genux-space.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-space.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

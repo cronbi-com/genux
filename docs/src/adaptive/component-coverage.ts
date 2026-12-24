@@ -375,6 +375,9 @@ const docSlugCoverage = {
   ),
   grid: docOnly(contract('content', 'fluid-fill', 'docs/src/react/GenUXGrid.tsx')),
   flex: docOnly(contract('content', 'wrap-flow', 'docs/src/react/GenUXFlex.tsx')),
+  space: docOnly(
+    contract('content', 'wrap-flow', 'docs/src/react/GenUXSpace.tsx', { activation: 'delegated' }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

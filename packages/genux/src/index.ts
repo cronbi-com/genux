@@ -136,6 +136,8 @@ export { layoutFab, placeFabTrigger } from '../../../docs/src/fab/geometry';
 export * from '../../../docs/src/react/GenUXGrid';
 export * from '../../../docs/src/react/GenUXFlex';
 export { default as GenUXFlex } from '../../../docs/src/react/GenUXFlex';
+export * from '../../../docs/src/react/GenUXSpace';
+export { default as GenUXSpace } from '../../../docs/src/react/GenUXSpace';
 
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';

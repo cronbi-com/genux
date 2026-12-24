@@ -88,6 +88,7 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   fab: route('FabDemo', 'default', 'genux-badge genux-fab'),
   grid: route('GridDemo', 'default', 'genux-badge genux-flex genux-grid'),
   flex: route('FlexDemo', 'default', 'genux-avatar genux-badge genux-flex'),
+  space: route('SpaceDemo', 'default', 'genux-space'),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */

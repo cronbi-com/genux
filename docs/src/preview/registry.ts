@@ -58,6 +58,7 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   fab: () => import('../react/FabDemo'),
   grid: () => import('../react/GridDemo'),
   flex: () => import('../react/FlexDemo'),
+  space: () => import('../react/SpaceDemo'),
 };
 
 export const previewRegistry: Readonly<Record<string, PreviewEntry>> = Object.fromEntries(

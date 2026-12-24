@@ -44,6 +44,7 @@ import Badge, * as BadgePage from './components/Badge';
 import Fab, * as FabPage from './components/Fab';
 import Grid, * as GridPage from './components/Grid';
 import Flex, * as FlexPage from './components/Flex';
+import Space, * as SpacePage from './components/Space';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -313,6 +314,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: FlexPage.title,
     description: FlexPage.description,
     sourcePath: 'docs/src/templates/components/Flex.tsx',
+  },
+  space: {
+    Template: Space,
+    title: SpacePage.title,
+    description: SpacePage.description,
+    sourcePath: 'docs/src/templates/components/Space.tsx',
   },
 };
 
