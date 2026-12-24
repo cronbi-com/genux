@@ -43,6 +43,7 @@ const files = [
   'genux-flex.css',
   'genux-space.css',
   'genux-menu.css',
+  'genux-tabs.css',
 ];
 function motionFailures(source) {
   const failures = [];

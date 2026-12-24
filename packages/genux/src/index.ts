@@ -141,6 +141,8 @@ export * from '../../../docs/src/react/GenUXSpace';
 export { default as GenUXSpace } from '../../../docs/src/react/GenUXSpace';
 export * from '../../../docs/src/react/GenUXMenu';
 export { default as GenUXMenu } from '../../../docs/src/react/GenUXMenu';
+export * from '../../../docs/src/react/GenUXTabs';
+export { default as GenUXTabs } from '../../../docs/src/react/GenUXTabs';
 
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';

@@ -9,6 +9,7 @@ import { gridComponents } from './catalog-grid';
 import { flexComponents } from './catalog-flex';
 import { spaceComponents } from './catalog-space';
 import { menuComponents } from './catalog-menu';
+import { tabsComponents } from './catalog-tabs';
 
 export type ComponentDoc = {
   slug: string;
@@ -3694,4 +3695,5 @@ export default function PeerCards() {
   ...flexComponents,
   ...spaceComponents,
   ...menuComponents,
+  ...tabsComponents,
 ];

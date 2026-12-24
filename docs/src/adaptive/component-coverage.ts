@@ -390,6 +390,11 @@ const docSlugCoverage = {
       composite: 'menu',
     }),
   ),
+  tabs: docOnly(
+    contract('navigation', 'scroll-region', 'docs/src/react/GenUXTabs.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

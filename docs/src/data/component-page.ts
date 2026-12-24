@@ -308,6 +308,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-menu.ts'],
   },
+  tabs: {
+    adapters: ['GenUXTabs.tsx'],
+    styles: ['genux-tabs.css', 'genux-badge.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-tabs.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

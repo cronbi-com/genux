@@ -72,6 +72,7 @@ import gridDocs from './grid.json';
 import flexDocs from './flex.json';
 import spaceDocs from './space.json';
 import menuDocs from './menu.json';
+import tabsDocs from './tabs.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
@@ -80,6 +81,7 @@ const messages: Readonly<Record<string, string>> = {
   ...flexDocs,
   ...spaceDocs,
   ...menuDocs,
+  ...tabsDocs,
   ...fabDocs,
   ...fabApi,
   ...fab,

@@ -68,6 +68,7 @@ import GridDemo from '../../react/GridDemo';
 import FlexDemo from '../../react/FlexDemo';
 import SpaceDemo from '../../react/SpaceDemo';
 import MenuDemo from '../../react/MenuDemo';
+import TabsDemo from '../../react/TabsDemo';
 import { extractDemoStyles } from '../../ssr/styles';
 import { sourceHref } from '../../published-sources';
 import workspaceStyles from '../../styles/workspace.css?url';
@@ -120,6 +121,7 @@ import gridStyles from '../../styles/genux-grid.css?url';
 import flexStyles from '../../styles/genux-flex.css?url';
 import spaceStyles from '../../styles/genux-space.css?url';
 import menuStyles from '../../styles/genux-menu.css?url';
+import tabsStyles from '../../styles/genux-tabs.css?url';
 import previewDocumentStyles from '../../styles/preview-document.css?url';
 import previewWorkbenchStyles from '../../styles/preview-workbench.css?url';
 export function getStaticPaths() {
@@ -176,6 +178,7 @@ const demos = {
   flex: FlexDemo,
   space: SpaceDemo,
   menu: MenuDemo,
+  tabs: TabsDemo,
 };
 // Hashed URLs of the route stylesheets; the component route contract decides which a route loads
 // and in which cascade order. The head links and the generated Astro example read the same list.
@@ -232,6 +235,7 @@ const stylesheetUrls: Record<string, string> = {
   'genux-flex.css': flexStyles,
   'genux-space.css': spaceStyles,
   'genux-menu.css': menuStyles,
+  'genux-tabs.css': tabsStyles,
 };
 const routeSheets = routeStylesheets(component.slug).map(file => {
   const href = stylesheetUrls[file];
@@ -374,6 +378,7 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'flex' && <FlexDemo documentation client:load />}
             {component.slug === 'space' && <SpaceDemo documentation client:load />}
             {component.slug === 'menu' && <MenuDemo documentation client:load />}
+            {component.slug === 'tabs' && <TabsDemo documentation client:load />}
           </div>
           <noscript>
             <p>

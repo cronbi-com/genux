@@ -47,6 +47,7 @@ import Grid, * as GridPage from './components/Grid';
 import Flex, * as FlexPage from './components/Flex';
 import Space, * as SpacePage from './components/Space';
 import Menu, * as MenuPage from './components/Menu';
+import Tabs, * as TabsPage from './components/Tabs';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -334,6 +335,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: MenuPage.title,
     description: MenuPage.description,
     sourcePath: 'docs/src/templates/components/Menu.tsx',
+  },
+  tabs: {
+    Template: Tabs,
+    title: TabsPage.title,
+    description: TabsPage.description,
+    sourcePath: 'docs/src/templates/components/Tabs.tsx',
   },
 };
 
