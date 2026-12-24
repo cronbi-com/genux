@@ -9,6 +9,10 @@
 @import '../../../docs/src/styles/focus-01.css';
 @import '../../../docs/src/styles/genux-feedback.css';
 @import '../../../docs/src/styles/genux-autocomplete.css';
+@import '../../../docs/src/styles/genux-timeline.css';
+@import '../../../docs/src/styles/genux-calendar.css';
+@import '../../../docs/src/styles/genux-masonry.css';
+@import '../../../docs/src/styles/genux-qr-code.css';
 @import '../../../docs/src/styles/genux-descriptions.css';
 @import '../../../docs/src/styles/genux-statistic.css';
 @import '../../../docs/src/styles/genux-image.css';

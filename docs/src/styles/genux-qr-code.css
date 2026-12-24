@@ -1,0 +1,61 @@
+.genux-demo .genux-qr-code,
+.genux-demo .genux-qr-example {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  justify-items: center;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+}
+.genux-demo .genux-qr-surface {
+  display: grid;
+  place-items: center;
+  max-width: 100%;
+  aspect-ratio: 1;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--muted);
+}
+.genux-demo .genux-qr-surface .ant-qrcode {
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 1;
+  forced-color-adjust: none;
+  padding: 0;
+}
+.genux-demo .genux-qr-surface .ant-qrcode svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.genux-demo .genux-qr-code [role='status'] {
+  font-weight: var(--font-weight-strong, 600);
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-demo .genux-qr-surface .ant-spin-dot,
+  .genux-demo .genux-qr-surface .ant-spin-dot-item {
+    animation: none;
+  }
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-qr-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}
