@@ -19,3 +19,5 @@ export * from '../../../docs/src/react/GenUXMindMap';
 export { default as GenUXMindMap } from '../../../docs/src/react/GenUXMindMap';
 export * from '../../../docs/src/react/GenUXNetworkGraph';
 export { default as GenUXNetworkGraph } from '../../../docs/src/react/GenUXNetworkGraph';
+export * from '../../../docs/src/react/GenUXDendrogram';
+export { default as GenUXDendrogram } from '../../../docs/src/react/GenUXDendrogram';

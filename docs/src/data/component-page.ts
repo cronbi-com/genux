@@ -392,6 +392,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-network-graph.ts'],
   },
+  dendrogram: {
+    adapters: ['GenUXDendrogram.tsx', 'GenUXGraph.tsx'],
+    styles: ['genux-graph.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-dendrogram.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

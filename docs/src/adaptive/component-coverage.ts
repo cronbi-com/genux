@@ -452,6 +452,11 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  dendrogram: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXDendrogram.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

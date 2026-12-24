@@ -108,6 +108,7 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   'indented-tree': route('IndentedTreeDemo', 'default', 'genux-graph'),
   'mind-map': route('MindMapDemo', 'default', 'genux-graph'),
   'network-graph': route('NetworkGraphDemo', 'default', 'genux-graph'),
+  dendrogram: route('DendrogramDemo', 'default', 'genux-graph'),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */

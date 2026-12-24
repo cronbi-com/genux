@@ -85,6 +85,7 @@ import organizationChartDocs from './organization-chart.json';
 import indentedTreeDocs from './indented-tree.json';
 import mindMapDocs from './mind-map.json';
 import networkGraphDocs from './network-graph.json';
+import dendrogramDocs from './dendrogram.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
@@ -106,6 +107,7 @@ const messages: Readonly<Record<string, string>> = {
   ...indentedTreeDocs,
   ...mindMapDocs,
   ...networkGraphDocs,
+  ...dendrogramDocs,
   ...fabDocs,
   ...fabApi,
   ...fab,

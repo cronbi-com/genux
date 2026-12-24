@@ -22,6 +22,7 @@ import { organizationChartComponents } from './catalog-organization-chart';
 import { indentedTreeComponents } from './catalog-indented-tree';
 import { mindMapComponents } from './catalog-mind-map';
 import { networkGraphComponents } from './catalog-network-graph';
+import { dendrogramComponents } from './catalog-dendrogram';
 
 export type ComponentDoc = {
   slug: string;
@@ -3720,4 +3721,5 @@ export default function PeerCards() {
   ...indentedTreeComponents,
   ...mindMapComponents,
   ...networkGraphComponents,
+  ...dendrogramComponents,
 ];

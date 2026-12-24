@@ -60,6 +60,7 @@ import OrganizationChart, * as OrganizationChartPage from './components/Organiza
 import IndentedTree, * as IndentedTreePage from './components/IndentedTree';
 import MindMap, * as MindMapPage from './components/MindMap';
 import NetworkGraph, * as NetworkGraphPage from './components/NetworkGraph';
+import Dendrogram, * as DendrogramPage from './components/Dendrogram';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -425,6 +426,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: NetworkGraphPage.title,
     description: NetworkGraphPage.description,
     sourcePath: 'docs/src/templates/components/NetworkGraph.tsx',
+  },
+  dendrogram: {
+    Template: Dendrogram,
+    title: DendrogramPage.title,
+    description: DendrogramPage.description,
+    sourcePath: 'docs/src/templates/components/Dendrogram.tsx',
   },
 };
 
