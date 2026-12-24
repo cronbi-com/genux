@@ -50,6 +50,7 @@ import bubble from './bubble.json';
 import sources from './sources.json';
 import thoughtChain from './thought-chain.json';
 import line from './line.json';
+import chartVariants from './chart-variants.json';
 import timeline from './timeline.json';
 import calendar from './calendar.json';
 import masonry from './masonry.json';
@@ -97,6 +98,7 @@ const messages: Readonly<Record<string, string>> = {
   ...sources,
   ...thoughtChain,
   ...line,
+  ...chartVariants,
   ...timeline,
   ...calendar,
   ...masonry,
