@@ -5,7 +5,8 @@ import { writeFile, unlink } from 'node:fs/promises';
 import { mountPattern } from './harness.mjs';
 
 // One behavior contract for the Ant Design additions: Layout, Menu, Tabs, Grid, Flex, Space, Affix
-// and Anchor, plus the Ant Design X set: XProvider, Welcome, Prompts and Think. Rendered geometry and paint belong to the browser checks, not to jsdom.
+// and Anchor, plus the Ant Design X set: XProvider, Welcome, Prompts and Think, and the
+// diagram set on Ant Design Charts. Rendered geometry and paint belong to the browser checks, not to jsdom.
 async function mount(t, source) {
   const file = `docs/tests/.component-additions-${randomUUID()}.tsx`;
   await writeFile(
@@ -160,4 +161,41 @@ test('XProvider words, Welcome, Prompts and Think work with named native buttons
   const steps = h.document.getElementById(toggle.getAttribute('aria-controls'));
   assert.equal(text(steps), 'Compared the dates.');
   assert.ok(h.document.activeElement === toggle, 'focus stays on the toggle');
+});
+
+test('diagrams keep nodes, branches and links usable by keyboard and complete in the table', async t => {
+  const h = await mount(
+    t,
+    `import GenUXFlowGraph from '../src/react/GenUXFlowGraph';import GenUXIndentedTree from '../src/react/GenUXIndentedTree';
+    const loop={id:'loop',label:'Loop',children:[]};loop.children.push(loop);
+    export default function Demo(){const[log,setLog]=useState([]);return <GenUXProvider appearance="docs"><GenUXFlowGraph title="Refund" onSelect={id=>setLog(l=>[...l,id??'none'])} nodes={[{id:'ask',label:'Request',detail:'Customer'},{id:'pre-check',label:'Check'},{id:'pay',label:'Pay'}]} links={[{source:'ask',target:'pre-check'},{source:'pre-check',target:'pay',label:'Approved'}]}/><GenUXIndentedTree title="Files" defaultExpandLevel={0} data={{id:'root',label:'Project',children:[{id:'docs',label:'Docs',children:[{id:'plan',label:'Plan'}]}]}}/><GenUXFlowGraph title="Broken" nodes={[{id:'a',label:'A'}]} links={[{source:'a',target:'gone'}]}/><GenUXIndentedTree title="Endless" data={loop}/><output>{log.join()}</output></GenUXProvider>}`,
+  );
+  const output = () => text(h.document.querySelector('output'));
+  const [flow, tree] = h.document.querySelectorAll('figure');
+  const nodes = [...flow.querySelectorAll('ol button')];
+  assert.deepEqual(
+    nodes.map(node => node.tabIndex),
+    [0, -1, -1],
+    'one diagram is one Tab stop',
+  );
+  nodes[0].focus();
+  await h.press(nodes[0], 'ArrowRight');
+  assert.ok(h.document.activeElement === nodes[1], 'an arrow moves to the next node');
+  const relation = h.document.getElementById(nodes[1].getAttribute('aria-describedby'));
+  assert.match(text(relation), /Request.*Pay \(Approved\)/, 'a node tells both directions');
+  await h.click(nodes[1]);
+  await h.click(nodes[1]);
+  assert.equal(output(), 'pre-check,none', 'each press reports once and a second one clears');
+  assert.match(text(flow.querySelector('table')), /Request.*Customer.*Check.*Pay \(Approved\)/s);
+  const branch = name =>
+    [...tree.querySelectorAll('button[aria-expanded]')].find(node =>
+      node.getAttribute('aria-label').includes(name),
+    );
+  assert.ok(!branch('Docs'), 'a closed branch keeps its nodes out of the drawing');
+  assert.match(text(tree.querySelector('table')), /Docs.*Plan/s, 'the table stays complete');
+  await h.click(branch('Project'));
+  assert.equal(branch('Docs').getAttribute('aria-expanded'), 'false');
+  const alerts = [...h.document.querySelectorAll('[role="alert"]')].map(text);
+  assert.match(alerts[0], /Broken/);
+  assert.match(alerts[1], /Endless/, 'a tree that contains itself is reported, not followed');
 });

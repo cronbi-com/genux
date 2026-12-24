@@ -1,4 +1,4 @@
-/** Allowlist of the 53 documentation demos the isolated preview document renders. Island module,
+/** Allowlist of the 61 documentation demos the isolated preview document renders. Island module,
     export and route stylesheets come from the shared component route contract; this file only
     adds the literal loaders. Loaders stay dynamic, so a browser loads only the selected demo.
     Unknown ids fail the build. */
