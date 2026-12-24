@@ -147,8 +147,9 @@ async function expectBoundedOverflow(page: Page) {
     .toBe(0);
 }
 
-const openDropdown = (page: Page) =>
-  page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)').last();
+const openDropdowns = (page: Page) =>
+  page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)');
+const openDropdown = (page: Page) => openDropdowns(page).last();
 
 /** Reads every option of a branded Select, scrolling its virtual list. */
 async function selectOptionLabels(page: Page, combobox: Locator): Promise<string[]> {
@@ -182,14 +183,17 @@ async function selectOptionLabels(page: Page, combobox: Locator): Promise<string
  * consecutive animation frames, and the combobox must then report the committed close.
  */
 async function chooseOption(page: Page, combobox: Locator, label: string) {
+  // On CI WebKit, two frames can take seconds and the closing popup outlives aria-expanded.
+  // Only the Select transitions get extra time. A moving or unclosed popup must still fail.
+  const expectTransition = expect.configure({ timeout: 15_000 });
   if ((await combobox.getAttribute('aria-expanded')) !== 'true') await combobox.click();
   await expect(combobox).toHaveAttribute('aria-expanded', 'true');
   const list =
     (await combobox.getAttribute('aria-controls')) ?? (await combobox.getAttribute('aria-owns'));
   expect(list, `the combobox choosing ${label} names its own popup list`).toBeTruthy();
-  const dropdown = page
-    .locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)')
-    .filter({ has: page.locator(`[id=${JSON.stringify(list ?? '')}]`) });
+  const dropdown = openDropdowns(page).filter({
+    has: page.locator(`[id=${JSON.stringify(list ?? '')}]`),
+  });
   await expect(dropdown, 'exactly one open popup owns this combobox list').toHaveCount(1);
   await expect(dropdown).toBeVisible();
   const option = dropdown
@@ -198,7 +202,7 @@ async function chooseOption(page: Page, combobox: Locator, label: string) {
     .first();
   await expect(option).toBeVisible();
   // One evaluation compares two consecutive frames, so a popup that keeps moving keeps failing the poll.
-  await expect
+  await expectTransition
     .poll(() =>
       option.evaluate(
         element =>
@@ -220,7 +224,11 @@ async function chooseOption(page: Page, combobox: Locator, label: string) {
     )
     .toBe(true);
   await option.click();
-  await expect(combobox).not.toHaveAttribute('aria-expanded', 'true');
+  await expect(combobox).toHaveAttribute('aria-expanded', 'false');
+  await expectTransition(
+    openDropdowns(page),
+    `all Select popups close after choosing ${label}`,
+  ).toHaveCount(0);
 }
 
 /**
@@ -758,9 +766,6 @@ test('FAB documentation and defaults are available', async ({ page }, testInfo) 
     expect(shown, `${label} renders inside the open Layout list`).toBe(true);
     await chooseOption(page, layout, label);
     await expect(page.locator('.ant-select').filter({ has: layout }).first()).toContainText(label);
-    await expect(page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)')).toHaveCount(
-      0,
-    );
     // The Tweaker closes first so its drawer never covers the preview.
     await geometryCloseTweaker.click();
     await expect(geometryCloseTweaker).toBeHidden();
@@ -1461,9 +1466,6 @@ test('FAB actions preserve confirmation, async errors and keyboard state', async
     const previous = (await triggerSelect.innerText()).trim();
     await chooseOption(page, triggerField, label);
     await expect(triggerSelect).toContainText(label);
-    await expect(page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)')).toHaveCount(
-      0,
-    );
     // The Tweaker closes first so its drawer never covers the preview.
     await closeTweaker.click();
     await expect(closeTweaker).toBeHidden();
@@ -1860,9 +1862,6 @@ test('FAB previews adapt without losing drafts or page theme', async ({ page }, 
       await chooseOption(page, field, label);
       // The labelled Select wrapper shows the chosen option text; the renderer emits no data-fab-anchor attribute.
       await expect(page.locator('.ant-select').filter({ has: field }).first()).toContainText(label);
-      await expect(
-        page.locator('.ant-select-dropdown:not(.ant-select-dropdown-hidden)'),
-      ).toHaveCount(0);
     }
     // The Tweaker closes first so its drawer never covers the preview.
     await tweakerClose.click();
