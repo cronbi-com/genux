@@ -515,17 +515,24 @@ async function fillAndReview(page: Page) {
   const l = lab(page);
   await l.name.click();
   await l.name.fill(draftName);
+  // Leave room below the field so the popup cannot flip above it mid-click in Firefox.
+  await l.category.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
   await l.category.click();
   await expect(l.category).toHaveAttribute('aria-expanded', 'true');
   // GenUXCascader exposes a tree of Level N groups whose treeitems are named by their path.
   const tree = page.getByRole('tree', { name: /category path/i });
-  for (const [level, label] of categoryPath.entries())
-    await tree
+  await expect(tree).toBeVisible();
+  await settleMotion(l.main.locator('[data-cascader-field]'));
+  for (const [level, label] of categoryPath.entries()) {
+    const item = tree
       .getByRole('group', { name: `Level ${level + 1}`, exact: true })
       .getByRole('treeitem', { name: new RegExp(`(?:^|/ )${label}(?:$|[\\s./])`) })
       .filter({ visible: true })
-      .first()
-      .click();
+      .first();
+    await item.click();
+    if (level < categoryPath.length - 1)
+      await expect(item).toHaveAttribute('aria-expanded', 'true');
+  }
   // A leaf closes the panel; if changeOnSelect keeps it open, Escape closes it from the field.
   if ((await l.category.getAttribute('aria-expanded')) === 'true') await l.category.press('Escape');
   await expect(l.category).toHaveAttribute('aria-expanded', 'false');
