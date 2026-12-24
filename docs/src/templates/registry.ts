@@ -56,6 +56,7 @@ import Prompts, * as PromptsPage from './components/Prompts';
 import Think, * as ThinkPage from './components/Think';
 import FlowGraph, * as FlowGraphPage from './components/FlowGraph';
 import FlowDirectionGraph, * as FlowDirectionGraphPage from './components/FlowDirectionGraph';
+import OrganizationChart, * as OrganizationChartPage from './components/OrganizationChart';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -397,6 +398,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: FlowDirectionGraphPage.title,
     description: FlowDirectionGraphPage.description,
     sourcePath: 'docs/src/templates/components/FlowDirectionGraph.tsx',
+  },
+  'organization-chart': {
+    Template: OrganizationChart,
+    title: OrganizationChartPage.title,
+    description: OrganizationChartPage.description,
+    sourcePath: 'docs/src/templates/components/OrganizationChart.tsx',
   },
 };
 

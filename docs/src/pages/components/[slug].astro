@@ -77,6 +77,7 @@ import PromptsDemo from '../../react/PromptsDemo';
 import ThinkDemo from '../../react/ThinkDemo';
 import FlowGraphDemo from '../../react/FlowGraphDemo';
 import FlowDirectionGraphDemo from '../../react/FlowDirectionGraphDemo';
+import OrganizationChartDemo from '../../react/OrganizationChartDemo';
 import { extractDemoStyles } from '../../ssr/styles';
 import { sourceHref } from '../../published-sources';
 import workspaceStyles from '../../styles/workspace.css?url';
@@ -202,6 +203,7 @@ const demos = {
   think: ThinkDemo,
   'flow-graph': FlowGraphDemo,
   'flow-direction-graph': FlowDirectionGraphDemo,
+  'organization-chart': OrganizationChartDemo,
 };
 // Hashed URLs of the route stylesheets; the component route contract decides which a route loads
 // and in which cascade order. The head links and the generated Astro example read the same list.
@@ -418,6 +420,9 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'flow-graph' && <FlowGraphDemo documentation client:load />}
             {component.slug === 'flow-direction-graph' && (
               <FlowDirectionGraphDemo documentation client:load />
+            )}
+            {component.slug === 'organization-chart' && (
+              <OrganizationChartDemo documentation client:load />
             )}
           </div>
           <noscript>

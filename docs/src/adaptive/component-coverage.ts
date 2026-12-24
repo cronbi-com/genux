@@ -432,6 +432,11 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  'organization-chart': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXOrganizationChart.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

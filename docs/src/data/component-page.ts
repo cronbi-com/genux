@@ -368,6 +368,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-flow-direction-graph.ts'],
   },
+  'organization-chart': {
+    adapters: ['GenUXOrganizationChart.tsx', 'GenUXGraph.tsx'],
+    styles: ['genux-graph.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-organization-chart.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */
