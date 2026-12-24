@@ -332,6 +332,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-prompts.ts'],
   },
+  think: {
+    adapters: ['GenUXThink.tsx', 'GenUXXProvider.tsx'],
+    styles: ['genux-think.css', 'genux-space.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-think.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

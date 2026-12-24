@@ -410,6 +410,12 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  think: docOnly(
+    contract('ai', 'disclosure', 'docs/src/react/GenUXThink.tsx', {
+      activation: 'semantic-click',
+      composite: 'disclosure',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

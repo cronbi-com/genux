@@ -47,6 +47,7 @@ const files = [
   'genux-affix.css',
   'genux-anchor.css',
   'genux-prompts.css',
+  'genux-think.css',
 ];
 function motionFailures(source) {
   const failures = [];

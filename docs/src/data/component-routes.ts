@@ -95,6 +95,7 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   affix: route('AffixDemo', 'default', 'genux-badge genux-affix'),
   anchor: route('AnchorDemo', 'default', 'genux-badge genux-affix genux-anchor'),
   prompts: route('PromptsDemo', 'default', 'genux-prompts'),
+  think: route('ThinkDemo', 'default', 'genux-space genux-think'),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */

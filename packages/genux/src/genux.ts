@@ -32,3 +32,5 @@ export * from '../../../docs/src/react/GenUXXProvider';
 export { default as GenUXXProvider } from '../../../docs/src/react/GenUXXProvider';
 export * from '../../../docs/src/react/GenUXPrompts';
 export { default as GenUXPrompts } from '../../../docs/src/react/GenUXPrompts';
+export * from '../../../docs/src/react/GenUXThink';
+export { default as GenUXThink } from '../../../docs/src/react/GenUXThink';

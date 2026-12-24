@@ -13,6 +13,7 @@ import { tabsComponents } from './catalog-tabs';
 import { affixComponents } from './catalog-affix';
 import { anchorComponents } from './catalog-anchor';
 import { promptsComponents } from './catalog-prompts';
+import { thinkComponents } from './catalog-think';
 
 export type ComponentDoc = {
   slug: string;
@@ -3702,4 +3703,5 @@ export default function PeerCards() {
   ...affixComponents,
   ...anchorComponents,
   ...promptsComponents,
+  ...thinkComponents,
 ];
