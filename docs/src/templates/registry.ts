@@ -32,6 +32,10 @@ import Modal, * as ModalPage from './components/Modal';
 import Popconfirm, * as PopconfirmPage from './components/Popconfirm';
 import DateTime, * as DateTimePage from './components/DateTime';
 import EmptyState, * as EmptyStatePage from './components/EmptyState';
+import Timeline, * as TimelinePage from './components/Timeline';
+import Calendar, * as CalendarPage from './components/Calendar';
+import Masonry, * as MasonryPage from './components/Masonry';
+import QRCode, * as QRCodePage from './components/QRCode';
 import Descriptions, * as DescriptionsPage from './components/Descriptions';
 import Statistic, * as StatisticPage from './components/Statistic';
 import Image, * as ImagePage from './components/Image';
@@ -243,6 +247,30 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: EmptyStatePage.title,
     description: EmptyStatePage.description,
     sourcePath: 'docs/src/templates/components/EmptyState.tsx',
+  },
+  timeline: {
+    Template: Timeline,
+    title: TimelinePage.title,
+    description: TimelinePage.description,
+    sourcePath: 'docs/src/templates/components/Timeline.tsx',
+  },
+  calendar: {
+    Template: Calendar,
+    title: CalendarPage.title,
+    description: CalendarPage.description,
+    sourcePath: 'docs/src/templates/components/Calendar.tsx',
+  },
+  masonry: {
+    Template: Masonry,
+    title: MasonryPage.title,
+    description: MasonryPage.description,
+    sourcePath: 'docs/src/templates/components/Masonry.tsx',
+  },
+  'qr-code': {
+    Template: QRCode,
+    title: QRCodePage.title,
+    description: QRCodePage.description,
+    sourcePath: 'docs/src/templates/components/QRCode.tsx',
   },
   descriptions: {
     Template: Descriptions,

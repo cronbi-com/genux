@@ -1,4 +1,8 @@
 import { extensionComponents } from './catalog-extensions';
+import { timelineComponent } from './catalog-timeline';
+import { calendarComponent } from './catalog-calendar';
+import { masonryComponent } from './catalog-masonry';
+import { qrCodeComponent } from './catalog-qr-code';
 import { descriptionsComponent } from './catalog-descriptions';
 import { statisticComponent } from './catalog-statistic';
 import { imageComponent } from './catalog-image';
@@ -3685,6 +3689,10 @@ export default function PeerCards() {
   ...extensionComponents,
   typographyComponent,
   ...contentComponents,
+  timelineComponent,
+  calendarComponent,
+  masonryComponent,
+  qrCodeComponent,
   descriptionsComponent,
   statisticComponent,
   imageComponent,

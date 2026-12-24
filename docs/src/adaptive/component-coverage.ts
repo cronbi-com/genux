@@ -358,6 +358,12 @@ const docSlugCoverage = {
   'empty-state': genux('GenUXEmptyState'),
   avatar: genux('GenUXAvatar'),
   media: genux('GenUXMediaFrame'),
+  timeline: docOnly(contract('data', 'stack-to-row', DOC_ONLY)),
+  calendar: docOnly(
+    contract('data', 'fluid-fill', DOC_ONLY, { activation: 'delegated', composite: 'grid' }),
+  ),
+  masonry: docOnly(contract('content', 'wrap-flow', DOC_ONLY, { activation: 'delegated' })),
+  'qr-code': docOnly(contract('data', 'fluid-fill', DOC_ONLY, { activation: 'delegated' })),
   descriptions: docOnly(contract('data', 'stack-to-row', DOC_ONLY, { activation: 'delegated' })),
   statistic: docOnly(contract('data', 'fluid-fill', DOC_ONLY)),
   image: docOnly(contract('content', 'wrap-flow', DOC_ONLY, { activation: 'delegated' })),

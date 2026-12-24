@@ -1,4 +1,4 @@
-/** Allowlist of the 41 documentation demos the isolated preview document renders. Island module,
+/** Allowlist of the documentation demos the isolated preview document renders. Island module,
     export and route stylesheets come from the shared component route contract; this file only
     adds the literal loaders. Loaders stay dynamic, so a browser loads only the selected demo.
     Unknown ids fail the build. */
@@ -35,6 +35,10 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   form: () => import('../react/FormDemo'),
   drawer: () => import('../react/DrawerDemo'),
   'empty-state': () => import('../react/EmptyStateDemo'),
+  timeline: () => import('../react/TimelineDemo'),
+  calendar: () => import('../react/CalendarDemo'),
+  masonry: () => import('../react/MasonryDemo'),
+  'qr-code': () => import('../react/QRCodeDemo'),
   descriptions: () => import('../react/DescriptionsDemo'),
   statistic: () => import('../react/StatisticDemo'),
   image: () => import('../react/ImageDemo'),

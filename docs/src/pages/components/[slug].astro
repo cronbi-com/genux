@@ -41,6 +41,10 @@ import AccordionDemo from '../../react/AccordionDemo';
 import FormDemo from '../../react/FormDemo';
 import DrawerDemo from '../../react/DrawerDemo';
 import EmptyStateDemo from '../../react/EmptyStateDemo';
+import TimelineDemo from '../../react/TimelineDemo';
+import CalendarDemo from '../../react/CalendarDemo';
+import MasonryDemo from '../../react/MasonryDemo';
+import QRCodeDemo from '../../react/QRCodeDemo';
 import DescriptionsDemo from '../../react/DescriptionsDemo';
 import StatisticDemo from '../../react/StatisticDemo';
 import ImageDemo from '../../react/ImageDemo';
@@ -102,6 +106,10 @@ import dateTimeStyles from '../../styles/genux-date-time.css?url';
 import selectionVariantStyles from '../../styles/genux-selection-variants.css?url';
 import drawerExtensionStyles from '../../styles/genux-drawer-extensions.css?url';
 import kitFormFixes from '../../styles/kit-forms-fixes.css?url';
+import timelineStyles from '../../styles/genux-timeline.css?url';
+import calendarStyles from '../../styles/genux-calendar.css?url';
+import masonryStyles from '../../styles/genux-masonry.css?url';
+import qrCodeStyles from '../../styles/genux-qr-code.css?url';
 import descriptionsStyles from '../../styles/genux-descriptions.css?url';
 import statisticStyles from '../../styles/genux-statistic.css?url';
 import imageStyles from '../../styles/genux-image.css?url';
@@ -148,6 +156,10 @@ const demos = {
   form: FormDemo,
   drawer: DrawerDemo,
   'empty-state': EmptyStateDemo,
+  timeline: TimelineDemo,
+  calendar: CalendarDemo,
+  masonry: MasonryDemo,
+  'qr-code': QRCodeDemo,
   descriptions: DescriptionsDemo,
   statistic: StatisticDemo,
   image: ImageDemo,
@@ -202,6 +214,10 @@ const stylesheetUrls: Record<string, string> = {
   'data-entry-catalog.css': dataEntryCatalogStyles,
   'genux-selection-variants.css': selectionVariantStyles,
   'genux-drawer-extensions.css': drawerExtensionStyles,
+  'genux-timeline.css': timelineStyles,
+  'genux-calendar.css': calendarStyles,
+  'genux-masonry.css': masonryStyles,
+  'genux-qr-code.css': qrCodeStyles,
   'genux-descriptions.css': descriptionsStyles,
   'genux-statistic.css': statisticStyles,
   'genux-image.css': imageStyles,
@@ -340,6 +356,10 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'form' && <FormDemo documentation client:load />}
             {component.slug === 'drawer' && <DrawerDemo documentation client:load />}
             {component.slug === 'empty-state' && <EmptyStateDemo documentation client:load />}
+            {component.slug === 'timeline' && <TimelineDemo documentation client:load />}
+            {component.slug === 'calendar' && <CalendarDemo documentation client:load />}
+            {component.slug === 'masonry' && <MasonryDemo documentation client:load />}
+            {component.slug === 'qr-code' && <QRCodeDemo documentation client:load />}
             {component.slug === 'descriptions' && <DescriptionsDemo documentation client:load />}
             {component.slug === 'statistic' && <StatisticDemo documentation client:load />}
             {component.slug === 'image' && <ImageDemo documentation client:load />}
