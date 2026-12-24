@@ -63,6 +63,7 @@ const CATALOG_SLUGS = Object.freeze([
   'listy',
   'badge',
   'fab',
+  'grid',
   'flex',
 ]);
 

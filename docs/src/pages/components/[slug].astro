@@ -63,6 +63,7 @@ import ChartDemo from '../../react/ChartDemo';
 import ListyDemo from '../../react/ListyDemo';
 import BadgeDemo from '../../react/BadgeDemo';
 import FabDemo from '../../react/FabDemo';
+import GridDemo from '../../react/GridDemo';
 import FlexDemo from '../../react/FlexDemo';
 import { extractDemoStyles } from '../../ssr/styles';
 import { sourceHref } from '../../published-sources';
@@ -111,6 +112,7 @@ import chartStyles from '../../styles/genux-chart.css?url';
 import listyStyles from '../../styles/genux-listy.css?url';
 import badgeStyles from '../../styles/genux-badge.css?url';
 import fabStyles from '../../styles/genux-fab.css?url';
+import gridStyles from '../../styles/genux-grid.css?url';
 import flexStyles from '../../styles/genux-flex.css?url';
 import previewDocumentStyles from '../../styles/preview-document.css?url';
 import previewWorkbenchStyles from '../../styles/preview-workbench.css?url';
@@ -163,6 +165,7 @@ const demos = {
   listy: ListyDemo,
   badge: BadgeDemo,
   fab: FabDemo,
+  grid: GridDemo,
   flex: FlexDemo,
 };
 // Hashed URLs of the route stylesheets; the component route contract decides which a route loads
@@ -215,6 +218,7 @@ const stylesheetUrls: Record<string, string> = {
   'genux-chart.css': chartStyles,
   'genux-badge.css': badgeStyles,
   'genux-fab.css': fabStyles,
+  'genux-grid.css': gridStyles,
   'genux-flex.css': flexStyles,
 };
 const routeSheets = routeStylesheets(component.slug).map(file => {
@@ -353,6 +357,7 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'listy' && <ListyDemo documentation client:load />}
             {component.slug === 'badge' && <BadgeDemo documentation client:load />}
             {component.slug === 'fab' && <FabDemo documentation client:load />}
+            {component.slug === 'grid' && <GridDemo documentation client:load />}
             {component.slug === 'flex' && <FlexDemo documentation client:load />}
           </div>
           <noscript>

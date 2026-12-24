@@ -56,6 +56,7 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   listy: () => import('../react/ListyDemo'),
   badge: () => import('../react/BadgeDemo'),
   fab: () => import('../react/FabDemo'),
+  grid: () => import('../react/GridDemo'),
   flex: () => import('../react/FlexDemo'),
 };
 

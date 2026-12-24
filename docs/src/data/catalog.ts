@@ -4,6 +4,7 @@ import { uxPatternComponents } from './catalog-ux-patterns';
 import { listyComponents } from './catalog-listy';
 import { badgeComponents } from './catalog-badge';
 import { fabComponents } from './catalog-fab';
+import { gridComponents } from './catalog-grid';
 import { flexComponents } from './catalog-flex';
 
 export type ComponentDoc = {
@@ -3685,5 +3686,6 @@ export default function PeerCards() {
   ...listyComponents,
   ...badgeComponents,
   ...fabComponents,
+  ...gridComponents,
   ...flexComponents,
 ];

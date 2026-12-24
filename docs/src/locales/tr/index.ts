@@ -67,10 +67,12 @@ import { translations as themeBuilderStates } from '../../theme-builder/states';
 import previewWorkbench from './preview-workbench.json';
 import docsReference from './docs-reference.json';
 import adaptive from './adaptive.json';
+import gridDocs from './grid.json';
 import flexDocs from './flex.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
+  ...gridDocs,
   ...flexDocs,
   ...fabDocs,
   ...fabApi,

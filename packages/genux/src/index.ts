@@ -133,6 +133,7 @@ export {
 } from '../../../docs/src/fab/options';
 export { layoutFab, placeFabTrigger } from '../../../docs/src/fab/geometry';
 
+export * from '../../../docs/src/react/GenUXGrid';
 export * from '../../../docs/src/react/GenUXFlex';
 export { default as GenUXFlex } from '../../../docs/src/react/GenUXFlex';
 

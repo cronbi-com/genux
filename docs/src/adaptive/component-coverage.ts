@@ -373,6 +373,7 @@ const docSlugCoverage = {
       composite: 'menu',
     }),
   ),
+  grid: docOnly(contract('content', 'fluid-fill', 'docs/src/react/GenUXGrid.tsx')),
   flex: docOnly(contract('content', 'wrap-flow', 'docs/src/react/GenUXFlex.tsx')),
 } satisfies Record<string, DocSlugCoverage>;
 

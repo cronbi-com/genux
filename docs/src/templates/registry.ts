@@ -42,6 +42,7 @@ import Chart, * as ChartPage from './components/Chart';
 import Listy, * as ListyPage from './components/Listy';
 import Badge, * as BadgePage from './components/Badge';
 import Fab, * as FabPage from './components/Fab';
+import Grid, * as GridPage from './components/Grid';
 import Flex, * as FlexPage from './components/Flex';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
@@ -300,6 +301,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: FabPage.title,
     description: FabPage.description,
     sourcePath: 'docs/src/templates/components/Fab.tsx',
+  },
+  grid: {
+    Template: Grid,
+    title: GridPage.title,
+    description: GridPage.description,
+    sourcePath: 'docs/src/templates/components/Grid.tsx',
   },
   flex: {
     Template: Flex,
