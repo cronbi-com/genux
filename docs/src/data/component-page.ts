@@ -356,6 +356,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-think.ts'],
   },
+  'flow-graph': {
+    adapters: ['GenUXFlowGraph.tsx', 'GenUXGraph.tsx'],
+    styles: ['genux-graph.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-flow-graph.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

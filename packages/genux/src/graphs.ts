@@ -7,3 +7,5 @@ export type {
   GenUXGraphNode,
   GenUXTreeNode,
 } from '../../../docs/src/react/GenUXGraphModel';
+export * from '../../../docs/src/react/GenUXFlowGraph';
+export { default as GenUXFlowGraph } from '../../../docs/src/react/GenUXFlowGraph';

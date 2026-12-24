@@ -422,6 +422,11 @@ const docSlugCoverage = {
       composite: 'disclosure',
     }),
   ),
+  'flow-graph': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXFlowGraph.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

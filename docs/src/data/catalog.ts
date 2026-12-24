@@ -16,6 +16,7 @@ import { xProviderComponents } from './catalog-x-provider';
 import { welcomeComponents } from './catalog-welcome';
 import { promptsComponents } from './catalog-prompts';
 import { thinkComponents } from './catalog-think';
+import { flowGraphComponents } from './catalog-flow-graph';
 
 export type ComponentDoc = {
   slug: string;
@@ -3708,4 +3709,5 @@ export default function PeerCards() {
   ...welcomeComponents,
   ...promptsComponents,
   ...thinkComponents,
+  ...flowGraphComponents,
 ];

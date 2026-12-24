@@ -68,6 +68,7 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   welcome: () => import('../react/WelcomeDemo'),
   prompts: () => import('../react/PromptsDemo'),
   think: () => import('../react/ThinkDemo'),
+  'flow-graph': () => import('../react/FlowGraphDemo'),
 };
 
 export const previewRegistry: Readonly<Record<string, PreviewEntry>> = Object.fromEntries(
