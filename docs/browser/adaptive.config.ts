@@ -25,7 +25,8 @@ export default defineConfig({
   retries: 0,
   workers: 1,
   timeout: 60_000,
-  globalTimeout: 240_000,
+  // Allow all 12 serial cases across three engines to finish, including teardown.
+  globalTimeout: 600_000,
   expect: { timeout: 5_000 },
   reporter: [['list'], ['html', { outputFolder: reportFolder, open: 'never' }]],
   use: {
