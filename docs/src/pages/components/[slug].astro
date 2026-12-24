@@ -41,6 +41,9 @@ import AccordionDemo from '../../react/AccordionDemo';
 import FormDemo from '../../react/FormDemo';
 import DrawerDemo from '../../react/DrawerDemo';
 import EmptyStateDemo from '../../react/EmptyStateDemo';
+import BubbleDemo from '../../react/BubbleDemo';
+import SourcesDemo from '../../react/SourcesDemo';
+import ThoughtChainDemo from '../../react/ThoughtChainDemo';
 import TimelineDemo from '../../react/TimelineDemo';
 import CalendarDemo from '../../react/CalendarDemo';
 import MasonryDemo from '../../react/MasonryDemo';
@@ -106,6 +109,7 @@ import dateTimeStyles from '../../styles/genux-date-time.css?url';
 import selectionVariantStyles from '../../styles/genux-selection-variants.css?url';
 import drawerExtensionStyles from '../../styles/genux-drawer-extensions.css?url';
 import kitFormFixes from '../../styles/kit-forms-fixes.css?url';
+import conversationStyles from '../../styles/genux-conversation.css?url';
 import timelineStyles from '../../styles/genux-timeline.css?url';
 import calendarStyles from '../../styles/genux-calendar.css?url';
 import masonryStyles from '../../styles/genux-masonry.css?url';
@@ -156,6 +160,9 @@ const demos = {
   form: FormDemo,
   drawer: DrawerDemo,
   'empty-state': EmptyStateDemo,
+  bubble: BubbleDemo,
+  sources: SourcesDemo,
+  'thought-chain': ThoughtChainDemo,
   timeline: TimelineDemo,
   calendar: CalendarDemo,
   masonry: MasonryDemo,
@@ -214,6 +221,7 @@ const stylesheetUrls: Record<string, string> = {
   'data-entry-catalog.css': dataEntryCatalogStyles,
   'genux-selection-variants.css': selectionVariantStyles,
   'genux-drawer-extensions.css': drawerExtensionStyles,
+  'genux-conversation.css': conversationStyles,
   'genux-timeline.css': timelineStyles,
   'genux-calendar.css': calendarStyles,
   'genux-masonry.css': masonryStyles,
@@ -356,6 +364,9 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'form' && <FormDemo documentation client:load />}
             {component.slug === 'drawer' && <DrawerDemo documentation client:load />}
             {component.slug === 'empty-state' && <EmptyStateDemo documentation client:load />}
+            {component.slug === 'bubble' && <BubbleDemo documentation client:load />}
+            {component.slug === 'sources' && <SourcesDemo documentation client:load />}
+            {component.slug === 'thought-chain' && <ThoughtChainDemo documentation client:load />}
             {component.slug === 'timeline' && <TimelineDemo documentation client:load />}
             {component.slug === 'calendar' && <CalendarDemo documentation client:load />}
             {component.slug === 'masonry' && <MasonryDemo documentation client:load />}

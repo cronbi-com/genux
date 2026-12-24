@@ -1,4 +1,7 @@
 import { extensionComponents } from './catalog-extensions';
+import { bubbleComponent } from './catalog-bubble';
+import { sourcesComponent } from './catalog-sources';
+import { thoughtChainComponent } from './catalog-thought-chain';
 import { timelineComponent } from './catalog-timeline';
 import { calendarComponent } from './catalog-calendar';
 import { masonryComponent } from './catalog-masonry';
@@ -3689,6 +3692,9 @@ export default function PeerCards() {
   ...extensionComponents,
   typographyComponent,
   ...contentComponents,
+  bubbleComponent,
+  sourcesComponent,
+  thoughtChainComponent,
   timelineComponent,
   calendarComponent,
   masonryComponent,

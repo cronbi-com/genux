@@ -32,6 +32,9 @@ import Modal, * as ModalPage from './components/Modal';
 import Popconfirm, * as PopconfirmPage from './components/Popconfirm';
 import DateTime, * as DateTimePage from './components/DateTime';
 import EmptyState, * as EmptyStatePage from './components/EmptyState';
+import Bubble, * as BubblePage from './components/Bubble';
+import Sources, * as SourcesPage from './components/Sources';
+import ThoughtChain, * as ThoughtChainPage from './components/ThoughtChain';
 import Timeline, * as TimelinePage from './components/Timeline';
 import Calendar, * as CalendarPage from './components/Calendar';
 import Masonry, * as MasonryPage from './components/Masonry';
@@ -247,6 +250,24 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: EmptyStatePage.title,
     description: EmptyStatePage.description,
     sourcePath: 'docs/src/templates/components/EmptyState.tsx',
+  },
+  bubble: {
+    Template: Bubble,
+    title: BubblePage.title,
+    description: BubblePage.description,
+    sourcePath: 'docs/src/templates/components/Bubble.tsx',
+  },
+  sources: {
+    Template: Sources,
+    title: SourcesPage.title,
+    description: SourcesPage.description,
+    sourcePath: 'docs/src/templates/components/Sources.tsx',
+  },
+  'thought-chain': {
+    Template: ThoughtChain,
+    title: ThoughtChainPage.title,
+    description: ThoughtChainPage.description,
+    sourcePath: 'docs/src/templates/components/ThoughtChain.tsx',
   },
   timeline: {
     Template: Timeline,

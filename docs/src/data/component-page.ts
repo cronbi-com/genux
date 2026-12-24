@@ -132,6 +132,27 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     browserTests: ['refactoring-ui.spec.ts'],
     catalogFiles: ['catalog-content.ts'],
   },
+  bubble: {
+    adapters: ['GenUXBubble.tsx', 'GenUXSources.tsx', 'GenUXThoughtChain.tsx'],
+    styles: ['genux-conversation.css'],
+    tests: [],
+    browserTests: ['conversation.spec.ts'],
+    catalogFiles: ['catalog-bubble.ts'],
+  },
+  sources: {
+    adapters: ['GenUXSources.tsx'],
+    styles: ['genux-conversation.css'],
+    tests: [],
+    browserTests: ['conversation.spec.ts'],
+    catalogFiles: ['catalog-sources.ts'],
+  },
+  'thought-chain': {
+    adapters: ['GenUXThoughtChain.tsx'],
+    styles: ['genux-conversation.css'],
+    tests: [],
+    browserTests: ['conversation.spec.ts'],
+    catalogFiles: ['catalog-thought-chain.ts'],
+  },
   timeline: {
     adapters: ['GenUXTimeline.tsx'],
     styles: ['genux-timeline.css'],

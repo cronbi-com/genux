@@ -358,6 +358,13 @@ const docSlugCoverage = {
   'empty-state': genux('GenUXEmptyState'),
   avatar: genux('GenUXAvatar'),
   media: genux('GenUXMediaFrame'),
+  bubble: docOnly(contract('ai', 'fluid-fill', DOC_ONLY, { activation: 'delegated' })),
+  sources: docOnly(
+    contract('ai', 'disclosure', DOC_ONLY, { activation: 'delegated', composite: 'disclosure' }),
+  ),
+  'thought-chain': docOnly(
+    contract('ai', 'disclosure', DOC_ONLY, { activation: 'delegated', composite: 'disclosure' }),
+  ),
   timeline: docOnly(contract('data', 'stack-to-row', DOC_ONLY)),
   calendar: docOnly(
     contract('data', 'fluid-fill', DOC_ONLY, { activation: 'delegated', composite: 'grid' }),
