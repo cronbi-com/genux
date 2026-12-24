@@ -20,6 +20,7 @@ export default defineConfig({
     'hybrid-ui.spec.ts',
     'form-sections.spec.ts',
     'refactoring-ui.spec.ts',
+    'data-display.spec.ts',
     'typography.spec.ts',
     'ux-completion.spec.ts',
     'ux-collection.spec.ts',

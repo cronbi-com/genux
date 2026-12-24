@@ -132,6 +132,27 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     browserTests: ['refactoring-ui.spec.ts'],
     catalogFiles: ['catalog-content.ts'],
   },
+  descriptions: {
+    adapters: ['GenUXDescriptions.tsx'],
+    styles: ['genux-descriptions.css'],
+    tests: [],
+    browserTests: ['data-display.spec.ts'],
+    catalogFiles: ['catalog-descriptions.ts'],
+  },
+  statistic: {
+    adapters: ['GenUXStatistic.tsx'],
+    styles: ['genux-statistic.css'],
+    tests: [],
+    browserTests: ['data-display.spec.ts'],
+    catalogFiles: ['catalog-statistic.ts'],
+  },
+  image: {
+    adapters: ['GenUXImage.tsx', 'GenUXMediaFrame.tsx', 'GenUXFeedback.tsx'],
+    styles: ['genux-media.css', 'genux-feedback.css', 'genux-image.css'],
+    tests: [],
+    browserTests: ['drawer-feedback.spec.ts'],
+    catalogFiles: ['catalog-image.ts'],
+  },
   typography: {
     adapters: ['GenUXTypography.tsx'],
     styles: ['genux-typography.css'],
