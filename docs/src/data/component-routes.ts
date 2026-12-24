@@ -93,6 +93,7 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   carousel: route('CarouselDemo', 'default', 'genux-media genux-carousel'),
   upload: route('UploadDemo', 'default', 'genux-upload'),
   'rich-menu': route('RichMenuDemo', 'default', 'genux-dropdown genux-rich-menu'),
+  line: route('LineDemo', 'default', 'genux-chart genux-line'),
   chart: route('ChartDemo', 'default', 'genux-chart'),
   listy: route('ListyDemo', 'default', 'genux-listy genux-selection-variants genux-avatar'),
   badge: route('BadgeDemo', 'default', 'genux-avatar genux-badge'),

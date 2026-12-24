@@ -70,6 +70,7 @@ import ContentPatternsDemo from '../../react/ContentPatternsDemo';
 import CarouselDemo from '../../react/CarouselDemo';
 import UploadDemo from '../../react/UploadDemo';
 import RichMenuDemo from '../../react/RichMenuDemo';
+import LineDemo from '../../react/LineDemo';
 import ChartDemo from '../../react/ChartDemo';
 import ListyDemo from '../../react/ListyDemo';
 import BadgeDemo from '../../react/BadgeDemo';
@@ -126,6 +127,7 @@ import contentPatternStyles from '../../styles/genux-content-patterns.css?url';
 import carouselStyles from '../../styles/genux-carousel.css?url';
 import uploadStyles from '../../styles/genux-upload.css?url';
 import richMenuStyles from '../../styles/genux-rich-menu.css?url';
+import lineStyles from '../../styles/genux-line.css?url';
 import chartStyles from '../../styles/genux-chart.css?url';
 import listyStyles from '../../styles/genux-listy.css?url';
 import badgeStyles from '../../styles/genux-badge.css?url';
@@ -188,6 +190,7 @@ const demos = {
   carousel: CarouselDemo,
   upload: UploadDemo,
   'rich-menu': RichMenuDemo,
+  line: LineDemo,
   chart: ChartDemo,
   listy: ListyDemo,
   badge: BadgeDemo,
@@ -249,6 +252,7 @@ const stylesheetUrls: Record<string, string> = {
   'genux-carousel.css': carouselStyles,
   'genux-upload.css': uploadStyles,
   'genux-rich-menu.css': richMenuStyles,
+  'genux-line.css': lineStyles,
   'genux-chart.css': chartStyles,
   'genux-badge.css': badgeStyles,
   'genux-fab.css': fabStyles,
@@ -396,6 +400,7 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'carousel' && <CarouselDemo documentation client:load />}
             {component.slug === 'upload' && <UploadDemo documentation client:load />}
             {component.slug === 'rich-menu' && <RichMenuDemo documentation client:load />}
+            {component.slug === 'line' && <LineDemo documentation client:load />}
             {component.slug === 'chart' && <ChartDemo documentation client:load />}
             {component.slug === 'listy' && <ListyDemo documentation client:load />}
             {component.slug === 'badge' && <BadgeDemo documentation client:load />}

@@ -309,6 +309,13 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     browserTests: uxCompletionTests,
     catalogFiles: uxPatternCatalog,
   },
+  line: {
+    adapters: ['GenUXLine.tsx', 'ChartFrame.tsx'],
+    styles: ['genux-chart.css', 'genux-line.css'],
+    tests: [],
+    browserTests: ['line.spec.ts'],
+    catalogFiles: ['catalog-line.ts'],
+  },
   chart: {
     adapters: ['GenUXChart.tsx'],
     styles: ['genux-chart.css'],

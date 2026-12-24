@@ -379,6 +379,12 @@ const docSlugCoverage = {
   carousel: genux('GenUXCarousel'),
   upload: genux('GenUXUpload'),
   'rich-menu': genux('GenUXRichMenu'),
+  line: docOnly(
+    contract('data', 'scroll-region', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
   chart: genux('GenUXSeriesChart'),
   listy: docOnly(contract('data', 'scroll-region', DOC_ONLY, { activation: 'delegated' })),
   badge: docOnly(

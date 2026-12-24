@@ -63,6 +63,7 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   carousel: () => import('../react/CarouselDemo'),
   upload: () => import('../react/UploadDemo'),
   'rich-menu': () => import('../react/RichMenuDemo'),
+  line: () => import('../react/LineDemo'),
   chart: () => import('../react/ChartDemo'),
   listy: () => import('../react/ListyDemo'),
   badge: () => import('../react/BadgeDemo'),

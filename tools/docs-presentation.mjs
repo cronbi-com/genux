@@ -196,6 +196,7 @@ function checkStructure(document, findings) {
 const nativeReferences = new Map([
   ['media', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure'],
   ['chart', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Element/rect'],
+  ['line', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/line'],
   ['carousel', 'https://www.w3.org/WAI/ARIA/apg/patterns/carousel/'],
 ]);
 

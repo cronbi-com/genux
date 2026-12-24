@@ -49,6 +49,7 @@ import ContentPatterns, * as ContentPatternsPage from './components/ContentPatte
 import Carousel, * as CarouselPage from './components/Carousel';
 import Upload, * as UploadPage from './components/Upload';
 import RichMenu, * as RichMenuPage from './components/RichMenu';
+import Line, * as LinePage from './components/Line';
 import Chart, * as ChartPage from './components/Chart';
 import Listy, * as ListyPage from './components/Listy';
 import Badge, * as BadgePage from './components/Badge';
@@ -352,6 +353,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: RichMenuPage.title,
     description: RichMenuPage.description,
     sourcePath: 'docs/src/templates/components/RichMenu.tsx',
+  },
+  line: {
+    Template: Line,
+    title: LinePage.title,
+    description: LinePage.description,
+    sourcePath: 'docs/src/templates/components/Line.tsx',
   },
   chart: {
     Template: Chart,
