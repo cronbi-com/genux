@@ -145,6 +145,8 @@ export * from '../../../docs/src/react/GenUXTabs';
 export { default as GenUXTabs } from '../../../docs/src/react/GenUXTabs';
 export * from '../../../docs/src/react/GenUXAffix';
 export { default as GenUXAffix } from '../../../docs/src/react/GenUXAffix';
+export * from '../../../docs/src/react/GenUXAnchor';
+export { default as GenUXAnchor } from '../../../docs/src/react/GenUXAnchor';
 
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';

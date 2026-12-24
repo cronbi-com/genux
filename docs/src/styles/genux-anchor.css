@@ -1,0 +1,307 @@
+/* Native Anchor skin. Selected links share the navigation look of Menu and Steps: a quiet tint,
+   accent text and one edge. Dark --soft equals --surface, so there the accent tint is used. */
+.genux-anchor {
+  --anchor-current: var(--genux-mode-dark, var(--soft))
+    var(--genux-mode-light, color-mix(in srgb, var(--accent) 14%, transparent));
+  --anchor-row: var(--genux-compact-height);
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  font: inherit;
+}
+.genux-anchor .ant-anchor-wrapper {
+  margin: 0;
+  padding: 0;
+}
+.genux-anchor .ant-anchor-wrapper .ant-anchor {
+  display: grid;
+  gap: calc(var(--space-xs) / 2);
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+/* One quiet rail shows where the nested levels belong. */
+.genux-anchor .ant-anchor-wrapper.ant-anchor-wrapper .ant-anchor::before {
+  border-inline-start: 1px solid var(--line);
+}
+.genux-anchor .ant-anchor-wrapper .ant-anchor .ant-anchor-link.ant-anchor-link {
+  display: grid;
+  gap: calc(var(--space-xs) / 2);
+  min-width: 0;
+  padding: 0;
+}
+.genux-anchor .ant-anchor-wrapper .ant-anchor .ant-anchor-link > .ant-anchor-link-title {
+  --anchor-indent: var(--space-md);
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: var(--anchor-row);
+  margin: 0;
+  padding: calc(var(--space-xs) / 2) var(--space-md);
+  padding-inline-start: var(--anchor-indent);
+  overflow: visible;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font: inherit;
+  text-decoration: none;
+  white-space: normal;
+  transition-property: background-color, color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-anchor .ant-anchor-link .ant-anchor-link > .ant-anchor-link-title.ant-anchor-link-title {
+  --anchor-indent: calc(2 * var(--space-md));
+}
+.genux-anchor
+  .ant-anchor-link
+  .ant-anchor-link
+  .ant-anchor-link
+  > .ant-anchor-link-title.ant-anchor-link-title {
+  --anchor-indent: calc(3 * var(--space-md));
+}
+.genux-anchor-title {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.genux-anchor .ant-anchor-link > .ant-anchor-link-title::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--focus-marker);
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition-property: opacity, background-color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-anchor .ant-anchor-wrapper .ant-anchor .ant-anchor-link > .ant-anchor-link-title:hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+.genux-anchor
+  .ant-anchor-wrapper
+  .ant-anchor
+  .ant-anchor-link
+  > .ant-anchor-link-title[aria-current='location'] {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+  background: var(--anchor-current);
+  color: var(--accent);
+}
+.genux-anchor .ant-anchor-link > .ant-anchor-link-title[aria-current='location']::before {
+  opacity: 1;
+}
+/* A row of links: one line that scrolls inside itself, with the edge toward the content. */
+.genux-anchor[data-orientation='horizontal'] {
+  --anchor-row: var(--genux-component-height);
+}
+.genux-anchor[data-orientation='horizontal'] .ant-anchor-wrapper .ant-anchor {
+  display: flex;
+  gap: var(--space-xs);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+}
+.genux-anchor[data-orientation='horizontal']
+  .ant-anchor-wrapper.ant-anchor-wrapper
+  .ant-anchor::before {
+  content: none;
+}
+.genux-anchor[data-orientation='horizontal'] .ant-anchor-wrapper .ant-anchor .ant-anchor-link {
+  flex: none;
+}
+.genux-anchor[data-orientation='horizontal']
+  .ant-anchor-wrapper
+  .ant-anchor
+  .ant-anchor-link
+  > .ant-anchor-link-title.ant-anchor-link-title {
+  border-radius: var(--radius) var(--radius) 0 0;
+  white-space: nowrap;
+}
+.genux-anchor[data-orientation='horizontal'] .ant-anchor-link > .ant-anchor-link-title::before {
+  inset-block: auto 0;
+  inset-inline: 0;
+  width: auto;
+  height: var(--focus-marker);
+}
+/* Keyboard focus takes over the same single edge at once; pointer focus paints nothing. */
+:root[data-input-modality='keyboard']
+  .genux-anchor
+  .ant-anchor-wrapper
+  .ant-anchor
+  .ant-anchor-link
+  > .ant-anchor-link-title:focus-visible {
+  background: var(--focus-bg);
+  color: var(--ink);
+  text-decoration: none;
+}
+:root[data-input-modality='keyboard']
+  .genux-anchor
+  .ant-anchor-link
+  > .ant-anchor-link-title:focus-visible::before {
+  background: var(--focus-color);
+  opacity: 1;
+  transition-property: color;
+}
+/* The section a link moved keyboard focus to: its heading carries the cue. */
+:root[data-input-modality='keyboard']
+  [data-genux-anchor-section]:is(h1, h2, h3, h4, h5, h6):focus-visible,
+:root[data-input-modality='keyboard']
+  [data-genux-anchor-section]:focus-visible
+  > :is(h1, h2, h3, h4, h5, h6) {
+  text-decoration: underline;
+  text-decoration-color: var(--focus-color);
+  text-decoration-thickness: var(--focus-marker);
+  text-underline-offset: 0.25em;
+}
+@media (any-pointer: coarse) {
+  .genux-anchor {
+    --anchor-row: max(var(--genux-compact-height), var(--target-min));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-anchor .ant-anchor-wrapper .ant-anchor .ant-anchor-link > .ant-anchor-link-title,
+  .genux-anchor .ant-anchor-link > .ant-anchor-link-title::before {
+    transition-duration: 0ms;
+  }
+}
+/* Demo composition. The frame is the fixed space, so a pinned row clips with its area. */
+.genux-anchor-demo {
+  --anchor-demo-height: 26rem;
+  --anchor-demo-reading: 720px;
+  display: grid;
+  gap: var(--space-section);
+  min-width: 0;
+}
+.genux-anchor-demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-anchor-demo-links a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-anchor-demo-section,
+.genux-anchor-demo-section > header,
+.genux-anchor-demo-stage,
+.genux-anchor-demo-topic {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+  min-width: 0;
+}
+.genux-anchor-demo-section {
+  gap: var(--space-xl);
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-anchor-demo-section > header,
+.genux-anchor-demo-topic {
+  gap: var(--space-xs);
+}
+.genux-anchor-demo-section :is(h3, h4, h5, h6, p) {
+  margin: 0;
+}
+.genux-anchor-demo-section h3 {
+  font-size: var(--text-section);
+}
+.genux-anchor-demo-section h4 {
+  font-size: var(--text-large);
+}
+.genux-anchor-demo-section :is(h5, h6) {
+  font-size: var(--text);
+  font-weight: var(--font-weight-label);
+}
+.genux-anchor-demo-section > header > p:last-child {
+  max-width: var(--anchor-demo-reading);
+  color: var(--muted);
+}
+.genux-anchor-demo-topic > p,
+.genux-anchor-demo-note {
+  color: var(--muted);
+}
+.genux-anchor-demo-topic {
+  padding-block-start: var(--space-xl);
+}
+.genux-anchor-demo-topic .genux-anchor-demo-topic {
+  padding-block-start: var(--space-lg);
+}
+.genux-anchor-demo-frame {
+  contain: paint;
+  container-type: inline-size;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.genux-anchor-demo-area {
+  display: flow-root;
+  height: var(--anchor-demo-height);
+  overflow: auto;
+  padding: var(--space-lg);
+  border-inline-start: var(--focus-marker) solid transparent;
+  border-radius: inherit;
+  transition-property: color, background-color, opacity;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+/* The reserved edge takes the focus color at once, as on Splitter panels. */
+:root[data-input-modality='keyboard'] .genux-anchor-demo-area:focus-visible {
+  border-inline-start-color: var(--focus-color);
+}
+/* Keyboard focus and find-in-page stop clear of the pinned row. */
+.genux-anchor-demo-area[data-anchor-demo-bar] {
+  scroll-padding-block-start: calc(var(--genux-component-height) + var(--space-md));
+}
+.genux-anchor-demo-area[data-anchor-demo-bar] .genux-affix {
+  margin-block-start: var(--space-md);
+  margin-inline: calc(-1 * var(--space-lg));
+}
+.genux-anchor-demo-area[data-anchor-demo-bar] .genux-anchor .ant-anchor {
+  padding-inline: var(--space-lg);
+}
+.genux-anchor-demo-split {
+  display: grid;
+  min-width: 0;
+}
+.genux-anchor-demo-split > .genux-anchor {
+  padding: var(--space-md);
+}
+.genux-anchor-demo-product {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.genux-anchor-demo-product > div {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xs);
+}
+.genux-anchor-demo-terms[data-roomy='true'] {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: var(--space-xl);
+  padding-block-start: var(--space-md);
+}
+/* The first title lines up with the first link beside it. */
+.genux-anchor-demo-terms[data-roomy='true'] .genux-anchor-demo-topic:first-child {
+  padding-block-start: var(--space-xs);
+}
+@container (min-width: 36rem) {
+  .genux-anchor-demo-split[data-orientation='vertical'] {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-anchor-demo-area {
+    transition-duration: 0ms;
+  }
+}

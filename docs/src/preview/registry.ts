@@ -63,6 +63,7 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   menu: () => import('../react/MenuDemo'),
   tabs: () => import('../react/TabsDemo'),
   affix: () => import('../react/AffixDemo'),
+  anchor: () => import('../react/AnchorDemo'),
 };
 
 export const previewRegistry: Readonly<Record<string, PreviewEntry>> = Object.fromEntries(

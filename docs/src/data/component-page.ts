@@ -320,6 +320,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-affix.ts'],
   },
+  anchor: {
+    adapters: ['GenUXAnchor.tsx', 'GenUXAffix.tsx'],
+    styles: ['genux-anchor.css', 'genux-affix.css', 'genux-badge.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-anchor.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

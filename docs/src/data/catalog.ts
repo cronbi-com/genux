@@ -11,6 +11,7 @@ import { spaceComponents } from './catalog-space';
 import { menuComponents } from './catalog-menu';
 import { tabsComponents } from './catalog-tabs';
 import { affixComponents } from './catalog-affix';
+import { anchorComponents } from './catalog-anchor';
 
 export type ComponentDoc = {
   slug: string;
@@ -3698,4 +3699,5 @@ export default function PeerCards() {
   ...menuComponents,
   ...tabsComponents,
   ...affixComponents,
+  ...anchorComponents,
 ];
