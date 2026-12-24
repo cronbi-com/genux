@@ -72,6 +72,7 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   'flow-direction-graph': () => import('../react/FlowDirectionGraphDemo'),
   'organization-chart': () => import('../react/OrganizationChartDemo'),
   'indented-tree': () => import('../react/IndentedTreeDemo'),
+  'mind-map': () => import('../react/MindMapDemo'),
 };
 
 export const previewRegistry: Readonly<Record<string, PreviewEntry>> = Object.fromEntries(

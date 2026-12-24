@@ -442,6 +442,11 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  'mind-map': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXMindMap.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

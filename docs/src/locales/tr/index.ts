@@ -83,6 +83,7 @@ import flowGraphDocs from './flow-graph.json';
 import flowDirectionGraphDocs from './flow-direction-graph.json';
 import organizationChartDocs from './organization-chart.json';
 import indentedTreeDocs from './indented-tree.json';
+import mindMapDocs from './mind-map.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
@@ -102,6 +103,7 @@ const messages: Readonly<Record<string, string>> = {
   ...flowDirectionGraphDocs,
   ...organizationChartDocs,
   ...indentedTreeDocs,
+  ...mindMapDocs,
   ...fabDocs,
   ...fabApi,
   ...fab,

@@ -58,6 +58,7 @@ import FlowGraph, * as FlowGraphPage from './components/FlowGraph';
 import FlowDirectionGraph, * as FlowDirectionGraphPage from './components/FlowDirectionGraph';
 import OrganizationChart, * as OrganizationChartPage from './components/OrganizationChart';
 import IndentedTree, * as IndentedTreePage from './components/IndentedTree';
+import MindMap, * as MindMapPage from './components/MindMap';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -411,6 +412,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: IndentedTreePage.title,
     description: IndentedTreePage.description,
     sourcePath: 'docs/src/templates/components/IndentedTree.tsx',
+  },
+  'mind-map': {
+    Template: MindMap,
+    title: MindMapPage.title,
+    description: MindMapPage.description,
+    sourcePath: 'docs/src/templates/components/MindMap.tsx',
   },
 };
 

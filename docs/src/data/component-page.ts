@@ -380,6 +380,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-indented-tree.ts'],
   },
+  'mind-map': {
+    adapters: ['GenUXMindMap.tsx', 'GenUXGraph.tsx'],
+    styles: ['genux-graph.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-mind-map.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

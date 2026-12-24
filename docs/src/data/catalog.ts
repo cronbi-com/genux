@@ -20,6 +20,7 @@ import { flowGraphComponents } from './catalog-flow-graph';
 import { flowDirectionGraphComponents } from './catalog-flow-direction-graph';
 import { organizationChartComponents } from './catalog-organization-chart';
 import { indentedTreeComponents } from './catalog-indented-tree';
+import { mindMapComponents } from './catalog-mind-map';
 
 export type ComponentDoc = {
   slug: string;
@@ -3716,4 +3717,5 @@ export default function PeerCards() {
   ...flowDirectionGraphComponents,
   ...organizationChartComponents,
   ...indentedTreeComponents,
+  ...mindMapComponents,
 ];
