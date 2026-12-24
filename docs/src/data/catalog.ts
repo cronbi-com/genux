@@ -19,6 +19,7 @@ import { thinkComponents } from './catalog-think';
 import { flowGraphComponents } from './catalog-flow-graph';
 import { flowDirectionGraphComponents } from './catalog-flow-direction-graph';
 import { organizationChartComponents } from './catalog-organization-chart';
+import { indentedTreeComponents } from './catalog-indented-tree';
 
 export type ComponentDoc = {
   slug: string;
@@ -3714,4 +3715,5 @@ export default function PeerCards() {
   ...flowGraphComponents,
   ...flowDirectionGraphComponents,
   ...organizationChartComponents,
+  ...indentedTreeComponents,
 ];

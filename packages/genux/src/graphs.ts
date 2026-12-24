@@ -13,3 +13,5 @@ export * from '../../../docs/src/react/GenUXFlowDirectionGraph';
 export { default as GenUXFlowDirectionGraph } from '../../../docs/src/react/GenUXFlowDirectionGraph';
 export * from '../../../docs/src/react/GenUXOrganizationChart';
 export { default as GenUXOrganizationChart } from '../../../docs/src/react/GenUXOrganizationChart';
+export * from '../../../docs/src/react/GenUXIndentedTree';
+export { default as GenUXIndentedTree } from '../../../docs/src/react/GenUXIndentedTree';

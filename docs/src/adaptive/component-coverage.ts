@@ -437,6 +437,11 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  'indented-tree': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXIndentedTree.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

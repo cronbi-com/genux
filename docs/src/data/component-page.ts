@@ -374,6 +374,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-organization-chart.ts'],
   },
+  'indented-tree': {
+    adapters: ['GenUXIndentedTree.tsx', 'GenUXGraph.tsx'],
+    styles: ['genux-graph.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-indented-tree.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

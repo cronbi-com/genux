@@ -105,6 +105,7 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   'flow-graph': route('FlowGraphDemo', 'default', 'genux-graph'),
   'flow-direction-graph': route('FlowDirectionGraphDemo', 'default', 'genux-graph'),
   'organization-chart': route('OrganizationChartDemo', 'default', 'genux-graph'),
+  'indented-tree': route('IndentedTreeDemo', 'default', 'genux-graph'),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */

@@ -78,6 +78,7 @@ const CATALOG_SLUGS = Object.freeze([
   'flow-graph',
   'flow-direction-graph',
   'organization-chart',
+  'indented-tree',
 ]);
 
 const pick = (source, keys) => Object.fromEntries(keys.map(key => [key, source?.[key]]));

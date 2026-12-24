@@ -78,6 +78,7 @@ import ThinkDemo from '../../react/ThinkDemo';
 import FlowGraphDemo from '../../react/FlowGraphDemo';
 import FlowDirectionGraphDemo from '../../react/FlowDirectionGraphDemo';
 import OrganizationChartDemo from '../../react/OrganizationChartDemo';
+import IndentedTreeDemo from '../../react/IndentedTreeDemo';
 import { extractDemoStyles } from '../../ssr/styles';
 import { sourceHref } from '../../published-sources';
 import workspaceStyles from '../../styles/workspace.css?url';
@@ -204,6 +205,7 @@ const demos = {
   'flow-graph': FlowGraphDemo,
   'flow-direction-graph': FlowDirectionGraphDemo,
   'organization-chart': OrganizationChartDemo,
+  'indented-tree': IndentedTreeDemo,
 };
 // Hashed URLs of the route stylesheets; the component route contract decides which a route loads
 // and in which cascade order. The head links and the generated Astro example read the same list.
@@ -424,6 +426,7 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'organization-chart' && (
               <OrganizationChartDemo documentation client:load />
             )}
+            {component.slug === 'indented-tree' && <IndentedTreeDemo documentation client:load />}
           </div>
           <noscript>
             <p>
