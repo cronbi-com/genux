@@ -12,7 +12,19 @@ export type GenUXIconName =
   | 'moon'
   | 'arrows-out-simple'
   | 'house'
-  | 'lock-simple';
+  | 'lock-simple'
+  | 'caret-down'
+  | 'caret-right'
+  | 'list'
+  | 'user'
+  | 'users'
+  | 'bell'
+  | 'folder'
+  | 'file-text'
+  | 'squares-four'
+  | 'calendar-blank'
+  | 'chart-bar'
+  | 'sidebar-simple';
 
 // Phosphor core 2.1.1, regular weight; the existing /licenses/ page carries its MIT notice.
 // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/minus.svg
@@ -63,6 +75,115 @@ const extraPhosphor = {
     paths: [
       {
         d: 'M208,80H176V56a48,48,0,0,0-96,0V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80ZM96,56a32,32,0,0,1,64,0V80H96ZM208,208H48V96H208V208Z',
+      },
+    ],
+  },
+
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/caret-down.svg
+  'caret-down': {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z',
+      },
+    ],
+  },
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/caret-right.svg
+  'caret-right': {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z',
+      },
+    ],
+  },
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/list.svg
+  list: {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z',
+      },
+    ],
+  },
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/user.svg
+  user: {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z',
+      },
+    ],
+  },
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/users.svg
+  users: {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z',
+      },
+    ],
+  },
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/bell.svg
+  bell: {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M221.8,175.94C216.25,166.38,208,139.33,208,104a80,80,0,1,0-160,0c0,35.34-8.26,62.38-13.81,71.94A16,16,0,0,0,48,200H88.81a40,40,0,0,0,78.38,0H208a16,16,0,0,0,13.8-24.06ZM128,216a24,24,0,0,1-22.62-16h45.24A24,24,0,0,1,128,216ZM48,184c7.7-13.24,16-43.92,16-80a64,64,0,1,1,128,0c0,36.05,8.28,66.73,16,80Z',
+      },
+    ],
+  },
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/folder.svg
+  folder: {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M216,72H131.31L104,44.69A15.86,15.86,0,0,0,92.69,40H40A16,16,0,0,0,24,56V200.62A15.4,15.4,0,0,0,39.38,216H216.89A15.13,15.13,0,0,0,232,200.89V88A16,16,0,0,0,216,72ZM40,56H92.69l16,16H40ZM216,200H40V88H216Z',
+      },
+    ],
+  },
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/file-text.svg
+  'file-text': {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z',
+      },
+    ],
+  },
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/squares-four.svg
+  'squares-four': {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z',
+      },
+    ],
+  },
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/calendar-blank.svg
+  'calendar-blank': {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z',
+      },
+    ],
+  },
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/chart-bar.svg
+  'chart-bar': {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z',
+      },
+    ],
+  },
+  // https://cdn.jsdelivr.net/npm/@phosphor-icons/core@2.1.1/assets/regular/sidebar-simple.svg
+  'sidebar-simple': {
+    viewBox: '0 0 256 256',
+    paths: [
+      {
+        d: 'M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM40,56H80V200H40ZM216,200H96V56H216V200Z',
       },
     ],
   },

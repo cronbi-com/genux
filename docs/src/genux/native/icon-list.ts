@@ -29,6 +29,18 @@ const LOCAL_ICONS = [
   'moon',
   'house',
   'lock-simple',
+  'caret-down',
+  'caret-right',
+  'list',
+  'user',
+  'users',
+  'bell',
+  'folder',
+  'file-text',
+  'squares-four',
+  'calendar-blank',
+  'chart-bar',
+  'sidebar-simple',
 ] as const;
 const ICON_NAMES: ReadonlySet<string> = new Set([
   ...Object.keys(genux.icons.phosphor.icons),
