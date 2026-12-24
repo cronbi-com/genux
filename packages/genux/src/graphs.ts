@@ -1,0 +1,9 @@
+// Optional diagram entry; the only entry that may load @ant-design/graphs. Base controls never
+// import it. Everything here re-exports canonical docs/src sources; nothing is copied.
+export type {
+  GenUXGraphCommonProps,
+  GenUXGraphKind,
+  GenUXGraphLink,
+  GenUXGraphNode,
+  GenUXTreeNode,
+} from '../../../docs/src/react/GenUXGraphModel';

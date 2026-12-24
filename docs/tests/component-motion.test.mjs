@@ -50,6 +50,7 @@ const files = [
   'genux-welcome.css',
   'genux-prompts.css',
   'genux-think.css',
+  'genux-graph.css',
 ];
 function motionFailures(source) {
   const failures = [];

@@ -31,6 +31,7 @@ const ENTRIES = {
   index: path.join(srcDir, 'index'),
   adaptive: path.join(srcDir, 'adaptive'),
   genux: path.join(srcDir, 'genux'),
+  graphs: path.join(srcDir, 'graphs'),
   frappe: path.join(srcDir, 'frappe'),
   'input/spatial': path.join(adaptiveDir, 'spatial'),
   'input/pointer': path.join(adaptiveDir, 'pointer'),

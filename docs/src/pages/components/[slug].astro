@@ -134,6 +134,7 @@ import xProviderStyles from '../../styles/genux-x-provider.css?url';
 import welcomeStyles from '../../styles/genux-welcome.css?url';
 import promptsStyles from '../../styles/genux-prompts.css?url';
 import thinkStyles from '../../styles/genux-think.css?url';
+import graphStyles from '../../styles/genux-graph.css?url';
 import previewDocumentStyles from '../../styles/preview-document.css?url';
 import previewWorkbenchStyles from '../../styles/preview-workbench.css?url';
 export function getStaticPaths() {
@@ -260,6 +261,7 @@ const stylesheetUrls: Record<string, string> = {
   'genux-welcome.css': welcomeStyles,
   'genux-prompts.css': promptsStyles,
   'genux-think.css': thinkStyles,
+  'genux-graph.css': graphStyles,
 };
 const routeSheets = routeStylesheets(component.slug).map(file => {
   const href = stylesheetUrls[file];
