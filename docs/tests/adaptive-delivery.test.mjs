@@ -69,6 +69,7 @@ const CATALOG_SLUGS = Object.freeze([
   'space',
   'menu',
   'tabs',
+  'affix',
 ]);
 
 const pick = (source, keys) => Object.fromEntries(keys.map(key => [key, source?.[key]]));

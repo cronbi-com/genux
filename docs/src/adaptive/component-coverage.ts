@@ -395,6 +395,11 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  affix: docOnly(
+    contract('navigation', 'inline-intrinsic', 'docs/src/react/GenUXAffix.tsx', {
+      activation: 'delegated',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

@@ -314,6 +314,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-tabs.ts'],
   },
+  affix: {
+    adapters: ['GenUXAffix.tsx'],
+    styles: ['genux-affix.css', 'genux-badge.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-affix.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

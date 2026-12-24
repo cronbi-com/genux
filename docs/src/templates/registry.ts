@@ -48,6 +48,7 @@ import Flex, * as FlexPage from './components/Flex';
 import Space, * as SpacePage from './components/Space';
 import Menu, * as MenuPage from './components/Menu';
 import Tabs, * as TabsPage from './components/Tabs';
+import Affix, * as AffixPage from './components/Affix';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -341,6 +342,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: TabsPage.title,
     description: TabsPage.description,
     sourcePath: 'docs/src/templates/components/Tabs.tsx',
+  },
+  affix: {
+    Template: Affix,
+    title: AffixPage.title,
+    description: AffixPage.description,
+    sourcePath: 'docs/src/templates/components/Affix.tsx',
   },
 };
 

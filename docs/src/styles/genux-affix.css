@@ -1,0 +1,241 @@
+/* Native Affix skin. AntD owns position and stacking; example layout follows below. */
+.genux-affix {
+  min-width: 0;
+}
+/* Fills whatever space position: fixed uses here; measured, never seen. */
+.genux-affix-probe {
+  position: fixed;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.genux-affix-content {
+  display: flow-root;
+  min-width: 0;
+  border-radius: var(--radius);
+  transition-property: background-color, box-shadow;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-affix[data-affixed='true'][data-affix-surface='true'] .genux-affix-content {
+  background-color: var(--panel);
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 -1px 0 var(--line);
+}
+.genux-affix[data-affixed='true'][data-affix-surface='true'][data-affix-edge='bottom']
+  .genux-affix-content {
+  box-shadow:
+    var(--shadow-soft),
+    inset 0 1px 0 var(--line);
+}
+/* Without a surface only the content takes the pointer, never the empty width beside it. */
+.genux-affix[data-affix-surface='false'] .genux-affix-layer,
+.genux-affix[data-affix-surface='false'] .genux-affix-content {
+  pointer-events: none;
+}
+.genux-affix[data-affix-surface='false'] .genux-affix-content > * {
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-affix-content {
+    transition-duration: 0ms;
+  }
+}
+/* Demo composition. The frame is the fixed space, so pinned content clips with its area. */
+.genux-affix-demo {
+  --affix-demo-height: 26rem;
+  --affix-demo-reading: 720px;
+  --affix-demo-bar-height: calc(var(--genux-component-height) + 2 * var(--space-xs));
+  display: grid;
+  gap: var(--space-section);
+  min-width: 0;
+}
+.genux-affix-demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-affix-demo-links a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-affix-demo-section,
+.genux-affix-demo-section > header,
+.genux-affix-demo-stage,
+.genux-affix-demo-form,
+.genux-affix-demo-field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+  min-width: 0;
+}
+.genux-affix-demo-section {
+  gap: var(--space-xl);
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-affix-demo-section > header,
+.genux-affix-demo-field {
+  gap: var(--space-xs);
+}
+.genux-affix-demo-section :is(h3, h4, p, dl, dd, ul) {
+  margin: 0;
+}
+.genux-affix-demo-section h3 {
+  font-size: var(--text-section);
+}
+.genux-affix-demo-section h4 {
+  font-size: var(--text-large);
+}
+.genux-affix-demo-section > header > p:last-child {
+  max-width: var(--affix-demo-reading);
+  color: var(--muted);
+}
+.genux-affix-demo-frame {
+  contain: paint;
+  container-type: inline-size;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.genux-affix-demo-area {
+  display: flow-root;
+  height: var(--affix-demo-height);
+  overflow: auto;
+  padding: var(--space-lg);
+  border-inline-start: var(--focus-marker) solid transparent;
+  border-radius: inherit;
+  transition-property: color, background-color, opacity;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+/* The reserved edge takes the focus color at once, as on Splitter panels. */
+:root[data-input-modality='keyboard'] .genux-affix-demo-area:focus-visible {
+  border-inline-start-color: var(--focus-color);
+}
+/* Keyboard focus and in-page jumps stop clear of the pinned bar. */
+.genux-affix-demo-area[data-affix-demo-bar='top'] {
+  scroll-padding-block-start: calc(
+    var(--affix-demo-offset, 0px) + var(--affix-demo-bar-height) + var(--space-md)
+  );
+}
+.genux-affix-demo-area[data-affix-demo-bar='bottom'] {
+  padding-block-end: 0;
+  scroll-padding-block: var(--space-xl) calc(var(--affix-demo-bar-height) + var(--space-md));
+}
+/* The bar spans the area; its content keeps the text edge. */
+.genux-affix-demo-area[data-affix-demo-bar] .genux-affix {
+  margin-inline: calc(-1 * var(--space-lg));
+}
+.genux-affix-demo-bar,
+.genux-affix-demo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  min-width: 0;
+}
+.genux-affix-demo-bar {
+  min-height: var(--affix-demo-bar-height);
+  padding: var(--space-xs) var(--space-lg);
+}
+.genux-affix-demo-area > p {
+  margin-block: var(--space-xs) var(--space-md);
+  color: var(--muted);
+}
+.genux-affix-demo-area > dl {
+  display: grid;
+  gap: var(--space-lg);
+  margin-block-start: var(--space-md);
+}
+.genux-affix-demo-area > dl > div {
+  display: grid;
+  gap: var(--space-xs);
+}
+.genux-affix-demo-area > dl dt,
+.genux-affix-demo-summary dd {
+  color: var(--ink);
+}
+.genux-affix-demo-area > dl dd {
+  color: var(--muted);
+}
+.genux-affix-demo-note {
+  color: var(--muted);
+}
+.genux-affix-demo-form {
+  gap: var(--space-lg);
+  margin-block-start: var(--space-md);
+}
+.genux-affix-demo-order {
+  display: grid;
+  gap: var(--space-xl);
+  min-width: 0;
+  margin-block-start: var(--space-md);
+}
+.genux-affix-demo-order > ul {
+  display: grid;
+  gap: var(--space-xs);
+  padding: 0;
+  list-style: none;
+}
+.genux-affix-demo-order li,
+.genux-affix-demo-summary > dl > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-width: 0;
+  margin: 0;
+}
+.genux-affix-demo-order li {
+  min-height: var(--genux-component-height);
+}
+.genux-affix-demo-order li > span:first-child {
+  display: grid;
+  min-width: 0;
+}
+.genux-affix-demo-order li > span:first-child > span:last-child,
+.genux-affix-demo-summary dt {
+  color: var(--muted);
+}
+.genux-affix-demo-amount {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.genux-affix-demo-summary {
+  display: grid;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.genux-affix-demo-summary > dl {
+  display: grid;
+  gap: var(--space-xs);
+}
+@container (min-width: 36rem) {
+  .genux-affix-demo-order {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+    align-items: start;
+  }
+}
+/* Two button rows need the taller bar, and the focus space grows with it. */
+@container (max-width: 26rem) {
+  .genux-affix-demo-area {
+    --affix-demo-bar-height: calc(
+      var(--genux-component-height) + var(--space-xl) + 3 * var(--space-xs)
+    );
+  }
+  .genux-affix-demo-actions {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-affix-demo-area {
+    transition-duration: 0ms;
+  }
+}
