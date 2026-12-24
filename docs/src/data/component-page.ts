@@ -278,6 +278,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     supportFiles: ['docs/tests/fab-harness.mjs', 'tools/fab-motion-guard.mjs'],
     catalogFiles: ['catalog-fab.ts', 'fab-tokens.json'],
   },
+  flex: {
+    adapters: ['GenUXFlex.tsx'],
+    styles: ['genux-flex.css', 'genux-avatar.css', 'genux-badge.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-flex.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

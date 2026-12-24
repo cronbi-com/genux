@@ -38,6 +38,7 @@ const files = [
   'genux-chart.css',
   'kit-identity.css',
   'genux-fab.css',
+  'genux-flex.css',
 ];
 function motionFailures(source) {
   const failures = [];

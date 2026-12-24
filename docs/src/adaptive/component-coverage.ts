@@ -373,6 +373,7 @@ const docSlugCoverage = {
       composite: 'menu',
     }),
   ),
+  flex: docOnly(contract('content', 'wrap-flow', 'docs/src/react/GenUXFlex.tsx')),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =
