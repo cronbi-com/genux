@@ -1,0 +1,122 @@
+.genux-demo .genux-stat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+.genux-demo .genux-stat-unit {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-stat-grid {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+.genux-demo .genux-stat-grid .genux-line-axis {
+  height: 14em;
+}
+.genux-demo .genux-stat-scroll {
+  min-width: 0;
+}
+.genux-demo .genux-stat-inner {
+  min-width: var(--genux-stat-width);
+}
+.genux-demo .genux-stat-plot {
+  display: block;
+  width: 100%;
+  height: 14em;
+}
+.genux-demo .genux-stat-x {
+  position: relative;
+  height: 2em;
+  color: var(--muted);
+}
+.genux-demo .genux-stat-x span {
+  position: absolute;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.genux-demo .genux-stat-x span:first-child:not(:only-child) {
+  transform: none;
+}
+.genux-demo .genux-stat-x span:last-child:not(:only-child) {
+  transform: translateX(-100%);
+}
+.genux-demo .genux-stat-picker .genux-stat-controls {
+  display: flex;
+  flex-wrap: wrap;
+}
+.genux-demo .genux-stat-picker .genux-stat-controls label {
+  flex: 1 1 48px;
+}
+.genux-demo .genux-stat-controls span {
+  font-variant-numeric: tabular-nums;
+  padding-inline: var(--space-xs);
+}
+.genux-demo .genux-chart:has(.genux-stat) .genux-chart-table :is(td, th) {
+  padding-inline: var(--space-sm);
+  overflow-wrap: normal;
+}
+.genux-demo .genux-chart:has(.genux-stat) .genux-chart-table th {
+  min-width: 5em;
+}
+.genux-demo .genux-chart:has(.genux-distribution) .genux-chart-table td:last-child {
+  white-space: normal;
+  min-width: 10em;
+  max-width: 22em;
+}
+.genux-demo .genux-scatter-point {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: var(--accent);
+  fill-opacity: 0.38;
+}
+.genux-demo .genux-stat-ring {
+  stroke: var(--ink);
+  fill: none;
+  stroke-width: 1.5;
+}
+.genux-demo .genux-histogram-bin {
+  fill: var(--accent);
+  fill-opacity: 0.48;
+  stroke: var(--accent);
+  stroke-width: 1;
+}
+.genux-demo .genux-histogram-bin[data-active='true'] {
+  fill-opacity: 1;
+}
+.genux-demo .genux-chart :is([data-candle], [data-candle-key]) {
+  stroke: var(--ink);
+  stroke-width: 2;
+  fill: var(--panel);
+}
+.genux-demo .genux-chart :is([data-candle='down'], [data-candle-key='down']) {
+  stroke: var(--accent);
+  fill: var(--accent);
+}
+.genux-demo .genux-chart :is([data-candle='flat'], [data-candle-key='flat']) {
+  stroke-width: 3;
+}
+.genux-demo .genux-distribution {
+  stroke: var(--accent);
+  stroke-width: 2;
+  fill: var(--panel);
+}
+.genux-demo .genux-distribution :is(rect, path) {
+  fill: var(--accent);
+  fill-opacity: 0.18;
+}
+.genux-demo .genux-distribution[data-active='true'] :is(rect, path) {
+  fill-opacity: 0.36;
+}
+.genux-demo .genux-stat-median {
+  stroke: var(--ink);
+  stroke-width: 3;
+  fill: var(--panel);
+}
+.genux-demo .genux-stat-quartiles {
+  stroke: var(--ink);
+  stroke-width: 4;
+}
