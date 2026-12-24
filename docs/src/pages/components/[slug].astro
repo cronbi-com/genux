@@ -71,6 +71,10 @@ import CarouselDemo from '../../react/CarouselDemo';
 import UploadDemo from '../../react/UploadDemo';
 import RichMenuDemo from '../../react/RichMenuDemo';
 import LineDemo from '../../react/LineDemo';
+import AreaDemo from '../../react/AreaDemo';
+import BarDemo from '../../react/BarDemo';
+import DualAxesDemo from '../../react/DualAxesDemo';
+import TinyDemo from '../../react/TinyDemo';
 import ChartDemo from '../../react/ChartDemo';
 import ListyDemo from '../../react/ListyDemo';
 import BadgeDemo from '../../react/BadgeDemo';
@@ -128,6 +132,7 @@ import carouselStyles from '../../styles/genux-carousel.css?url';
 import uploadStyles from '../../styles/genux-upload.css?url';
 import richMenuStyles from '../../styles/genux-rich-menu.css?url';
 import lineStyles from '../../styles/genux-line.css?url';
+import chartVariantsStyles from '../../styles/genux-chart-variants.css?url';
 import chartStyles from '../../styles/genux-chart.css?url';
 import listyStyles from '../../styles/genux-listy.css?url';
 import badgeStyles from '../../styles/genux-badge.css?url';
@@ -191,6 +196,10 @@ const demos = {
   upload: UploadDemo,
   'rich-menu': RichMenuDemo,
   line: LineDemo,
+  area: AreaDemo,
+  bar: BarDemo,
+  'dual-axes': DualAxesDemo,
+  tiny: TinyDemo,
   chart: ChartDemo,
   listy: ListyDemo,
   badge: BadgeDemo,
@@ -253,6 +262,7 @@ const stylesheetUrls: Record<string, string> = {
   'genux-upload.css': uploadStyles,
   'genux-rich-menu.css': richMenuStyles,
   'genux-line.css': lineStyles,
+  'genux-chart-variants.css': chartVariantsStyles,
   'genux-chart.css': chartStyles,
   'genux-badge.css': badgeStyles,
   'genux-fab.css': fabStyles,
@@ -401,6 +411,10 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'upload' && <UploadDemo documentation client:load />}
             {component.slug === 'rich-menu' && <RichMenuDemo documentation client:load />}
             {component.slug === 'line' && <LineDemo documentation client:load />}
+            {component.slug === 'area' && <AreaDemo documentation client:load />}
+            {component.slug === 'bar' && <BarDemo documentation client:load />}
+            {component.slug === 'dual-axes' && <DualAxesDemo documentation client:load />}
+            {component.slug === 'tiny' && <TinyDemo documentation client:load />}
             {component.slug === 'chart' && <ChartDemo documentation client:load />}
             {component.slug === 'listy' && <ListyDemo documentation client:load />}
             {component.slug === 'badge' && <BadgeDemo documentation client:load />}

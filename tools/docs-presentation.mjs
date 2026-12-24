@@ -197,6 +197,10 @@ const nativeReferences = new Map([
   ['media', 'https://developer.mozilla.org/en-US/docs/Web/HTML/Element/figure'],
   ['chart', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Element/rect'],
   ['line', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/line'],
+  ['area', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/path'],
+  ['bar', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/rect'],
+  ['dual-axes', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg'],
+  ['tiny', 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/svg'],
   ['carousel', 'https://www.w3.org/WAI/ARIA/apg/patterns/carousel/'],
 ]);
 

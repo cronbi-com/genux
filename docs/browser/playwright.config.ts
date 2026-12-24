@@ -21,6 +21,7 @@ export default defineConfig({
     'form-sections.spec.ts',
     'refactoring-ui.spec.ts',
     'line.spec.ts',
+    'chart-variants.spec.ts',
     'conversation.spec.ts',
     'collection-display.spec.ts',
     'data-display.spec.ts',

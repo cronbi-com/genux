@@ -50,6 +50,10 @@ import Carousel, * as CarouselPage from './components/Carousel';
 import Upload, * as UploadPage from './components/Upload';
 import RichMenu, * as RichMenuPage from './components/RichMenu';
 import Line, * as LinePage from './components/Line';
+import Area, * as AreaPage from './components/Area';
+import Bar, * as BarPage from './components/Bar';
+import DualAxes, * as DualAxesPage from './components/DualAxes';
+import Tiny, * as TinyPage from './components/Tiny';
 import Chart, * as ChartPage from './components/Chart';
 import Listy, * as ListyPage from './components/Listy';
 import Badge, * as BadgePage from './components/Badge';
@@ -359,6 +363,30 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: LinePage.title,
     description: LinePage.description,
     sourcePath: 'docs/src/templates/components/Line.tsx',
+  },
+  area: {
+    Template: Area,
+    title: AreaPage.title,
+    description: AreaPage.description,
+    sourcePath: 'docs/src/templates/components/Area.tsx',
+  },
+  bar: {
+    Template: Bar,
+    title: BarPage.title,
+    description: BarPage.description,
+    sourcePath: 'docs/src/templates/components/Bar.tsx',
+  },
+  'dual-axes': {
+    Template: DualAxes,
+    title: DualAxesPage.title,
+    description: DualAxesPage.description,
+    sourcePath: 'docs/src/templates/components/DualAxes.tsx',
+  },
+  tiny: {
+    Template: Tiny,
+    title: TinyPage.title,
+    description: TinyPage.description,
+    sourcePath: 'docs/src/templates/components/Tiny.tsx',
   },
   chart: {
     Template: Chart,

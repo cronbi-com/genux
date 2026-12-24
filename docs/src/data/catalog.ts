@@ -3,6 +3,10 @@ import { bubbleComponent } from './catalog-bubble';
 import { sourcesComponent } from './catalog-sources';
 import { thoughtChainComponent } from './catalog-thought-chain';
 import { lineComponent } from './catalog-line';
+import { areaComponent } from './catalog-area';
+import { barComponent } from './catalog-bar';
+import { dualAxesComponent } from './catalog-dual-axes';
+import { tinyComponent } from './catalog-tiny';
 import { timelineComponent } from './catalog-timeline';
 import { calendarComponent } from './catalog-calendar';
 import { masonryComponent } from './catalog-masonry';
@@ -3705,6 +3709,10 @@ export default function PeerCards() {
   imageComponent,
   ...uxPatternComponents,
   lineComponent,
+  areaComponent,
+  barComponent,
+  dualAxesComponent,
+  tinyComponent,
   ...listyComponents,
   ...badgeComponents,
   ...fabComponents,

@@ -385,6 +385,25 @@ const docSlugCoverage = {
       composite: 'radio-group',
     }),
   ),
+  area: docOnly(
+    contract('data', 'scroll-region', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  bar: docOnly(contract('data', 'scroll-region', DOC_ONLY, { activation: 'none' })),
+  'dual-axes': docOnly(
+    contract('data', 'scroll-region', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  tiny: docOnly(
+    contract('data', 'disclosure', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'disclosure',
+    }),
+  ),
   chart: genux('GenUXSeriesChart'),
   listy: docOnly(contract('data', 'scroll-region', DOC_ONLY, { activation: 'delegated' })),
   badge: docOnly(
