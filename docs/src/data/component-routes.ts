@@ -94,6 +94,11 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   tabs: route('TabsDemo', 'default', 'genux-badge genux-tabs'),
   affix: route('AffixDemo', 'default', 'genux-badge genux-affix'),
   anchor: route('AnchorDemo', 'default', 'genux-badge genux-affix genux-anchor'),
+  'x-provider': route(
+    'XProviderDemo',
+    'default',
+    'genux-prompts genux-space genux-think genux-welcome genux-x-provider',
+  ),
   welcome: route('WelcomeDemo', 'default', 'genux-prompts genux-welcome'),
   prompts: route('PromptsDemo', 'default', 'genux-prompts'),
   think: route('ThinkDemo', 'default', 'genux-space genux-think'),

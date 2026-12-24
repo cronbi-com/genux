@@ -405,6 +405,9 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  'x-provider': docOnly(
+    contract('ai', 'fluid-fill', 'docs/src/react/GenUXXProvider.tsx', { activation: 'delegated' }),
+  ),
   welcome: docOnly(
     contract('ai', 'stack-to-row', 'docs/src/react/GenUXWelcome.tsx', { activation: 'delegated' }),
   ),

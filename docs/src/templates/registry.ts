@@ -50,6 +50,7 @@ import Menu, * as MenuPage from './components/Menu';
 import Tabs, * as TabsPage from './components/Tabs';
 import Affix, * as AffixPage from './components/Affix';
 import Anchor, * as AnchorPage from './components/Anchor';
+import XProvider, * as XProviderPage from './components/XProvider';
 import Welcome, * as WelcomePage from './components/Welcome';
 import Prompts, * as PromptsPage from './components/Prompts';
 import Think, * as ThinkPage from './components/Think';
@@ -358,6 +359,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: AnchorPage.title,
     description: AnchorPage.description,
     sourcePath: 'docs/src/templates/components/Anchor.tsx',
+  },
+  'x-provider': {
+    Template: XProvider,
+    title: XProviderPage.title,
+    description: XProviderPage.description,
+    sourcePath: 'docs/src/templates/components/XProvider.tsx',
   },
   welcome: {
     Template: Welcome,

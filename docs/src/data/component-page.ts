@@ -326,6 +326,18 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-anchor.ts'],
   },
+  'x-provider': {
+    adapters: ['GenUXXProvider.tsx'],
+    styles: [
+      'genux-x-provider.css',
+      'genux-prompts.css',
+      'genux-space.css',
+      'genux-think.css',
+      'genux-welcome.css',
+    ],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-x-provider.ts'],
+  },
   welcome: {
     adapters: ['GenUXWelcome.tsx', 'GenUXXProvider.tsx'],
     styles: ['genux-welcome.css', 'genux-prompts.css'],

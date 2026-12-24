@@ -71,6 +71,7 @@ const CATALOG_SLUGS = Object.freeze([
   'tabs',
   'affix',
   'anchor',
+  'x-provider',
   'welcome',
   'prompts',
   'think',

@@ -64,6 +64,7 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   tabs: () => import('../react/TabsDemo'),
   affix: () => import('../react/AffixDemo'),
   anchor: () => import('../react/AnchorDemo'),
+  'x-provider': () => import('../react/XProviderDemo'),
   welcome: () => import('../react/WelcomeDemo'),
   prompts: () => import('../react/PromptsDemo'),
   think: () => import('../react/ThinkDemo'),

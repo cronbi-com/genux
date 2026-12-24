@@ -46,6 +46,7 @@ const files = [
   'genux-tabs.css',
   'genux-affix.css',
   'genux-anchor.css',
+  'genux-x-provider.css',
   'genux-welcome.css',
   'genux-prompts.css',
   'genux-think.css',

@@ -12,6 +12,7 @@ import { menuComponents } from './catalog-menu';
 import { tabsComponents } from './catalog-tabs';
 import { affixComponents } from './catalog-affix';
 import { anchorComponents } from './catalog-anchor';
+import { xProviderComponents } from './catalog-x-provider';
 import { welcomeComponents } from './catalog-welcome';
 import { promptsComponents } from './catalog-prompts';
 import { thinkComponents } from './catalog-think';
@@ -3703,6 +3704,7 @@ export default function PeerCards() {
   ...tabsComponents,
   ...affixComponents,
   ...anchorComponents,
+  ...xProviderComponents,
   ...welcomeComponents,
   ...promptsComponents,
   ...thinkComponents,
