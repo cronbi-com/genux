@@ -95,9 +95,15 @@ body[data-preview-body] {
   padding: var(--preview-grid-gutter) var(--preview-grid-margin);
 }
 
-/* TV: the living-room layout inside the centered container, with the wider gutter. */
+/* TV: the living-room layout inside the centered container, with the wider gutter. The logical
+   screen is exact, so the shell's own overscan padding would push it out of the frame. The
+   container margins already exceed the 5% safe edge inline; the block edge is kept inside. */
+[data-preview-document].adaptive-layout-living-room {
+  padding: 0;
+}
 .preview-tv {
-  padding: var(--preview-grid-gutter) var(--preview-grid-margin);
+  padding: max(var(--preview-grid-gutter), calc(var(--preview-document-height) * 0.05))
+    var(--preview-grid-margin);
 }
 
 /* Grid guide: the actual columns between the margins, painted over the content without taking
