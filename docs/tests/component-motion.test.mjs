@@ -38,9 +38,11 @@ const files = [
   'genux-chart.css',
   'kit-identity.css',
   'genux-fab.css',
+  'genux-layout.css',
   'genux-grid.css',
   'genux-flex.css',
   'genux-space.css',
+  'genux-menu.css',
 ];
 function motionFailures(source) {
   const failures = [];

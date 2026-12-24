@@ -56,9 +56,11 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   listy: () => import('../react/ListyDemo'),
   badge: () => import('../react/BadgeDemo'),
   fab: () => import('../react/FabDemo'),
+  layout: () => import('../react/LayoutDemo'),
   grid: () => import('../react/GridDemo'),
   flex: () => import('../react/FlexDemo'),
   space: () => import('../react/SpaceDemo'),
+  menu: () => import('../react/MenuDemo'),
 };
 
 export const previewRegistry: Readonly<Record<string, PreviewEntry>> = Object.fromEntries(

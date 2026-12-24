@@ -1,0 +1,279 @@
+/* Native Layout skin. Every rule stays under a .genux-layout part. */
+.genux-layout.ant-layout {
+  /* One row plus its spacing: the rail leaves exactly one component height for a menu icon. */
+  --genux-layout-sider-width: calc(var(--genux-component-height) * 4.5);
+  --genux-layout-sider-rail: calc(var(--genux-component-height) + var(--space-xs) * 2);
+  --genux-layout-sider-auto: auto;
+  --genux-layout-inset: var(--space-lg);
+  min-width: 0;
+  color: var(--ink);
+  background: var(--panel);
+  font: inherit;
+}
+.genux-layout > .genux-layout-header.ant-layout-header,
+.genux-layout > .genux-layout-footer.ant-layout-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-md);
+  min-width: 0;
+  height: auto;
+  min-height: calc(var(--genux-component-height) + var(--space-xs) * 2);
+  padding: var(--space-xs) var(--genux-layout-inset);
+  color: var(--ink);
+  background: var(--panel);
+  font: inherit;
+  overflow-wrap: break-word;
+}
+.genux-layout > .genux-layout-header.ant-layout-header {
+  border-block-end: 1px solid var(--line);
+}
+.genux-layout > .genux-layout-footer.ant-layout-footer {
+  color: var(--muted);
+  border-block-start: 1px solid var(--line);
+}
+.genux-layout > .genux-layout-content.ant-layout-content {
+  flex: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--genux-layout-inset);
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.genux-layout.ant-layout[data-layout-narrow='true'] {
+  --genux-layout-inset: var(--space-md);
+}
+.genux-layout > .genux-layout-content.ant-layout-content[data-layout-flush] {
+  padding: 0;
+}
+
+/* The width is the only geometry that moves, and only between the two column widths. */
+.genux-layout > .genux-layout-sider.ant-layout-sider {
+  --genux-layout-sider-line: 1px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 0 solid var(--line);
+  border-inline-end-width: var(--genux-layout-sider-line);
+  transition-property: flex-basis, width, min-width, max-width, background-color, border-color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-layout > .genux-layout-sider.ant-layout-sider[data-layout-placement='end'] {
+  border-inline-width: var(--genux-layout-sider-line) 0;
+}
+.genux-layout > .genux-layout-sider.ant-layout-sider[data-layout-stacked] {
+  border-width: 0 0 var(--genux-layout-sider-line);
+  transition-property: background-color, border-color;
+}
+.genux-layout
+  > .genux-layout-sider.ant-layout-sider[data-layout-stacked][data-layout-placement='end'] {
+  border-width: var(--genux-layout-sider-line) 0 0;
+}
+.genux-layout-sider > .ant-layout-sider-children {
+  min-width: 0;
+  overflow-x: clip;
+}
+
+/* The toggle keeps its place on the outer edge, so it never moves away from the pointer. */
+.genux-layout-sider-bar {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: calc(var(--genux-component-height) + var(--space-xs) * 2);
+  padding: var(--space-xs);
+}
+.genux-layout-sider[data-layout-placement='end'] > * > .genux-layout-sider-bar {
+  flex-direction: row-reverse;
+}
+.genux-layout-sider-bar > .genux-button {
+  flex: none;
+}
+.genux-layout-sider-bar .genux-icon {
+  transition-property: transform;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-layout-sider[data-layout-placement='end']:dir(ltr) .genux-layout-sider-bar .genux-icon,
+.genux-layout-sider[data-layout-placement='start']:dir(rtl) .genux-layout-sider-bar .genux-icon {
+  transform: scaleX(-1);
+}
+.genux-layout-sider-title {
+  flex: 1;
+  min-width: 0;
+  padding-inline-start: var(--space-xs);
+  font-size: var(--text);
+  font-weight: var(--font-weight-label);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  visibility: visible;
+  opacity: 1;
+  transition-property: opacity, visibility;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+/* Without a toggle before it the heading lines up with the rows below. */
+.genux-layout-sider-title:first-child,
+.genux-layout-sider[data-layout-placement='end'] .genux-layout-sider-title {
+  padding-inline-start: var(--space-md);
+}
+.genux-layout-sider.ant-layout-sider-collapsed:not([data-layout-stacked])
+  .genux-layout-sider-title {
+  visibility: hidden;
+  opacity: 0;
+}
+.genux-layout-sider-body {
+  min-width: 0;
+  padding: var(--space-xs);
+}
+/* While the column opens, its content already has the final width: rows are uncovered, not
+   wrapped letter by letter, so nothing around them jumps. */
+.genux-layout-sider.ant-layout-sider:not(.ant-layout-sider-collapsed, [data-layout-stacked])
+  .genux-layout-sider-body {
+  min-width: calc(
+    var(--genux-layout-sider-open, var(--genux-layout-sider-width)) - var(--genux-layout-sider-line)
+  );
+}
+.genux-layout-sider-bar + .genux-layout-sider-body {
+  padding-block-start: 0;
+}
+.genux-layout-sider-body[hidden] {
+  display: none;
+}
+
+/* Server markup carries no measured width yet. A narrow window already proves a narrow layout,
+   so the first paint stacks too instead of squeezing the content until hydration. */
+@media (width < 640px) {
+  .genux-layout.ant-layout:not([data-layout-narrow]) {
+    --genux-layout-inset: var(--space-md);
+  }
+  .genux-layout.ant-layout-has-sider:not([data-layout-narrow]) {
+    --genux-layout-sider-width: auto;
+    --genux-layout-sider-rail: auto;
+    flex-direction: column;
+  }
+  .genux-layout.ant-layout-has-sider:not([data-layout-narrow])
+    > :is(.ant-layout, .ant-layout-content) {
+    width: auto;
+  }
+  .genux-layout:not([data-layout-narrow])
+    > [data-layout-collapsible]
+    > *
+    > .genux-layout-sider-body {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-layout > .genux-layout-sider.ant-layout-sider,
+  .genux-layout-sider-bar .genux-icon,
+  .genux-layout-sider-title {
+    transition-duration: 0ms;
+  }
+}
+
+/* Catalog composition: sections follow the other component pages. */
+.genux-layout-demo {
+  --layout-demo-reading: 720px;
+  --layout-demo-height: calc(var(--genux-component-height) * 7);
+  display: grid;
+  gap: var(--space-section);
+  min-width: 0;
+}
+.genux-layout-demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-layout-demo-links a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-layout-demo-section,
+.genux-layout-demo-section > header,
+.genux-layout-demo-page,
+.genux-layout-demo-details {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+.genux-layout-demo-section {
+  gap: var(--space-xl);
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-layout-demo-section :is(h3, h4, p, dl, dd) {
+  margin: 0;
+}
+.genux-layout-demo-section h3 {
+  font-size: var(--text-section);
+}
+.genux-layout-demo-section h4 {
+  font-size: var(--text-large);
+}
+.genux-layout-demo-section > header > p:last-child {
+  max-width: var(--layout-demo-reading);
+}
+.genux-layout-demo-section > header > p:last-child,
+.genux-layout-demo-page > p,
+.genux-layout-demo-details dt {
+  color: var(--muted);
+}
+.genux-layout-demo-frame.ant-layout {
+  min-height: var(--layout-demo-height);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.genux-layout-demo-frame.ant-layout[data-layout-narrow='true'] {
+  min-height: 0;
+}
+.genux-layout-demo-brand {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--text-large);
+}
+.genux-layout-demo-page {
+  gap: var(--space-md);
+}
+.genux-layout-demo-rows {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.genux-layout-demo-rows > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-xs) var(--space-md);
+  min-height: var(--genux-component-height);
+  margin: 0;
+  padding-block: var(--space-xs);
+  border-block-start: 1px solid var(--line);
+}
+.genux-layout-demo-details {
+  justify-items: start;
+  gap: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+}
+.genux-layout-demo .genux-layout-demo-orders.genux-segmented .ant-segmented-item-label {
+  justify-content: flex-start;
+  text-align: start;
+}
+.genux-layout-demo-details > dl,
+.genux-layout-demo-details dl > div {
+  display: grid;
+  gap: var(--space-xs);
+}
+.genux-layout-demo-details > dl {
+  gap: var(--space-md);
+}
+.genux-layout-demo-details dd {
+  color: var(--ink);
+}

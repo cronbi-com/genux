@@ -278,6 +278,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     supportFiles: ['docs/tests/fab-harness.mjs', 'tools/fab-motion-guard.mjs'],
     catalogFiles: ['catalog-fab.ts', 'fab-tokens.json'],
   },
+  layout: {
+    adapters: ['GenUXLayout.tsx', 'GenUXMenu.tsx'],
+    styles: ['genux-layout.css', 'genux-menu.css', 'genux-avatar.css', 'genux-badge.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-layout.ts'],
+  },
   grid: {
     adapters: ['GenUXGrid.tsx', 'GenUXFlex.tsx'],
     styles: ['genux-grid.css', 'genux-flex.css', 'genux-badge.css'],
@@ -295,6 +301,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     styles: ['genux-space.css'],
     tests: ['component-additions'],
     catalogFiles: ['catalog-space.ts'],
+  },
+  menu: {
+    adapters: ['GenUXMenu.tsx'],
+    styles: ['genux-menu.css', 'genux-badge.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-menu.ts'],
   },
 };
 

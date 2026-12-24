@@ -397,6 +397,13 @@ const overlayBackdropRows: OverlayBackdropRow[] = [
     popup: overlayBackdropMenuPopup,
   },
   {
+    key: 'menu-submenu',
+    route: '/components/menu/',
+    kind: 'nonmodal',
+    selector: '#menu-beside .ant-menu-submenu-title',
+    popup: '.ant-menu-submenu-popup:not(.ant-menu-submenu-hidden)',
+  },
+  {
     key: 'date-picker',
     route: overlayBackdropDateRoute,
     kind: 'nonmodal',

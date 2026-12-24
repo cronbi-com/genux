@@ -373,10 +373,22 @@ const docSlugCoverage = {
       composite: 'menu',
     }),
   ),
+  layout: docOnly(
+    contract('content', 'stack-to-row', 'docs/src/react/GenUXLayout.tsx', {
+      activation: 'delegated',
+      composite: 'disclosure',
+    }),
+  ),
   grid: docOnly(contract('content', 'fluid-fill', 'docs/src/react/GenUXGrid.tsx')),
   flex: docOnly(contract('content', 'wrap-flow', 'docs/src/react/GenUXFlex.tsx')),
   space: docOnly(
     contract('content', 'wrap-flow', 'docs/src/react/GenUXSpace.tsx', { activation: 'delegated' }),
+  ),
+  menu: docOnly(
+    contract('navigation', 'fluid-fill', 'docs/src/react/GenUXMenu.tsx', {
+      activation: 'semantic-click',
+      composite: 'menu',
+    }),
   ),
 } satisfies Record<string, DocSlugCoverage>;
 

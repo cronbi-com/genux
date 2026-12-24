@@ -4,9 +4,11 @@ import { uxPatternComponents } from './catalog-ux-patterns';
 import { listyComponents } from './catalog-listy';
 import { badgeComponents } from './catalog-badge';
 import { fabComponents } from './catalog-fab';
+import { layoutComponents } from './catalog-layout';
 import { gridComponents } from './catalog-grid';
 import { flexComponents } from './catalog-flex';
 import { spaceComponents } from './catalog-space';
+import { menuComponents } from './catalog-menu';
 
 export type ComponentDoc = {
   slug: string;
@@ -3687,7 +3689,9 @@ export default function PeerCards() {
   ...listyComponents,
   ...badgeComponents,
   ...fabComponents,
+  ...layoutComponents,
   ...gridComponents,
   ...flexComponents,
   ...spaceComponents,
+  ...menuComponents,
 ];

@@ -42,9 +42,11 @@ import Chart, * as ChartPage from './components/Chart';
 import Listy, * as ListyPage from './components/Listy';
 import Badge, * as BadgePage from './components/Badge';
 import Fab, * as FabPage from './components/Fab';
+import Layout, * as LayoutPage from './components/Layout';
 import Grid, * as GridPage from './components/Grid';
 import Flex, * as FlexPage from './components/Flex';
 import Space, * as SpacePage from './components/Space';
+import Menu, * as MenuPage from './components/Menu';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -303,6 +305,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     description: FabPage.description,
     sourcePath: 'docs/src/templates/components/Fab.tsx',
   },
+  layout: {
+    Template: Layout,
+    title: LayoutPage.title,
+    description: LayoutPage.description,
+    sourcePath: 'docs/src/templates/components/Layout.tsx',
+  },
   grid: {
     Template: Grid,
     title: GridPage.title,
@@ -320,6 +328,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: SpacePage.title,
     description: SpacePage.description,
     sourcePath: 'docs/src/templates/components/Space.tsx',
+  },
+  menu: {
+    Template: Menu,
+    title: MenuPage.title,
+    description: MenuPage.description,
+    sourcePath: 'docs/src/templates/components/Menu.tsx',
   },
 };
 

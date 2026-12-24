@@ -1,0 +1,518 @@
+/* Native Menu skin for the list and its popups; both carry .genux-menu. The current item uses the
+   shared navigation look of Steps and the sidebar: a quiet tint, accent text and one edge. Dark
+   --soft equals --surface, so there the accent tint keeps the current item apart.
+   The repeated class outranks the native mode, state and collapsed rules (up to six classes). */
+.genux-menu.genux-menu.genux-menu.genux-menu {
+  --menu-row: max(var(--target-min), var(--genux-component-height));
+  --menu-current: var(--genux-mode-dark, var(--soft))
+    var(--genux-mode-light, color-mix(in srgb, var(--accent) 14%, transparent));
+  --ant-menu-item-color: var(--ink);
+  --ant-menu-item-hover-color: var(--ink);
+  --ant-menu-item-selected-color: var(--accent);
+  --ant-menu-sub-menu-item-selected-color: var(--accent);
+  --ant-menu-horizontal-item-selected-color: var(--accent);
+  --ant-menu-item-disabled-color: var(--muted);
+  --ant-menu-group-title-color: var(--muted);
+  --ant-menu-danger-item-color: var(--error);
+  --ant-menu-danger-item-hover-color: var(--error);
+  --ant-menu-danger-item-selected-color: var(--error);
+  min-width: 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text);
+  line-height: var(--line-height);
+}
+.genux-menu.genux-menu.genux-menu.ant-menu-root {
+  border: 0;
+  background: transparent;
+  outline: none;
+  transition-property: background-color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-sub {
+  background: transparent;
+  font: inherit;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu :is(li, .ant-menu-item-group-list) {
+  margin: 0;
+  line-height: inherit;
+}
+
+/* One row: a leaf is a list item, a branch is the title inside its list item. */
+.genux-menu.genux-menu.genux-menu.genux-menu :is(.ant-menu-item, .ant-menu-submenu-title) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: var(--menu-row);
+  margin: 0;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius);
+  background: transparent;
+  font: inherit;
+  white-space: normal;
+  overflow: visible;
+  outline: none;
+  box-shadow: none;
+  transition-property: background-color, color, opacity;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+/* ::after is the edge of the current item, ::before the edge of keyboard focus. */
+.genux-menu.genux-menu.genux-menu.genux-menu :is(.ant-menu-item, .ant-menu-submenu-title)::before,
+.genux-menu.genux-menu.genux-menu.genux-menu :is(.ant-menu-item, .ant-menu-submenu-title)::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: 0 auto;
+  width: var(--focus-marker);
+  height: auto;
+  border: 0;
+  background: var(--accent);
+  opacity: 0;
+  transform: none;
+  pointer-events: none;
+  transition-property: opacity;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-title-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  overflow: visible;
+  overflow-wrap: anywhere;
+  text-align: start;
+  transition-property: color, opacity;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+/* Without an icon an inner name starts under the name of its parent, not under the parent's icon. */
+.genux-menu.genux-menu.genux-menu.genux-menu
+  .ant-menu-sub.ant-menu-inline
+  .ant-menu-title-content:first-child {
+  margin-inline-start: var(--space-sm);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu .genux-icon {
+  flex: none;
+  min-width: 0;
+  margin: 0;
+  transition-property: color, transform, opacity;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-submenu-expand-icon {
+  position: static;
+  width: var(--icon-optical-size, 1.25rem);
+  color: var(--muted);
+  transform: none;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-submenu-expand-icon:dir(rtl) {
+  transform: scaleX(-1);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu
+  .ant-menu-submenu-inline.ant-menu-submenu-open
+  > .ant-menu-submenu-title
+  > .ant-menu-submenu-expand-icon {
+  transform: rotate(90deg);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu .genux-menu-initial {
+  display: none;
+}
+.genux-menu .genux-menu-more,
+.genux-menu.ant-menu-horizontal .ant-menu-submenu-title > .ant-menu-title-content {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+/* States. An open popup keeps its title marked, an open inline branch shows its rows instead. */
+.genux-menu.genux-menu.genux-menu.genux-menu
+  :is(.ant-menu-item, .ant-menu-submenu-title):not([aria-disabled='true']):hover,
+.genux-menu.genux-menu.genux-menu.genux-menu
+  .ant-menu-submenu-open:not(.ant-menu-submenu-inline)
+  > .ant-menu-submenu-title {
+  background: var(--surface);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-item.ant-menu-item-selected,
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-item.ant-menu-item-selected:hover,
+.genux-menu.genux-menu.genux-menu.genux-menu
+  .ant-menu-submenu-selected:not(.ant-menu-submenu-inline.ant-menu-submenu-open)
+  > .ant-menu-submenu-title {
+  background: var(--menu-current);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-item.ant-menu-item-selected::after,
+.genux-menu.genux-menu.genux-menu.genux-menu
+  .ant-menu-submenu-selected:not(.ant-menu-submenu-inline.ant-menu-submenu-open)
+  > .ant-menu-submenu-title::after {
+  opacity: 1;
+}
+/* Error text stays readable on the neutral surface, not on the accent tint. */
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-item-danger {
+  --menu-current: var(--surface);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-item-danger::after {
+  background: var(--error);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu
+  :is(.ant-menu-item, .ant-menu-submenu-title)[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+/* On the content: a native bar writes opacity on the row itself to hide what moved into "More". */
+.genux-menu.genux-menu.genux-menu.genux-menu
+  :is(.ant-menu-item, .ant-menu-submenu-title)[aria-disabled='true']
+  > * {
+  opacity: var(--opacity-disabled, 0.5);
+}
+
+/* components.css lifts an expanded trigger above its popup's scrim; an inline branch has no popup. */
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-submenu-inline > .ant-menu-submenu-title {
+  z-index: auto;
+}
+
+/* Links: the native overlay already makes the whole row the target. */
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-item a[href] {
+  display: block;
+  color: inherit;
+  outline: none;
+  text-decoration-line: none;
+}
+
+/* Keyboard focus paints the row once: focus surface and one start edge, the edge at once and
+   outside motion. The underline and the
+   inset edge of focus-01.css step aside, also when the focused element is the link in the row. */
+:root[data-input-modality='keyboard']
+  .genux-menu.genux-menu.genux-menu.genux-menu
+  :is(.ant-menu-item:focus-within, .ant-menu-submenu-title:focus-visible) {
+  background: var(--focus-bg, var(--surface));
+  color: var(--ink);
+  box-shadow: none;
+}
+:root[data-input-modality='keyboard']
+  .genux-menu.genux-menu.genux-menu.genux-menu
+  .ant-menu-item.ant-menu-item-selected:focus-within {
+  color: var(--focus-link-ink, var(--accent));
+}
+:root[data-input-modality='keyboard']
+  .genux-menu.genux-menu.genux-menu.genux-menu
+  .ant-menu-item.ant-menu-item-danger:focus-within {
+  color: var(--error);
+}
+:root[data-input-modality='keyboard']
+  .genux-menu.genux-menu.genux-menu.genux-menu
+  .ant-menu-item
+  a[href]:focus-visible {
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  text-decoration-line: none;
+}
+:root[data-input-modality='keyboard']
+  .genux-menu.genux-menu.genux-menu.genux-menu
+  :is(.ant-menu-item:focus-within, .ant-menu-submenu-title:focus-visible)::before {
+  background: var(--focus-color);
+  opacity: 1;
+  transition-property: color;
+}
+/* Both edges share the start side everywhere but in a horizontal bar. */
+:root[data-input-modality='keyboard']
+  .genux-menu.genux-menu.genux-menu.genux-menu:not(.ant-menu-horizontal)
+  :is(.ant-menu-item:focus-within, .ant-menu-submenu-title:focus-visible)::after {
+  opacity: 0;
+  transition-property: color;
+}
+
+/* Groups and dividers. */
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-item-group-title {
+  padding: var(--space-sm) var(--space-md) var(--space-xs);
+  font: inherit;
+  overflow-wrap: anywhere;
+  transition-property: color, background-color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu .ant-menu-item-divider {
+  margin: var(--space-xs) 0;
+  border-color: var(--line);
+}
+
+/* Horizontal bar: the rows sit on one line and the edge moves to the bottom. */
+.genux-menu.genux-menu.genux-menu.ant-menu-root.ant-menu-horizontal {
+  display: flex;
+  width: 100%;
+  border-block-end: 1px solid var(--line);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-horizontal
+  > :is(.ant-menu-item, .ant-menu-submenu) {
+  inset-block-start: 0;
+  width: auto;
+  max-width: 100%;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-horizontal > .ant-menu-submenu {
+  padding: 0;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-horizontal > .ant-menu-submenu::after {
+  content: none;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-horizontal > .ant-menu-item,
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-horizontal
+  > .ant-menu-submenu
+  > .ant-menu-submenu-title {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  white-space: nowrap;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-horizontal > .ant-menu-item::after,
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-horizontal
+  > .ant-menu-submenu
+  > .ant-menu-submenu-title::after {
+  inset-block: auto 0;
+  inset-inline: 0;
+  width: auto;
+  height: var(--focus-marker);
+}
+/* Entries that moved into "More" stay in the markup without taking room. */
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-horizontal > li[aria-hidden='true'],
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-horizontal
+  > li[aria-hidden='true']
+  > .ant-menu-submenu-title {
+  min-height: 0;
+}
+
+/* Collapsed rail: one square per row, the names stay in the markup and in the tooltip. The width
+   switches at once, also inside a Layout sider, whose own column eases. */
+.genux-menu.genux-menu.genux-menu.ant-menu-root.ant-menu-inline-collapsed {
+  width: var(--menu-row);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-inline-collapsed
+  :is(.ant-menu-item, .ant-menu-submenu-title) {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-inline-collapsed
+  :is(.ant-menu-item, .ant-menu-submenu-title)
+  > .ant-menu-title-content {
+  flex: 0 0 0;
+  width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-inline-collapsed
+  :is(.ant-menu-item, .ant-menu-submenu-title)
+  > :is(.ant-menu-item-icon, .genux-icon) {
+  margin: 0;
+  line-height: inherit;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-inline-collapsed
+  .ant-menu-submenu-expand-icon {
+  display: none;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-inline-collapsed .genux-menu-initial {
+  display: inline;
+}
+.genux-menu-initial::before {
+  content: attr(data-initial);
+}
+.genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-inline-collapsed .ant-menu-item-group-title {
+  height: 1px;
+  margin: var(--space-xs) 0;
+  padding: 0;
+  background: var(--line);
+  color: transparent;
+  overflow: hidden;
+}
+/* The native minimum height is one component height; the name sits in its middle. */
+.genux-menu-tooltip.genux-menu-tooltip {
+  display: flex;
+  align-items: center;
+}
+
+/* Popups repeat the shared menu look of genux-dropdown.css on this component's own class. */
+.genux-menu-popup {
+  --menu-popup-inset: var(--space-sm);
+  z-index: var(--overlay-popup-z);
+  width: min(280px, calc(100vw - var(--menu-popup-inset) * 2));
+}
+/* GenUXMenu.tsx places the popup. Native padding for that distance would belong to the popup box,
+   and the page backdrop would leave a bright strip beside the list. */
+.genux-menu.genux-menu.genux-menu.genux-menu-popup {
+  padding: 0;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu-popup > .ant-menu-sub.ant-menu-vertical {
+  width: 100%;
+  min-width: 0;
+  max-height: calc(100dvh - var(--menu-popup-inset) * 2);
+  padding: var(--space-xs);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+}
+.genux-menu-popup .genux-menu-caret {
+  display: none;
+}
+
+/* Popups fade; a branch inside the list also grows to its measured height. */
+.genux-menu-popup.genux-menu-motion-enter,
+.genux-menu-popup.genux-menu-motion-appear {
+  animation: genux-menu-open var(--motion-duration-standard) var(--motion-easing) both;
+}
+.genux-menu-popup.genux-menu-motion-leave {
+  animation: genux-menu-close var(--motion-duration-standard) var(--motion-easing) both;
+}
+.genux-menu.genux-menu.genux-menu.genux-menu
+  .ant-menu-inline:is(
+    .genux-menu-motion-enter,
+    .genux-menu-motion-appear,
+    .genux-menu-motion-leave
+  ) {
+  overflow: hidden;
+  transition-property: height, opacity;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+@keyframes genux-menu-open {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes genux-menu-close {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (forced-colors: active) {
+  .genux-menu.genux-menu.genux-menu.genux-menu :is(.ant-menu-item, .ant-menu-submenu-title)::after {
+    background: Highlight;
+  }
+  :root[data-input-modality='keyboard']
+    .genux-menu.genux-menu.genux-menu.genux-menu
+    :is(.ant-menu-item, .ant-menu-submenu-title, a[href]):focus-visible {
+    outline: var(--focus-forced-outline-width) solid CanvasText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-menu.genux-menu.genux-menu.genux-menu.ant-menu-root,
+  .genux-menu.genux-menu.genux-menu.genux-menu
+    :is(
+      .ant-menu-item,
+      .ant-menu-submenu-title,
+      .ant-menu-title-content,
+      .ant-menu-item-group-title,
+      .genux-icon
+    ),
+  .genux-menu.genux-menu.genux-menu.genux-menu :is(.ant-menu-item, .ant-menu-submenu-title)::before,
+  .genux-menu.genux-menu.genux-menu.genux-menu :is(.ant-menu-item, .ant-menu-submenu-title)::after {
+    transition-duration: 0ms;
+  }
+}
+
+/* Example composition. The gap over the line color draws one divider, beside or below the menu. */
+.genux-menu-demo,
+.genux-menu-demo-section,
+.genux-menu-demo-section > header,
+.genux-menu-demo-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  min-width: 0;
+}
+.genux-menu-demo {
+  gap: var(--space-section);
+}
+.genux-menu-demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-menu-demo-links a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-menu-demo-section {
+  gap: var(--space-xl);
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-menu-demo-section > header {
+  gap: var(--space-xs);
+}
+.genux-menu-demo :is(h3, h4, p) {
+  margin: 0;
+}
+.genux-menu-demo-section h3 {
+  font-size: var(--text-section);
+}
+.genux-menu-demo-section h4 {
+  font-size: var(--text-large);
+}
+.genux-menu-demo-section > header > p:last-child {
+  max-width: 720px;
+}
+.genux-menu-demo-section > header > p:last-child,
+.genux-menu-demo-page > p {
+  color: var(--muted);
+}
+.genux-menu-demo-frame {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--line);
+  overflow: hidden;
+}
+.genux-menu-demo-side {
+  flex: 1 1 calc(var(--genux-component-height) * 4.5);
+  min-width: 0;
+  padding: var(--space-xs);
+  background: var(--panel);
+}
+.genux-menu-demo-side[data-rail] {
+  flex: 0 0 auto;
+}
+.genux-menu-demo-page {
+  flex: 999 1 18rem;
+  justify-items: start;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.genux-menu-demo-frame[data-layout='horizontal'] {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 0;
+}
+.genux-menu-demo-frame[data-layout='horizontal'] > * {
+  flex: none;
+}
+.genux-menu-demo-frame[data-layout='horizontal'] > .genux-menu-demo-side {
+  padding: 0;
+}
+.genux-menu-demo-frame[data-layout='horizontal'] > .genux-menu-demo-page {
+  padding: var(--space-md);
+}
