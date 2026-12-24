@@ -1,13 +1,14 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
 import { useEffect, useState } from 'react';
-import { XProvider } from '@ant-design/x';
+import { XProvider } from './conversation-x.js';
 import GenUXProvider from './GenUXProvider';
 import GenUXButton from './GenUXButton';
-import GenUXBubble from './GenUXBubble';
+import GenUXBubble, { type GenUXBubbleProps } from './GenUXBubble';
 import ExamplePreview from './ExamplePreview';
 import { useI18n } from './useI18n';
 import GenUXSources from './GenUXSources';
 import GenUXThoughtChain from './GenUXThoughtChain';
-function RecordedReply() {
+function RecordedReply(props: Pick<GenUXBubbleProps, 'shape' | 'variant' | 'placement'>) {
   const { t } = useI18n();
   const parts = [
     t('Your parcel is ready.'),
@@ -46,6 +47,7 @@ function RecordedReply() {
       {count > 0 && (
         <GenUXBubble
           speaker="assistant"
+          {...props}
           streaming={!complete}
           text={parts.slice(0, count).join(' ')}
         />
@@ -88,6 +90,12 @@ function RecordedReply() {
 }
 export default function BubbleDemo({ documentation = false }: { documentation?: boolean } = {}) {
   const { t } = useI18n();
+  const [variant, setVariant] = useState<'outlined' | 'filled' | 'borderless' | 'shadow'>(
+    'outlined',
+  );
+  const [shape, setShape] = useState<'default' | 'round' | 'corner'>('default');
+  const [placement, setPlacement] = useState<'start' | 'end'>('start');
+  const [avatars, setAvatars] = useState<'off' | 'on'>('off');
   const [more, setMore] = useState(false);
   const messages = [
     { key: 'ask', speaker: 'user', text: t('Can I pick up order GX-284 today?') },
@@ -102,11 +110,62 @@ export default function BubbleDemo({ documentation = false }: { documentation?: 
   return (
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
       <XProvider>
+        <ExampleSettings title="Bubble">
+          <ExampleChoice
+            label="Assistant bubble"
+            value={variant}
+            onChange={setVariant}
+            options={[
+              ['outlined', 'Outlined'],
+              ['filled', 'Filled'],
+              ['borderless', 'Borderless'],
+              ['shadow', 'Shadow'],
+            ]}
+          />
+          <ExampleChoice
+            label="Message shape"
+            value={shape}
+            onChange={setShape}
+            options={[
+              ['default', 'Default'],
+              ['round', 'Rounded'],
+              ['corner', 'Corner'],
+            ]}
+          />
+          <ExampleChoice
+            label="Assistant alignment"
+            value={placement}
+            onChange={setPlacement}
+            options={[
+              ['start', 'Start'],
+              ['end', 'End'],
+            ]}
+          />
+          <ExampleChoice
+            label="Speaker initials"
+            value={avatars}
+            onChange={setAvatars}
+            options={[
+              ['off', 'Hidden'],
+              ['on', 'Visible'],
+            ]}
+          />
+        </ExampleSettings>
         <ExamplePreview id="bubble-conversation" title={t('Order conversation')}>
           <div className="genux-conversation-example">
             <GenUXBubble.List
               label={t('Order conversation')}
-              items={more ? messages : messages.slice(0, 2)}
+              items={(more ? messages : messages.slice(0, 2)).map(message => ({
+                ...message,
+                shape,
+                avatar:
+                  avatars === 'on' ? (
+                    <strong aria-hidden="true">
+                      {t(message.speaker === 'user' ? 'You' : 'Assistant').slice(0, 1)}
+                    </strong>
+                  ) : undefined,
+                ...(message.speaker === 'assistant' ? { placement, variant } : {}),
+              }))}
             />
             <GenUXButton
               fill="outline"
@@ -118,13 +177,16 @@ export default function BubbleDemo({ documentation = false }: { documentation?: 
         </ExamplePreview>
         <ExamplePreview id="bubble-stream" title={t('Stream a reply')}>
           <div className="genux-conversation-example">
-            <RecordedReply />
+            <RecordedReply placement={placement} variant={variant} shape={shape} />
           </div>
         </ExamplePreview>
         <ExamplePreview id="bubble-review" title={t('Reply with supporting records')}>
           <div className="genux-conversation-example">
             <GenUXBubble
               speaker="assistant"
+              placement={placement}
+              variant={variant}
+              shape={shape}
               text={t('Order GX-284 is ready for pickup at the Moda branch.')}
               footer={
                 <>

@@ -15,27 +15,47 @@ export const sourcesComponent: ComponentDoc = {
       id: 'references',
       title: 'Reference links',
       description: 'Open the list to read the official component guides.',
-      code: `import GenUXSources from '../src/react/GenUXSources';
+      code: `import { useState } from 'react';
+import { XProvider } from '../src/react/conversation-x.js';
+import GenUXProvider from '../src/react/GenUXProvider';
+import GenUXSources from '../src/react/GenUXSources';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-conversation.css';
 
-export default function Example() {
-  // Render within GenUXProvider and XProvider.
+export default function Example({
+  details = 'show',
+  target = 'current',
+}: { details?: 'show' | 'hide'; target?: 'current' | 'new' } = {}) {
+  const { t } = useI18n();
+  const [show, setShow] = useState(false);
+
   return (
-    <GenUXSources
-      defaultExpanded
-      items={[
-        {
-          key: 'bubble',
-          title: 'Bubble',
-          url: 'https://x.ant.design/components/bubble/',
-        },
-        {
-          key: 'sources',
-          title: 'Sources',
-          url: 'https://x.ant.design/components/sources/',
-        },
-      ]}
-    />
+    <GenUXProvider appearance="docs">
+      <XProvider>
+        <div className="genux-conversation-example">
+          <GenUXSources
+            showDescriptions={details === 'show'}
+            newTab={target === 'new'}
+            defaultExpanded
+            label={t('Component guides')}
+            items={[
+              {
+                key: 'bubble',
+                title: 'Ant Design X · Bubble',
+                url: 'https://x.ant.design/components/bubble/',
+                description: t('Message layout and streaming options.'),
+              },
+              {
+                key: 'sources',
+                title: 'Ant Design X · Sources',
+                url: 'https://x.ant.design/components/sources/',
+                description: t('Reference titles, links and expansion.'),
+              },
+            ]}
+          />
+        </div>
+      </XProvider>
+    </GenUXProvider>
   );
 }`,
     },
@@ -44,19 +64,44 @@ export default function Example() {
       title: 'Local records',
       description: 'Toggle the order records from a controlled list.',
       code: `import { useState } from 'react';
+import { XProvider } from '../src/react/conversation-x.js';
+import GenUXProvider from '../src/react/GenUXProvider';
 import GenUXSources from '../src/react/GenUXSources';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-conversation.css';
 
-export default function Example() {
+export default function Example({ details = 'show' }: { details?: 'show' | 'hide' } = {}) {
+  const { t } = useI18n();
+  const [show, setShow] = useState(false);
   const [open, setOpen] = useState(true);
-  // Render within GenUXProvider and XProvider.
+  const records = [
+    {
+      key: 'order',
+      title: t('Order summary'),
+      description: t('GX-284 · Ready for pickup'),
+    },
+    {
+      key: 'branch',
+      title: t('Branch register'),
+      description: t('Moda · Open until 18:00'),
+    },
+  ];
+
   return (
-    <GenUXSources
-      label="Order records"
-      expanded={open}
-      onExpand={setOpen}
-      items={[{ key: 'branch', title: 'Branch register', description: 'Moda' }]}
-    />
+    <GenUXProvider appearance="docs">
+      <XProvider>
+        <div className="genux-conversation-example">
+          <GenUXSources
+            showDescriptions={details === 'show'}
+            label={t('Order records')}
+            expanded={open}
+            onExpand={setOpen}
+            items={records}
+          />
+          <small>{t('These sample records have no public link.')}</small>
+        </div>
+      </XProvider>
+    </GenUXProvider>
   );
 }`,
     },
@@ -64,16 +109,67 @@ export default function Example() {
       id: 'empty',
       title: 'Missing references',
       description: 'Show a clear explanation when no sources are available.',
-      code: `import GenUXSources from '../src/react/GenUXSources';
+      code: `import { useState } from 'react';
+import { XProvider } from '../src/react/conversation-x.js';
+import GenUXProvider from '../src/react/GenUXProvider';
+import GenUXButton from '../src/react/GenUXButton';
+import GenUXSources from '../src/react/GenUXSources';
+import { useI18n } from '../src/react/useI18n';
 import '../src/styles/genux-conversation.css';
 
-export default function Example() {
-  // Render within GenUXProvider and XProvider.
-  return <GenUXSources items={[]} emptyText="No references available" />;
+export default function Example({ details = 'show' }: { details?: 'show' | 'hide' } = {}) {
+  const { t } = useI18n();
+  const [show, setShow] = useState(false);
+  const records = [
+    {
+      key: 'order',
+      title: t('Order summary'),
+      description: t('GX-284 · Ready for pickup'),
+    },
+    {
+      key: 'branch',
+      title: t('Branch register'),
+      description: t('Moda · Open until 18:00'),
+    },
+  ];
+
+  return (
+    <GenUXProvider appearance="docs">
+      <XProvider>
+        <div className="genux-conversation-example">
+          <GenUXSources
+            showDescriptions={details === 'show'}
+            label={t('Order records')}
+            defaultExpanded
+            items={show ? records : []}
+          />
+          <GenUXButton
+            fill="outline"
+            size="sm"
+            text={t(show ? 'Clear records' : 'Load records')}
+            onClick={() => setShow(!show)}
+          />
+        </div>
+      </XProvider>
+    </GenUXProvider>
+  );
 }`,
     },
   ],
   api: [
+    {
+      property: 'showDescriptions',
+      type: 'boolean',
+      defaultValue: 'true',
+      description: 'Show the supporting text below each title.',
+    },
+    {
+      property: 'newTab',
+      type: 'boolean',
+      defaultValue: 'false',
+      description: 'Open web references in a new tab with a visible notice.',
+    },
+
     {
       property: 'items',
       type: 'readonly GenUXSourceItem[]',

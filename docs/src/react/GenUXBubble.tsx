@@ -5,6 +5,10 @@ import { useI18n } from './useI18n';
 export type GenUXBubbleProps = {
   speaker: 'user' | 'assistant';
   name?: string;
+  placement?: 'start' | 'end';
+  variant?: 'filled' | 'outlined' | 'shadow' | 'borderless';
+  shape?: 'default' | 'round' | 'corner';
+  avatar?: ReactNode;
   text: string;
   streaming?: boolean;
   footer?: ReactNode;
@@ -18,13 +22,25 @@ export type GenUXBubbleListProps = {
 };
 
 function message(
-  { speaker, name, text, streaming = false, footer }: GenUXBubbleProps,
+  {
+    speaker,
+    name,
+    text,
+    streaming = false,
+    footer,
+    placement,
+    variant,
+    shape,
+    avatar,
+  }: GenUXBubbleProps,
   fallback: string,
 ) {
   const user = speaker === 'user';
   return {
-    placement: user ? ('end' as const) : ('start' as const),
-    variant: user ? ('filled' as const) : ('outlined' as const),
+    placement: placement ?? (user ? ('end' as const) : ('start' as const)),
+    variant: variant ?? (user ? ('filled' as const) : ('outlined' as const)),
+    shape,
+    avatar,
     header: <strong>{name || fallback}</strong>,
     content: text,
     streaming,

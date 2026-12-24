@@ -9,6 +9,7 @@ export type GenUXThoughtStep = {
   detail?: ReactNode;
 };
 export type GenUXThoughtChainProps = {
+  line?: false | 'solid' | 'dashed';
   label: string;
   items: readonly GenUXThoughtStep[];
   defaultExpandedKeys?: readonly string[];
@@ -19,6 +20,7 @@ export type GenUXThoughtChainProps = {
 export default function GenUXThoughtChain({
   label,
   items,
+  line = 'solid',
   defaultExpandedKeys = [],
   expandedKeys,
   onExpand,
@@ -38,6 +40,7 @@ export default function GenUXThoughtChain({
     <div role="group" aria-label={label} className="genux-checks">
       {items.length ? (
         <ThoughtChain
+          line={line}
           expandedKeys={[...active]}
           onExpand={keys => {
             if (expandedKeys === undefined) setLocal(keys);

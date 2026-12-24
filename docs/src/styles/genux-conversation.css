@@ -47,8 +47,10 @@
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-.genux-demo .genux-messages .ant-bubble-content {
+.genux-demo .genux-messages .ant-bubble-content-default {
   border-radius: var(--radius);
+}
+.genux-demo .genux-messages .ant-bubble-content {
   padding: var(--space-sm) var(--space-md);
 }
 .genux-demo .genux-messages .ant-bubble-content-filled {

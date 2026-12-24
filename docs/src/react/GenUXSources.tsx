@@ -6,6 +6,8 @@ export type GenUXSourceItem = { key: string; title: string; description?: string
 export type GenUXSourcesProps = {
   label?: string;
   items: readonly GenUXSourceItem[];
+  showDescriptions?: boolean;
+  newTab?: boolean;
   defaultExpanded?: boolean;
   expanded?: boolean;
   onExpand?: (expanded: boolean) => void;
@@ -26,6 +28,8 @@ export default function GenUXSources({
   items,
   label,
   expanded,
+  showDescriptions = true,
+  newTab = false,
   defaultExpanded = false,
   onExpand,
   emptyText,
@@ -57,8 +61,19 @@ export default function GenUXSources({
           const href = webAddress(url);
           return (
             <li key={key}>
-              {href ? <a href={href}>{title}</a> : <strong>{title}</strong>}
-              {description && <div>{description}</div>}
+              {href ? (
+                <a
+                  href={href}
+                  target={newTab ? '_blank' : undefined}
+                  rel={newTab ? 'noopener noreferrer' : undefined}
+                >
+                  {title}
+                  {newTab ? ' ' + t('(new tab)') : ''}
+                </a>
+              ) : (
+                <strong>{title}</strong>
+              )}
+              {showDescriptions && description && <div>{description}</div>}
             </li>
           );
         })}

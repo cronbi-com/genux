@@ -1,5 +1,6 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
 import { useState } from 'react';
-import { XProvider } from '@ant-design/x';
+import { XProvider } from './conversation-x.js';
 import GenUXProvider from './GenUXProvider';
 import GenUXButton from './GenUXButton';
 import GenUXThoughtChain from './GenUXThoughtChain';
@@ -10,6 +11,8 @@ export default function ThoughtChainDemo({
   documentation = false,
 }: { documentation?: boolean } = {}) {
   const { t } = useI18n();
+  const [line, setLine] = useState<'solid' | 'dashed' | 'none'>('solid');
+  const [expansion, setExpansion] = useState<'order' | 'all' | 'none'>('order');
   const [done, setDone] = useState(false);
   const [retried, setRetried] = useState(false);
   const [stopped, setStopped] = useState(false);
@@ -17,11 +20,41 @@ export default function ThoughtChainDemo({
   return (
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
       <XProvider>
+        <ExampleSettings title="ThoughtChain">
+          <ExampleChoice
+            label="Step connector"
+            value={line}
+            onChange={setLine}
+            options={[
+              ['solid', 'Solid line'],
+              ['dashed', 'Dashed line'],
+              ['none', 'No line'],
+            ]}
+          />
+          <ExampleChoice
+            label="Order check details"
+            value={expansion}
+            onChange={setExpansion}
+            options={[
+              ['order', 'Order only'],
+              ['all', 'All checks'],
+              ['none', 'Closed'],
+            ]}
+          />
+        </ExampleSettings>
         <ExamplePreview id="thought-chain-progress" title={t('Order checks')}>
           <div className="genux-conversation-example">
             <GenUXThoughtChain
+              line={line === 'none' ? false : line}
               label={t('Order checks')}
-              defaultExpandedKeys={['order']}
+              key={expansion}
+              defaultExpandedKeys={
+                expansion === 'order'
+                  ? ['order']
+                  : expansion === 'all'
+                    ? ['order', 'branch', 'ticket']
+                    : []
+              }
               items={[
                 {
                   key: 'order',
@@ -54,6 +87,7 @@ export default function ThoughtChainDemo({
         <ExamplePreview id="thought-chain-retry" title={t('Retry a failed check')}>
           <div className="genux-conversation-example">
             <GenUXThoughtChain
+              line={line === 'none' ? false : line}
               label={t('Inventory review')}
               expandedKeys={expanded}
               onExpand={setExpanded}
@@ -77,6 +111,7 @@ export default function ThoughtChainDemo({
         <ExamplePreview id="thought-chain-cancel" title={t('Stop a check')}>
           <div className="genux-conversation-example">
             <GenUXThoughtChain
+              line={line === 'none' ? false : line}
               label={t('Delivery check')}
               items={[
                 {

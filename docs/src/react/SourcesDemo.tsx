@@ -1,5 +1,6 @@
+import { ExampleSettings, ExampleChoice } from './ExampleSettings';
 import { useState } from 'react';
-import { XProvider } from '@ant-design/x';
+import { XProvider } from './conversation-x.js';
 import GenUXProvider from './GenUXProvider';
 import GenUXButton from './GenUXButton';
 import GenUXSources from './GenUXSources';
@@ -8,6 +9,8 @@ import { useI18n } from './useI18n';
 
 export default function SourcesDemo({ documentation = false }: { documentation?: boolean } = {}) {
   const { t } = useI18n();
+  const [details, setDetails] = useState<'show' | 'hide'>('show');
+  const [target, setTarget] = useState<'current' | 'new'>('current');
   const [show, setShow] = useState(false);
   const [open, setOpen] = useState(true);
   const records = [
@@ -17,9 +20,31 @@ export default function SourcesDemo({ documentation = false }: { documentation?:
   return (
     <GenUXProvider appearance={documentation ? 'docs' : undefined}>
       <XProvider>
+        <ExampleSettings title="Sources">
+          <ExampleChoice
+            label="Source descriptions"
+            value={details}
+            onChange={setDetails}
+            options={[
+              ['show', 'Visible'],
+              ['hide', 'Hidden'],
+            ]}
+          />
+          <ExampleChoice
+            label="Open references in"
+            value={target}
+            onChange={setTarget}
+            options={[
+              ['current', 'Current tab'],
+              ['new', 'New tab'],
+            ]}
+          />
+        </ExampleSettings>
         <ExamplePreview id="sources-references" title={t('Reference links')}>
           <div className="genux-conversation-example">
             <GenUXSources
+              showDescriptions={details === 'show'}
+              newTab={target === 'new'}
               defaultExpanded
               label={t('Component guides')}
               items={[
@@ -42,6 +67,7 @@ export default function SourcesDemo({ documentation = false }: { documentation?:
         <ExamplePreview id="sources-records" title={t('Local records')}>
           <div className="genux-conversation-example">
             <GenUXSources
+              showDescriptions={details === 'show'}
               label={t('Order records')}
               expanded={open}
               onExpand={setOpen}
@@ -52,7 +78,12 @@ export default function SourcesDemo({ documentation = false }: { documentation?:
         </ExamplePreview>
         <ExamplePreview id="sources-empty" title={t('Missing references')}>
           <div className="genux-conversation-example">
-            <GenUXSources label={t('Order records')} defaultExpanded items={show ? records : []} />
+            <GenUXSources
+              showDescriptions={details === 'show'}
+              label={t('Order records')}
+              defaultExpanded
+              items={show ? records : []}
+            />
             <GenUXButton
               fill="outline"
               size="sm"
