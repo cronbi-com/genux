@@ -49,6 +49,7 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   form: route('FormDemo', 'default', dataEntry),
   drawer: route('DrawerDemo', 'default', 'genux-drawer-extensions'),
   'empty-state': route('EmptyStateDemo', 'default', 'genux-pagination kit-collections'),
+  typography: route('TypographyDemo', 'default', 'genux-typography'),
   avatar: route('AvatarDemo', 'default', 'genux-avatar'),
   toast: route('FeedbackDemo', 'ToastDemo', feedback),
   alert: route('FeedbackDemo', 'AlertDemo', feedback),

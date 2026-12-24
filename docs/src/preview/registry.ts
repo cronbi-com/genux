@@ -35,6 +35,7 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   form: () => import('../react/FormDemo'),
   drawer: () => import('../react/DrawerDemo'),
   'empty-state': () => import('../react/EmptyStateDemo'),
+  typography: () => import('../react/TypographyDemo'),
   avatar: () => import('../react/AvatarDemo'),
   toast: () => import('../react/FeedbackDemo'),
   alert: () => import('../react/FeedbackDemo'),

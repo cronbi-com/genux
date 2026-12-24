@@ -41,6 +41,7 @@ import AccordionDemo from '../../react/AccordionDemo';
 import FormDemo from '../../react/FormDemo';
 import DrawerDemo from '../../react/DrawerDemo';
 import EmptyStateDemo from '../../react/EmptyStateDemo';
+import TypographyDemo from '../../react/TypographyDemo';
 import AvatarDemo from '../../react/AvatarDemo';
 import {
   ToastDemo,
@@ -98,6 +99,7 @@ import dateTimeStyles from '../../styles/genux-date-time.css?url';
 import selectionVariantStyles from '../../styles/genux-selection-variants.css?url';
 import drawerExtensionStyles from '../../styles/genux-drawer-extensions.css?url';
 import kitFormFixes from '../../styles/kit-forms-fixes.css?url';
+import typographyStyles from '../../styles/genux-typography.css?url';
 import avatarStyles from '../../styles/genux-avatar.css?url';
 import kitIdentityStyles from '../../styles/kit-identity.css?url';
 import mediaStyles from '../../styles/genux-media.css?url';
@@ -140,6 +142,7 @@ const demos = {
   form: FormDemo,
   drawer: DrawerDemo,
   'empty-state': EmptyStateDemo,
+  typography: TypographyDemo,
   avatar: AvatarDemo,
   toast: ToastDemo,
   alert: AlertDemo,
@@ -190,6 +193,7 @@ const stylesheetUrls: Record<string, string> = {
   'data-entry-catalog.css': dataEntryCatalogStyles,
   'genux-selection-variants.css': selectionVariantStyles,
   'genux-drawer-extensions.css': drawerExtensionStyles,
+  'genux-typography.css': typographyStyles,
   'genux-avatar.css': avatarStyles,
   'genux-feedback.css': feedbackStyles,
   'genux-date-time.css': dateTimeStyles,
@@ -324,6 +328,7 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'form' && <FormDemo documentation client:load />}
             {component.slug === 'drawer' && <DrawerDemo documentation client:load />}
             {component.slug === 'empty-state' && <EmptyStateDemo documentation client:load />}
+            {component.slug === 'typography' && <TypographyDemo documentation client:load />}
             {component.slug === 'avatar' && <AvatarDemo documentation client:load />}
             {component.slug === 'toast' && <ToastDemo documentation client:load />}
             {component.slug === 'alert' && <AlertDemo documentation client:load />}

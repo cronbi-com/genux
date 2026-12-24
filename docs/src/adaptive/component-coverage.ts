@@ -358,6 +358,7 @@ const docSlugCoverage = {
   'empty-state': genux('GenUXEmptyState'),
   avatar: genux('GenUXAvatar'),
   media: genux('GenUXMediaFrame'),
+  typography: docOnly(contract('content', 'fluid-fill', DOC_ONLY, { activation: 'delegated' })),
   'content-patterns': docOnly(contract('content', 'stack-to-row', DOC_ONLY)),
   carousel: genux('GenUXCarousel'),
   upload: genux('GenUXUpload'),

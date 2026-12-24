@@ -32,6 +32,7 @@ import Modal, * as ModalPage from './components/Modal';
 import Popconfirm, * as PopconfirmPage from './components/Popconfirm';
 import DateTime, * as DateTimePage from './components/DateTime';
 import EmptyState, * as EmptyStatePage from './components/EmptyState';
+import Typography, * as TypographyPage from './components/Typography';
 import Avatar, * as AvatarPage from './components/Avatar';
 import Media, * as MediaPage from './components/Media';
 import ContentPatterns, * as ContentPatternsPage from './components/ContentPatterns';
@@ -239,6 +240,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: EmptyStatePage.title,
     description: EmptyStatePage.description,
     sourcePath: 'docs/src/templates/components/EmptyState.tsx',
+  },
+  typography: {
+    Template: Typography,
+    title: TypographyPage.title,
+    description: TypographyPage.description,
+    sourcePath: 'docs/src/templates/components/Typography.tsx',
   },
   avatar: {
     Template: Avatar,

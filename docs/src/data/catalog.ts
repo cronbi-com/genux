@@ -1,4 +1,5 @@
 import { extensionComponents } from './catalog-extensions';
+import { typographyComponent } from './catalog-typography';
 import { contentComponents } from './catalog-content';
 import { uxPatternComponents } from './catalog-ux-patterns';
 import { listyComponents } from './catalog-listy';
@@ -3679,6 +3680,7 @@ export default function PeerCards() {
     ],
   },
   ...extensionComponents,
+  typographyComponent,
   ...contentComponents,
   ...uxPatternComponents,
   ...listyComponents,
