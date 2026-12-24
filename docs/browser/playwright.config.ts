@@ -23,6 +23,7 @@ export default defineConfig({
     'line.spec.ts',
     'chart-variants.spec.ts',
     'statistics.spec.ts',
+    'example-settings.spec.ts',
     'conversation.spec.ts',
     'collection-display.spec.ts',
     'data-display.spec.ts',
