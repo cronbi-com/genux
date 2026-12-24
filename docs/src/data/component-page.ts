@@ -326,6 +326,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-anchor.ts'],
   },
+  prompts: {
+    adapters: ['GenUXPrompts.tsx', 'GenUXXProvider.tsx'],
+    styles: ['genux-prompts.css'],
+    tests: ['component-additions'],
+    catalogFiles: ['catalog-prompts.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

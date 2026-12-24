@@ -71,6 +71,7 @@ import MenuDemo from '../../react/MenuDemo';
 import TabsDemo from '../../react/TabsDemo';
 import AffixDemo from '../../react/AffixDemo';
 import AnchorDemo from '../../react/AnchorDemo';
+import PromptsDemo from '../../react/PromptsDemo';
 import { extractDemoStyles } from '../../ssr/styles';
 import { sourceHref } from '../../published-sources';
 import workspaceStyles from '../../styles/workspace.css?url';
@@ -126,6 +127,7 @@ import menuStyles from '../../styles/genux-menu.css?url';
 import tabsStyles from '../../styles/genux-tabs.css?url';
 import affixStyles from '../../styles/genux-affix.css?url';
 import anchorStyles from '../../styles/genux-anchor.css?url';
+import promptsStyles from '../../styles/genux-prompts.css?url';
 import previewDocumentStyles from '../../styles/preview-document.css?url';
 import previewWorkbenchStyles from '../../styles/preview-workbench.css?url';
 export function getStaticPaths() {
@@ -185,6 +187,7 @@ const demos = {
   tabs: TabsDemo,
   affix: AffixDemo,
   anchor: AnchorDemo,
+  prompts: PromptsDemo,
 };
 // Hashed URLs of the route stylesheets; the component route contract decides which a route loads
 // and in which cascade order. The head links and the generated Astro example read the same list.
@@ -244,6 +247,7 @@ const stylesheetUrls: Record<string, string> = {
   'genux-tabs.css': tabsStyles,
   'genux-affix.css': affixStyles,
   'genux-anchor.css': anchorStyles,
+  'genux-prompts.css': promptsStyles,
 };
 const routeSheets = routeStylesheets(component.slug).map(file => {
   const href = stylesheetUrls[file];
@@ -389,6 +393,7 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'tabs' && <TabsDemo documentation client:load />}
             {component.slug === 'affix' && <AffixDemo documentation client:load />}
             {component.slug === 'anchor' && <AnchorDemo documentation client:load />}
+            {component.slug === 'prompts' && <PromptsDemo documentation client:load />}
           </div>
           <noscript>
             <p>

@@ -405,6 +405,11 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  prompts: docOnly(
+    contract('ai', 'wrap-flow', 'docs/src/react/GenUXPrompts.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

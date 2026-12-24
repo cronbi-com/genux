@@ -50,6 +50,7 @@ import Menu, * as MenuPage from './components/Menu';
 import Tabs, * as TabsPage from './components/Tabs';
 import Affix, * as AffixPage from './components/Affix';
 import Anchor, * as AnchorPage from './components/Anchor';
+import Prompts, * as PromptsPage from './components/Prompts';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -355,6 +356,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: AnchorPage.title,
     description: AnchorPage.description,
     sourcePath: 'docs/src/templates/components/Anchor.tsx',
+  },
+  prompts: {
+    Template: Prompts,
+    title: PromptsPage.title,
+    description: PromptsPage.description,
+    sourcePath: 'docs/src/templates/components/Prompts.tsx',
   },
 };
 
