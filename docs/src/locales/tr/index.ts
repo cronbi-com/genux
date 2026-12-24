@@ -46,6 +46,9 @@ import dateTime from './date-time.json';
 import uxSelection from './ux-selection.json';
 import uxDateFilter from './ux-date-filter.json';
 import uxDepartmentSelect from './ux-department-select.json';
+import descriptions from './descriptions.json';
+import statistic from './statistic.json';
+import image from './image.json';
 import typography from './typography.json';
 import contentUx from './content-ux.json';
 import uxCompletion from './ux-completion.json';
@@ -82,6 +85,9 @@ const messages: Readonly<Record<string, string>> = {
   ...badge,
   ...overlayStandard,
   ...uxCompletion,
+  ...descriptions,
+  ...statistic,
+  ...image,
   ...typography,
   ...contentUx,
   ...componentExtensions,
