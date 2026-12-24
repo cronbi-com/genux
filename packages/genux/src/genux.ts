@@ -30,6 +30,8 @@ export {
 // Conversation parts on Ant Design X; GenUXXProvider shares the theme and the language.
 export * from '../../../docs/src/react/GenUXXProvider';
 export { default as GenUXXProvider } from '../../../docs/src/react/GenUXXProvider';
+export * from '../../../docs/src/react/GenUXWelcome';
+export { default as GenUXWelcome } from '../../../docs/src/react/GenUXWelcome';
 export * from '../../../docs/src/react/GenUXPrompts';
 export { default as GenUXPrompts } from '../../../docs/src/react/GenUXPrompts';
 export * from '../../../docs/src/react/GenUXThink';

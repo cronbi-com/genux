@@ -76,6 +76,7 @@ import tabsDocs from './tabs.json';
 import affixDocs from './affix.json';
 import anchorDocs from './anchor.json';
 import xProviderDocs from './x-provider.json';
+import welcomeDocs from './welcome.json';
 import promptsDocs from './prompts.json';
 import thinkDocs from './think.json';
 
@@ -90,6 +91,7 @@ const messages: Readonly<Record<string, string>> = {
   ...affixDocs,
   ...anchorDocs,
   ...xProviderDocs,
+  ...welcomeDocs,
   ...promptsDocs,
   ...thinkDocs,
   ...fabDocs,
