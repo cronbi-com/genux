@@ -46,6 +46,9 @@ import dateTime from './date-time.json';
 import uxSelection from './ux-selection.json';
 import uxDateFilter from './ux-date-filter.json';
 import uxDepartmentSelect from './ux-department-select.json';
+import bubble from './bubble.json';
+import sources from './sources.json';
+import thoughtChain from './thought-chain.json';
 import timeline from './timeline.json';
 import calendar from './calendar.json';
 import masonry from './masonry.json';
@@ -89,6 +92,9 @@ const messages: Readonly<Record<string, string>> = {
   ...badge,
   ...overlayStandard,
   ...uxCompletion,
+  ...bubble,
+  ...sources,
+  ...thoughtChain,
   ...timeline,
   ...calendar,
   ...masonry,
