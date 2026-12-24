@@ -41,6 +41,10 @@ const LOCAL_ICONS = [
   'calendar-blank',
   'chart-bar',
   'sidebar-simple',
+  'brain',
+  'lightbulb',
+  'chat-circle',
+  'sparkle',
 ] as const;
 const ICON_NAMES: ReadonlySet<string> = new Set([
   ...Object.keys(genux.icons.phosphor.icons),
