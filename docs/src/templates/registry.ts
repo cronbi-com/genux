@@ -102,6 +102,9 @@ import BidirectionalBar, * as BidirectionalBarPage from './components/Bidirectio
 import Treemap, * as TreemapPage from './components/Treemap';
 import Sunburst, * as SunburstPage from './components/Sunburst';
 import CirclePacking, * as CirclePackingPage from './components/CirclePacking';
+import Sankey, * as SankeyPage from './components/Sankey';
+import Venn, * as VennPage from './components/Venn';
+import WordCloud, * as WordCloudPage from './components/WordCloud';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -719,6 +722,24 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: CirclePackingPage.title,
     description: CirclePackingPage.description,
     sourcePath: 'docs/src/templates/components/CirclePacking.tsx',
+  },
+  sankey: {
+    Template: Sankey,
+    title: SankeyPage.title,
+    description: SankeyPage.description,
+    sourcePath: 'docs/src/templates/components/Sankey.tsx',
+  },
+  venn: {
+    Template: Venn,
+    title: VennPage.title,
+    description: VennPage.description,
+    sourcePath: 'docs/src/templates/components/Venn.tsx',
+  },
+  'word-cloud': {
+    Template: WordCloud,
+    title: WordCloudPage.title,
+    description: WordCloudPage.description,
+    sourcePath: 'docs/src/templates/components/WordCloud.tsx',
   },
 };
 

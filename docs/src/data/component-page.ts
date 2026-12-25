@@ -605,6 +605,24 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['nest-chart-additions'],
     catalogFiles: ['catalog-circle-packing.ts'],
   },
+  sankey: {
+    adapters: ['GenUXSankey.tsx', 'ChartFrame.tsx', 'StatPlot.tsx'],
+    styles: ['genux-chart-relation.css'],
+    tests: ['relation-chart-additions'],
+    catalogFiles: ['catalog-sankey.ts'],
+  },
+  venn: {
+    adapters: ['GenUXVenn.tsx', 'ChartFrame.tsx', 'StatPlot.tsx'],
+    styles: ['genux-chart-relation.css'],
+    tests: ['relation-chart-additions'],
+    catalogFiles: ['catalog-venn.ts'],
+  },
+  'word-cloud': {
+    adapters: ['GenUXWordCloud.tsx', 'ChartFrame.tsx', 'StatPlot.tsx'],
+    styles: ['genux-chart-relation.css'],
+    tests: ['relation-chart-additions'],
+    catalogFiles: ['catalog-word-cloud.ts'],
+  },
   folder: {
     adapters: ['GenUXFolder.tsx', 'GenUXXProvider.tsx'],
     styles: ['genux-folder.css'],

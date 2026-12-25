@@ -64,6 +64,9 @@ import { bidirectionalBarComponent } from './catalog-bidirectional-bar';
 import { treemapComponent } from './catalog-treemap';
 import { sunburstComponent } from './catalog-sunburst';
 import { circlePackingComponent } from './catalog-circle-packing';
+import { sankeyComponent } from './catalog-sankey';
+import { vennComponent } from './catalog-venn';
+import { wordCloudComponent } from './catalog-word-cloud';
 
 export type ComponentDoc = {
   slug: string;
@@ -3804,4 +3807,7 @@ export default function PeerCards() {
   treemapComponent,
   sunburstComponent,
   circlePackingComponent,
+  sankeyComponent,
+  vennComponent,
+  wordCloudComponent,
 ];

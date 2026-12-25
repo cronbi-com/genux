@@ -589,6 +589,24 @@ const docSlugCoverage = {
       composite: 'radio-group',
     }),
   ),
+  sankey: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXSankey.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  venn: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXVenn.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  'word-cloud': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXWordCloud.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
   folder: docOnly(
     contract('ai', 'split-panes', 'docs/src/react/GenUXFolder.tsx', {
       activation: 'semantic-click',

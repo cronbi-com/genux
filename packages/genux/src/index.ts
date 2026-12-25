@@ -216,6 +216,12 @@ export * from '../../../docs/src/react/GenUXSunburst';
 export { default as GenUXSunburst } from '../../../docs/src/react/GenUXSunburst';
 export * from '../../../docs/src/react/GenUXCirclePacking';
 export { default as GenUXCirclePacking } from '../../../docs/src/react/GenUXCirclePacking';
+export * from '../../../docs/src/react/GenUXSankey';
+export { default as GenUXSankey } from '../../../docs/src/react/GenUXSankey';
+export * from '../../../docs/src/react/GenUXVenn';
+export { default as GenUXVenn } from '../../../docs/src/react/GenUXVenn';
+export * from '../../../docs/src/react/GenUXWordCloud';
+export { default as GenUXWordCloud } from '../../../docs/src/react/GenUXWordCloud';
 
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';

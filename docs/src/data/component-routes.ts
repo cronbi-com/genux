@@ -150,6 +150,9 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   treemap: route('TreemapDemo', 'default', 'genux-chart-nest'),
   sunburst: route('SunburstDemo', 'default', 'genux-chart-nest'),
   'circle-packing': route('CirclePackingDemo', 'default', 'genux-chart-nest'),
+  sankey: route('SankeyDemo', 'default', 'genux-chart-relation'),
+  venn: route('VennDemo', 'default', 'genux-chart-relation'),
+  'word-cloud': route('WordCloudDemo', 'default', 'genux-chart-relation'),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */
