@@ -61,16 +61,22 @@
 }
 /* The track shows the container, so direction, gap and alignment stay visible. */
 .genux-flex-demo .genux-flex-demo-track {
-  min-block-size: 14rem;
   padding: var(--space-md);
   background: var(--surface);
   border-radius: var(--radius);
+}
+/* Alignment across the line only shows when the track is higher than its cards. */
+.genux-flex-demo .genux-flex-demo-track:not([data-align='stretch']) {
+  min-block-size: 14rem;
+}
+.genux-flex-demo .genux-flex-demo-track[data-fill][data-orientation='horizontal'] > li {
+  flex-grow: 1;
 }
 .genux-flex-demo-stage {
   display: grid;
   align-content: start;
   gap: var(--space-xs);
-  /* Cards grow with a wide screen and still leave free room for the alignment choice. */
+  /* Without data-fill the cards leave free room, so the distribution choice stays visible. */
   flex: 0 1 max(15rem, 26%);
   min-width: 0;
   padding: var(--space-md);

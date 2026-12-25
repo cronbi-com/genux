@@ -2,39 +2,96 @@
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import DocumentationNav from '../../components/DocumentationNav.astro';
 import PageBreadcrumb from '../../components/shell/PageBreadcrumb.astro';
+import { componentCovers } from '../../data/component-covers';
 import { catalogGroups } from '../../data/component-navigation';
+import genux from '../../data/genux.json';
+import { inputPaddingInline, inputSurfaceAliasVariables } from '../../data/input-surfaces';
+import '../../styles/components-overview.css';
+
+const title = 'Components overview';
+const lead =
+  'All GenUX components by purpose. Open one for its live examples, accessibility notes and API.';
+
+// The same static input frame as the sidebar search, in the large size.
+const height = genux.decisions.buttons.size_variants.find(size => size.value === 'lg')?.height_px;
+const searchFrameStyle = {
+  ...inputSurfaceAliasVariables(),
+  '--genux-input-padding-inline': `${inputPaddingInline.lg}px`,
+  ...(height && { '--genux-input-height': `${height}px` }),
+};
+
+const missing = catalogGroups
+  .flatMap(group => group.components)
+  .filter(({ slug }) => !Object.hasOwn(componentCovers, slug));
+if (missing.length)
+  throw new Error(`Add a cover for: ${missing.map(component => component.slug).join(', ')}`);
 ---
 
 <DocsLayout
-  title="Component catalog"
+  title={title}
   description="Browse GenUX components by purpose: live examples, accessibility guidance, APIs and source references."
   slug="components"
 >
-  <PageBreadcrumb items={[{ label: 'Overview', href: '/' }]} current="Component catalog" />
-  <h1>Component catalog</h1>
-  <p class="lead">
-    Choose a component by the task it helps people complete. Each reference includes live examples,
-    usage guidance, accessibility notes and its implementation API.
+  <PageBreadcrumb items={[{ label: 'Overview', href: '/' }]} current={title} />
+  <h1 data-i18n={title}>{title}</h1>
+  <p class="lead" data-i18n={lead}>
+    {lead}
   </p>
   <DocumentationNav items={catalogGroups} />
-  {catalogGroups.map(category => (
-    <section
-      id={category.id}
-      data-doc-section={category.id}
-      aria-labelledby={`${category.id}-title`}
+  {/* Filtering needs the script, so the field appears together with it. */}
+  <div class="overview-search" data-overview-search hidden>
+    <label for="overview-search" data-i18n="Search in components">
+      Search in components
+    </label>
+    <span
+      class="genux-input-frame"
+      data-genux-input="text"
+      data-size="lg"
+      data-variant="underlined"
+      style={searchFrameStyle}
     >
-      <h2 id={`${category.id}-title`}>{category.label}</h2>
-      <div class="component-index">
-        {category.components.map(item => (
-          <a class="component-link" href={`/components/${item.slug}/`}>
-            <h3>{item.title}</h3>
-            <p>{item.summary}</p>
-            <span class="component-cta">
-              Examples and API <span aria-hidden="true">→</span>
-            </span>
-          </a>
-        ))}
+      <input type="search" id="overview-search" class="genux-input-native" autocomplete="off" />
+    </span>
+    <p role="status" data-overview-status></p>
+  </div>
+  {catalogGroups.map(group => (
+    <section
+      id={group.id}
+      data-doc-section={group.id}
+      data-overview-group
+      aria-labelledby={`${group.id}-title`}
+    >
+      <div class="overview-heading">
+        <h2 id={`${group.id}-title`} data-i18n={group.label}>
+          {group.label}
+        </h2>
+        <span class="overview-count" data-overview-count>
+          {group.components.length}
+        </span>
       </div>
+      <ul class="overview-grid">
+        {group.components.map(item => (
+          <li data-overview-item={`${item.title} ${item.slug} ${item.antdComponent}`}>
+            <a class="overview-card" href={`/components/${item.slug}/`}>
+              <span class="overview-card-title" data-i18n={item.title}>
+                {item.title}
+              </span>
+              <svg
+                class="overview-cover"
+                viewBox="0 0 160 96"
+                aria-hidden="true"
+                set:html={componentCovers[item.slug]}
+              />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   ))}
 </DocsLayout>
+
+<script>
+  import { installOverviewFilter } from '../../components/overview-filter';
+
+  installOverviewFilter(document);
+</script>

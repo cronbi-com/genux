@@ -12,7 +12,7 @@ import GenUXProvider from './GenUXProvider';
 import { TweakerSettings } from './GenUXTweaker';
 import { useI18n } from './useI18n';
 
-type Justify = 'start' | 'center' | 'end' | 'space-between';
+type Justify = 'fill' | 'start' | 'center' | 'end' | 'space-between';
 type Align = 'stretch' | 'start' | 'center' | 'end';
 
 const gapNames: readonly GenUXGapName[] = ['none', 'xs', 'sm', 'md', 'lg', 'xl', 'section'];
@@ -46,7 +46,7 @@ function FlexExamples() {
   const { t } = useI18n();
   const id = useId();
   const [orientation, setOrientation] = useState<'horizontal' | 'vertical'>('horizontal');
-  const [justify, setJustify] = useState<Justify>('start');
+  const [justify, setJustify] = useState<Justify>('fill');
   const [align, setAlign] = useState<Align>('stretch');
   const [gap, setGap] = useState<GenUXGapName>('md');
   const [wrap, setWrap] = useState(true);
@@ -146,6 +146,7 @@ function FlexExamples() {
             value={justify}
             onChange={setJustify}
             options={[
+              { value: 'fill', label: t('Fill the line') },
               { value: 'start', label: t('Start') },
               { value: 'center', label: t('Center') },
               { value: 'end', label: t('End') },
@@ -193,9 +194,11 @@ function FlexExamples() {
             className="genux-flex-demo-track"
             aria-label={t('Project stages')}
             data-orientation={orientation}
+            data-fill={justify === 'fill' || undefined}
+            data-align={align}
             orientation={orientation}
             gap={gap}
-            justify={justify}
+            justify={justify === 'fill' ? undefined : justify}
             align={align}
             wrap={wrap}
           >

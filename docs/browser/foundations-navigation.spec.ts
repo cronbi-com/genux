@@ -15,7 +15,7 @@ const FOUNDATION_GROUPS: NavGroup[] = [
     name: 'Start',
     links: [
       { label: 'Overview', path: '/' },
-      { label: 'Component catalog', path: '/components/' },
+      { label: 'Components overview', path: '/components/' },
       { label: 'Getting started', path: '/getting-started/' },
       { label: 'Guides', path: '/guides/' },
     ],

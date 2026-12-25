@@ -37,7 +37,7 @@ export function DateField({ value, onChange, ...props }: DateFieldProps) {
       {...props}
       className="kit-date-field"
       variant="filled"
-      classNames={{ popup: { root: 'genux-select-popup kit-date-popup' } }}
+      classNames={{ popup: { root: 'genux-select-popup kit-date-popup kit-date-popup-fill' } }}
       value={value && validDateOnly(value) ? dayjs(value) : null}
       format="YYYY-MM-DD"
       onChange={next => onChange?.(next ? next.format('YYYY-MM-DD') : null)}
