@@ -571,6 +571,24 @@ const docSlugCoverage = {
       composite: 'radio-group',
     }),
   ),
+  treemap: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXTreemap.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  sunburst: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXSunburst.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  'circle-packing': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXCirclePacking.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
   folder: docOnly(
     contract('ai', 'split-panes', 'docs/src/react/GenUXFolder.tsx', {
       activation: 'semantic-click',

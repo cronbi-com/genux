@@ -587,6 +587,24 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['share-chart-additions'],
     catalogFiles: ['catalog-bidirectional-bar.ts'],
   },
+  treemap: {
+    adapters: ['GenUXTreemap.tsx', 'ChartNest.tsx', 'ChartFrame.tsx', 'StatPlot.tsx'],
+    styles: ['genux-chart-nest.css'],
+    tests: ['nest-chart-additions'],
+    catalogFiles: ['catalog-treemap.ts'],
+  },
+  sunburst: {
+    adapters: ['GenUXSunburst.tsx', 'ChartNest.tsx', 'ChartFrame.tsx', 'StatPlot.tsx'],
+    styles: ['genux-chart-nest.css'],
+    tests: ['nest-chart-additions'],
+    catalogFiles: ['catalog-sunburst.ts'],
+  },
+  'circle-packing': {
+    adapters: ['GenUXCirclePacking.tsx', 'ChartNest.tsx', 'ChartFrame.tsx', 'StatPlot.tsx'],
+    styles: ['genux-chart-nest.css'],
+    tests: ['nest-chart-additions'],
+    catalogFiles: ['catalog-circle-packing.ts'],
+  },
   folder: {
     adapters: ['GenUXFolder.tsx', 'GenUXXProvider.tsx'],
     styles: ['genux-folder.css'],

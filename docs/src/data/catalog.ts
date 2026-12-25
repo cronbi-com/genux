@@ -61,6 +61,9 @@ import { funnelComponent } from './catalog-funnel';
 import { waterfallComponent } from './catalog-waterfall';
 import { bulletComponent } from './catalog-bullet';
 import { bidirectionalBarComponent } from './catalog-bidirectional-bar';
+import { treemapComponent } from './catalog-treemap';
+import { sunburstComponent } from './catalog-sunburst';
+import { circlePackingComponent } from './catalog-circle-packing';
 
 export type ComponentDoc = {
   slug: string;
@@ -3798,4 +3801,7 @@ export default function PeerCards() {
   waterfallComponent,
   bulletComponent,
   bidirectionalBarComponent,
+  treemapComponent,
+  sunburstComponent,
+  circlePackingComponent,
 ];

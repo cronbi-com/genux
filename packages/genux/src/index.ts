@@ -209,6 +209,13 @@ export * from '../../../docs/src/react/GenUXBullet';
 export { default as GenUXBullet } from '../../../docs/src/react/GenUXBullet';
 export * from '../../../docs/src/react/GenUXBidirectionalBar';
 export { default as GenUXBidirectionalBar } from '../../../docs/src/react/GenUXBidirectionalBar';
+export * from '../../../docs/src/react/ChartNest';
+export * from '../../../docs/src/react/GenUXTreemap';
+export { default as GenUXTreemap } from '../../../docs/src/react/GenUXTreemap';
+export * from '../../../docs/src/react/GenUXSunburst';
+export { default as GenUXSunburst } from '../../../docs/src/react/GenUXSunburst';
+export * from '../../../docs/src/react/GenUXCirclePacking';
+export { default as GenUXCirclePacking } from '../../../docs/src/react/GenUXCirclePacking';
 
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';

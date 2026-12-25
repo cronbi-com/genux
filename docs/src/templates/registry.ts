@@ -99,6 +99,9 @@ import Funnel, * as FunnelPage from './components/Funnel';
 import Waterfall, * as WaterfallPage from './components/Waterfall';
 import Bullet, * as BulletPage from './components/Bullet';
 import BidirectionalBar, * as BidirectionalBarPage from './components/BidirectionalBar';
+import Treemap, * as TreemapPage from './components/Treemap';
+import Sunburst, * as SunburstPage from './components/Sunburst';
+import CirclePacking, * as CirclePackingPage from './components/CirclePacking';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -698,6 +701,24 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: BidirectionalBarPage.title,
     description: BidirectionalBarPage.description,
     sourcePath: 'docs/src/templates/components/BidirectionalBar.tsx',
+  },
+  treemap: {
+    Template: Treemap,
+    title: TreemapPage.title,
+    description: TreemapPage.description,
+    sourcePath: 'docs/src/templates/components/Treemap.tsx',
+  },
+  sunburst: {
+    Template: Sunburst,
+    title: SunburstPage.title,
+    description: SunburstPage.description,
+    sourcePath: 'docs/src/templates/components/Sunburst.tsx',
+  },
+  'circle-packing': {
+    Template: CirclePacking,
+    title: CirclePackingPage.title,
+    description: CirclePackingPage.description,
+    sourcePath: 'docs/src/templates/components/CirclePacking.tsx',
   },
 };
 

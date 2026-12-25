@@ -113,6 +113,9 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   waterfall: () => import('../react/WaterfallDemo'),
   bullet: () => import('../react/BulletDemo'),
   'bidirectional-bar': () => import('../react/BidirectionalBarDemo'),
+  treemap: () => import('../react/TreemapDemo'),
+  sunburst: () => import('../react/SunburstDemo'),
+  'circle-packing': () => import('../react/CirclePackingDemo'),
 };
 
 export const previewRegistry: Readonly<Record<string, PreviewEntry>> = Object.fromEntries(
