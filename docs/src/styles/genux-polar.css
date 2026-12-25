@@ -1,0 +1,24 @@
+.genux-polar {
+  inline-size: min(100%, 20rem);
+  margin-inline: auto;
+  text-align: center;
+  color: var(--ink);
+}
+.genux-polar svg {
+  display: block;
+  inline-size: 100%;
+  font-size: var(--text);
+}
+.genux-polar-hole {
+  fill: var(--preview-screen-surface, var(--paper));
+}
+.genux-heatmap td {
+  position: relative;
+  text-align: center;
+}
+.genux-heatmap td span {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  pointer-events: none;
+}

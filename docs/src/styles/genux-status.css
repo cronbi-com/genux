@@ -1,0 +1,36 @@
+.genux-loading,
+.genux-placeholder,
+.genux-outcome,
+.genux-beam,
+.genux-status-example {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.genux-loading,
+.genux-status-example {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+.genux-status-example,
+.genux-placeholder {
+  inline-size: 100%;
+}
+.genux-beam {
+  display: inline-block;
+}
+.genux-beam-content {
+  display: block;
+  padding: var(--space-md);
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-beam *,
+  .genux-beam *::before,
+  .genux-beam *::after,
+  .genux-placeholder .ant-skeleton-active *::after {
+    animation: none;
+  }
+}
