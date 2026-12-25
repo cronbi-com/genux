@@ -68,32 +68,17 @@
   border-radius: var(--radius);
   padding-inline: var(--space-xs);
 }
-.genux-demo .genux-transfer-rows label,
+.genux-demo .genux-transfer-rows .ant-checkbox-wrapper,
 .genux-demo .genux-transfer-all {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
+  gap: 0;
   min-width: 0;
   width: 100%;
   min-height: var(--target-min, 48px);
 }
-.genux-demo .genux-transfer-rows input[type='checkbox'],
-.genux-demo .genux-transfer-all input[type='checkbox'] {
-  width: var(--slot-size, 32px);
-  height: var(--slot-size, 32px);
-  flex: 0 0 auto;
-  accent-color: var(--accent);
-}
-.genux-demo .genux-transfer-rows button {
+.genux-demo .genux-transfer-rows .genux-button {
   margin-inline-start: auto;
-  min-height: var(--slot-size, 32px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: transparent;
-  color: var(--ink);
-  font-size: inherit;
-  font-family: inherit;
-  padding-inline: var(--space-sm);
 }
 .genux-demo .genux-transfer-body > p {
   margin: 0;
@@ -112,6 +97,10 @@
   min-width: 0;
   padding-block: var(--space-xs);
 }
+/* An unavailable row stays readable; its muted box carries the state. */
+.genux-demo .genux-transfer-body .ant-checkbox-disabled + span {
+  color: var(--muted);
+}
 .genux-demo .genux-transfer-detail {
   color: var(--muted);
 }
@@ -127,7 +116,7 @@
   min-width: 0;
 }
 .genux-demo .genux-transfer .ant-transfer-actions .ant-btn {
-  min-height: var(--slot-size, 32px);
+  min-height: var(--control-height, 56px);
   height: auto;
   white-space: normal;
   font-size: inherit;

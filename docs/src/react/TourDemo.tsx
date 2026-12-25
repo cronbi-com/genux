@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import GenUXTour from './GenUXTour';
+import GenUXButton from './GenUXButton';
 import { useI18n } from './useI18n';
 import GenUXProvider from './GenUXProvider';
 import ExamplePreview from './ExamplePreview';
@@ -15,9 +16,7 @@ function Sample({ alt }: { alt: boolean }) {
   }
   return (
     <div className="genux-status-example">
-      <button type="button" ref={target} onClick={() => setOpen(true)}>
-        {t('Start tour')}
-      </button>
+      <GenUXButton ref={target} text={t('Start tour')} onClick={() => setOpen(true)} />
       <span ref={detail}>{t('Draft details')}</span>
       <GenUXTour
         open={open}

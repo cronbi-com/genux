@@ -1,5 +1,5 @@
 import { useI18n } from './useI18n';
-import { useMemo, useSyncExternalStore, type CSSProperties } from 'react';
+import { useMemo, useSyncExternalStore, type CSSProperties, type Ref } from 'react';
 import { Button, ConfigProvider, type ButtonProps } from 'antd';
 import genux from '../data/genux.json';
 import GenUXIcon, { type GenUXIconName, type IconLibrary } from './GenUXIcon';
@@ -53,6 +53,8 @@ export type GenUXButtonProps = Omit<
   | 'aria-busy'
   | 'aria-disabled'
 > & {
+  /** The native button, for focus return and overlay targets. */
+  ref?: Ref<HTMLButtonElement | HTMLAnchorElement>;
   /** An approved or experimental state value; busy work uses `loading`. */
   state?: string;
   radius?: string;

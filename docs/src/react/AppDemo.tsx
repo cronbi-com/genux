@@ -1,4 +1,5 @@
 import GenUXApp, { useGenUXApp } from './GenUXApp';
+import GenUXButton from './GenUXButton';
 import { useI18n } from './useI18n';
 import GenUXProvider from './GenUXProvider';
 import { useState } from 'react';
@@ -8,15 +9,13 @@ function ServiceButton({ modal }: { modal: boolean }) {
   const { t } = useI18n();
   const api = useGenUXApp();
   return (
-    <button
-      type="button"
+    <GenUXButton
+      text={t('Show result')}
       onClick={() => {
         if (modal) api.modal.info({ title: t('Import complete') });
         else void api.message.success(t('Import complete'));
       }}
-    >
-      {t('Show result')}
-    </button>
+    />
   );
 }
 function Sample({ alt }: { alt: boolean }) {

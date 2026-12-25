@@ -1,6 +1,7 @@
-import { ConfigProvider, Transfer } from 'antd';
+import { Checkbox, ConfigProvider, Transfer } from 'antd';
 import { useId } from 'react';
 import { normalizeSearch } from '../i18n';
+import GenUXButton from './GenUXButton';
 import { useI18n } from './useI18n';
 
 export type GenUXTransferItem = {
@@ -69,7 +70,8 @@ export default function GenUXTransfer({
         oneWay={oneWay}
         titles={[availableTitle ?? t('Available'), chosenTitle ?? t('Chosen')]}
         // Bare arrows have no accessible name; the move buttons read as actions instead.
-        actions={[t('Add to chosen'), t('Return to available')]}
+        // One-way transfer has no second button, and Ant Design would print its name as loose text.
+        actions={oneWay ? [t('Add to chosen')] : [t('Add to chosen'), t('Return to available')]}
         showSearch={searchable}
         filterOption={(input, item) =>
           normalizeSearch([item.title, item.description ?? ''].join(' ')).includes(
@@ -113,23 +115,24 @@ export default function GenUXTransfer({
           const available = filteredItems.filter(item => !item.disabled);
           const allChecked =
             available.length > 0 && available.every(item => selectedKeys.includes(item.key));
+          const someChecked = available.some(item => selectedKeys.includes(item.key));
           return (
             <div className="genux-transfer-body">
               {!showRemove && available.length > 0 && (
-                <label className="genux-transfer-all">
-                  <input
-                    type="checkbox"
-                    checked={allChecked}
-                    disabled={blocked || listDisabled}
-                    onChange={() =>
-                      onItemSelectAll(
-                        available.map(item => item.key),
-                        !allChecked,
-                      )
-                    }
-                  />
-                  <span>{t('Select every item')}</span>
-                </label>
+                <Checkbox
+                  className="genux-transfer-all"
+                  checked={allChecked}
+                  indeterminate={!allChecked && someChecked}
+                  disabled={blocked || listDisabled}
+                  onChange={() =>
+                    onItemSelectAll(
+                      available.map(item => item.key),
+                      !allChecked,
+                    )
+                  }
+                >
+                  {t('Select every item')}
+                </Checkbox>
               )}
               <ul className="genux-transfer-rows">
                 {filteredItems.map(item => {
@@ -144,30 +147,27 @@ export default function GenUXTransfer({
                               <span className="genux-transfer-detail">{item.description}</span>
                             )}
                           </span>
-                          <button
-                            type="button"
+                          <GenUXButton
+                            fill="text"
+                            text={t('Remove')}
                             disabled={unavailable}
                             aria-label={t('Return {item}', { item: String(item.title) })}
                             onClick={() => onItemRemove?.([item.key])}
-                          >
-                            {t('Remove')}
-                          </button>
+                          />
                         </>
                       ) : (
-                        <label>
-                          <input
-                            type="checkbox"
-                            checked={selectedKeys.includes(item.key)}
-                            disabled={unavailable}
-                            onChange={event => onItemSelect(item.key, event.target.checked)}
-                          />
+                        <Checkbox
+                          checked={selectedKeys.includes(item.key)}
+                          disabled={unavailable}
+                          onChange={event => onItemSelect(item.key, event.target.checked)}
+                        >
                           <span className="genux-transfer-item">
                             <span>{item.title}</span>
                             {item.description && (
                               <span className="genux-transfer-detail">{item.description}</span>
                             )}
                           </span>
-                        </label>
+                        </Checkbox>
                       )}
                     </li>
                   );

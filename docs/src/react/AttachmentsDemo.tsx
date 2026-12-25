@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import GenUXAttachments from './GenUXAttachments';
+import GenUXButton from './GenUXButton';
 import { useI18n } from './useI18n';
 import GenUXProvider from './GenUXProvider';
 import type { UploadFile } from 'antd';
@@ -16,7 +17,7 @@ function Sample({ alt }: { alt: boolean }) {
         items={alt ? files : files.slice(-1)}
         onChange={({ fileList }) => setFiles(fileList)}
       >
-        <button type="button">{t('Choose files')}</button>
+        <GenUXButton text={t('Choose files')} />
       </GenUXAttachments>
     </div>
   );

@@ -1,5 +1,6 @@
 import { Attachments, type AttachmentsProps } from '@ant-design/x';
 import { useState } from 'react';
+import GenUXButton from './GenUXButton';
 import GenUXFileCard from './GenUXFileCard';
 import { useI18n } from './useI18n';
 
@@ -46,14 +47,13 @@ export default function GenUXAttachments({
         files.map(file => (
           <div className="genux-attachment-row" key={file.uid}>
             <GenUXFileCard name={file.name} byte={file.size} type={file.cardType} />
-            <button
-              type="button"
+            <GenUXButton
+              fill="text"
+              text={t('Remove')}
               disabled={disabled}
               aria-label={t('Remove') + ' ' + file.name}
               onClick={() => void remove(file)}
-            >
-              {t('Remove')}
-            </button>
+            />
           </div>
         ))}
     </>

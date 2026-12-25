@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import GenUXPopover from './GenUXPopover';
+import GenUXButton from './GenUXButton';
 import { useI18n } from './useI18n';
 import GenUXProvider from './GenUXProvider';
 import ExamplePreview from './ExamplePreview';
@@ -18,21 +19,18 @@ function Sample({ alt }: { alt: boolean }) {
         content={
           <div>
             <p>{t('Only visible to you')}</p>
-            <button
-              type="button"
+            <GenUXButton
+              fill="text"
+              text={t('Close')}
               onClick={() => {
                 setOpen(false);
                 target.current?.focus();
               }}
-            >
-              {t('Close')}
-            </button>
+            />
           </div>
         }
       >
-        <button ref={target} type="button" aria-expanded={open}>
-          {t('Draft details')}
-        </button>
+        <GenUXButton ref={target} text={t('Draft details')} aria-expanded={open} />
       </GenUXPopover>
     </div>
   );
