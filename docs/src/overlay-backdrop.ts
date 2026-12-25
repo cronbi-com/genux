@@ -2,7 +2,8 @@
  * GenUX overlay backdrop controller (paint only).
  *
  * Tracks visible non-modal popups (Select/Cascader/AutoComplete, Picker,
- * Dropdown, Popover/Popconfirm, Tooltip) and publishes the shared paint contract:
+ * Dropdown, Popover/Popconfirm, Tooltip, Menu submenus, Tabs More list) and
+ * publishes the shared paint contract:
  *   body[data-genux-overlay-open]  set to true while any popup is visible
  *   --genux-overlay-clip           clip-path for the body scrim pseudo element:
  *                                  outer scope rect with evenodd holes for every
@@ -15,11 +16,12 @@
  */
 
 const POPUP_SELECTOR =
-  '.ant-select-dropdown, .ant-cascader-dropdown, .ant-picker-dropdown, .ant-dropdown, .ant-popover, .ant-tooltip';
+  '.ant-select-dropdown, .ant-cascader-dropdown, .ant-picker-dropdown, .ant-dropdown, .ant-popover, .ant-tooltip, .ant-menu-submenu-popup, .ant-tabs-dropdown';
 const EXCLUDE_SELECTOR = '.ant-message, .genux-toast, .ant-notification, .genux-notification';
 const TRIGGER_ID_ATTRS = ['aria-controls', 'aria-describedby', 'aria-owns'] as const;
+// An open inline Menu branch carries both attributes too, but it has no popup.
 const TRIGGER_FALLBACK =
-  '.ant-dropdown-open, .ant-popover-open, .ant-select-open, .ant-picker-focused, [aria-haspopup][aria-expanded=true]';
+  '.ant-dropdown-open, .ant-popover-open, .ant-select-open, .ant-picker-focused, [aria-haspopup][aria-expanded=true]:not(.ant-menu-submenu-inline > *)';
 const PICKER_CONTROL = '.genux-date-time-control';
 const TRIGGER_PAINT_ROOT =
   '.ant-select, .ant-picker, .ant-input-affix-wrapper, .ant-input-number, .ant-btn, .ant-dropdown-trigger, .ant-dropdown-open, .ant-popover-open';

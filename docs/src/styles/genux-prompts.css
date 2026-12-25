@@ -1,0 +1,168 @@
+/* GenUXPrompts: native Ant Design X Prompts owns the list; every item is one real button. */
+.genux-prompt-set,
+.genux-prompt-group {
+  display: grid;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.genux-prompt-group {
+  align-content: start;
+}
+.genux-prompt-set > p,
+.genux-prompt-group > p {
+  margin: 0;
+  color: var(--muted);
+}
+.genux-prompt-list.genux-prompt-list .ant-prompts-list {
+  gap: var(--space-sm);
+  overflow: visible;
+}
+.genux-prompt-list.genux-prompt-list:is([data-layout='cards'], [data-layout='groups'])
+  > .ant-prompts-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.genux-prompt-list.genux-prompt-list[data-layout='groups'] > .ant-prompts-list {
+  gap: var(--space-lg);
+}
+.genux-prompt-list.genux-prompt-list[data-layout] > .ant-prompts-list-vertical {
+  grid-template-columns: minmax(0, 1fr);
+}
+/* The native item is only a place in the list: paint, press and focus belong to the button. */
+.genux-prompt-list.genux-prompt-list.genux-prompt-list .ant-prompts-item {
+  display: grid;
+  align-items: stretch;
+  justify-content: stretch;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.genux-prompt-list.genux-prompt-list.genux-prompt-list .ant-prompts-item,
+.genux-prompt-list.genux-prompt-list.genux-prompt-list .ant-prompts-item:is(:hover, :active) {
+  background: transparent;
+  cursor: auto;
+}
+.genux-prompt-list .ant-prompts-item > .ant-prompts-content:empty {
+  display: none;
+}
+.genux-prompt-list.genux-prompt-list .ant-prompts-item > .ant-prompts-icon {
+  display: grid;
+  min-width: 0;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.genux-prompt-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  min-width: 0;
+  min-height: var(--genux-component-height);
+  padding: var(--space-md);
+  background: var(--panel);
+  border: 1px solid var(--control-boundary, var(--line));
+  border-radius: var(--radius);
+  color: var(--ink);
+  font: inherit;
+  text-align: start;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition-property: background-color, border-color, color;
+  transition-duration: var(--motion-duration-button-feedback);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-prompt-card > .genux-icon {
+  flex: none;
+  height: 1lh;
+  color: var(--accent);
+}
+.genux-prompt-card > span {
+  display: grid;
+  gap: calc(var(--space-xs) / 2);
+  min-width: 0;
+}
+.genux-prompt-card-label {
+  font-weight: var(--font-weight-label, 550);
+}
+.genux-prompt-card-description {
+  color: var(--muted);
+}
+.genux-prompt-card:hover:not(:disabled) {
+  background: var(--surface);
+}
+.genux-prompt-card:active:not(:disabled) {
+  border-color: var(--accent);
+}
+.genux-prompt-card:disabled {
+  background: var(--surface);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.genux-prompt-card:disabled > .genux-icon {
+  color: inherit;
+}
+/* The central button focus of focus-01.css paints the inverted fill; here it lands at once. */
+:root[data-input-modality='keyboard']
+  .genux-prompt-list
+  .genux-prompt-card.genux-prompt-card:focus-visible {
+  transition-property: opacity;
+}
+:root[data-input-modality='keyboard'] .genux-prompt-card:focus-visible > .genux-icon,
+:root[data-input-modality='keyboard']
+  .genux-prompt-card:focus-visible
+  .genux-prompt-card-description {
+  color: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-prompt-card {
+    transition-duration: 0ms;
+  }
+}
+
+/* prompts page examples. */
+.genux-prompts-demo {
+  display: grid;
+  gap: var(--space-section);
+  min-width: 0;
+}
+.genux-prompts-demo-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-prompts-demo-navigation a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-prompts-demo-section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xl);
+  min-width: 0;
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-prompts-demo-section > header {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: var(--reading-width);
+}
+.genux-prompts-demo :is(h3, p, ul, dl, dd) {
+  margin: 0;
+}
+.genux-prompts-demo h3 {
+  font-size: var(--text-section);
+}
+.genux-prompts-demo-section > header > p:last-child,
+.genux-prompts-demo-muted {
+  color: var(--muted);
+}
+.genux-prompts-demo-stage {
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+  min-width: 0;
+}

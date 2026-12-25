@@ -1,0 +1,191 @@
+/* GenUXSpace: native Space owns the inline line; the root style carries the --space-* gap. */
+.genux-space {
+  max-width: 100%;
+}
+.genux-space > .ant-space-item {
+  min-width: 0;
+  max-width: 100%;
+}
+/* An icon beside a text sits on its middle, not on the text baseline. */
+.genux-space > .ant-space-item > svg {
+  display: block;
+}
+/* A set inside a set takes one line, without the room below an inline box. */
+.genux-space > .ant-space-item > .genux-space {
+  vertical-align: top;
+}
+.genux-space > .ant-space-item-separator {
+  color: var(--muted);
+}
+/* The hairline is one text line high and turns with the direction of the set. */
+.genux-space-line {
+  display: block;
+  height: 1lh;
+  border-inline-start: 1px solid var(--control-boundary, var(--line, currentColor));
+}
+.genux-space.ant-space-vertical > .ant-space-item-separator {
+  align-self: stretch;
+}
+.genux-space.ant-space-vertical .genux-space-line {
+  height: 0;
+  border-inline-start: 0;
+  border-block-start: 1px solid var(--control-boundary, var(--line, currentColor));
+}
+
+/* Compact: each part keeps its own renderer; only the shared inner edges change. */
+.genux-space-compact {
+  max-width: 100%;
+}
+.genux-space-compact-item {
+  display: contents;
+}
+.genux-space-compact > * > .genux-button {
+  flex: none;
+}
+.genux-space-compact > * > .genux-input-frame {
+  flex: 1 1 12rem;
+  inline-size: auto;
+}
+.genux-space-compact[data-orientation='horizontal'] > :not(:last-child) > *,
+.genux-space-compact[data-orientation='horizontal'] > :not(:last-child) > .genux-button::before {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+.genux-space-compact[data-orientation='horizontal'] > :not(:first-child) > *,
+.genux-space-compact[data-orientation='horizontal'] > :not(:first-child) > .genux-button::before {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+.genux-space-compact[data-orientation='vertical'] > :not(:last-child) > *,
+.genux-space-compact[data-orientation='vertical'] > :not(:last-child) > .genux-button::before {
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+.genux-space-compact[data-orientation='vertical'] > :not(:first-child) > *,
+.genux-space-compact[data-orientation='vertical'] > :not(:first-child) > .genux-button::before {
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+/* Solid parts have no border to share, so one pixel of the page shows between them. */
+.genux-space-compact[data-orientation='horizontal']
+  > :not(:last-child)
+  > .genux-button[data-fill='solid'] {
+  margin-inline-end: 1px;
+}
+.genux-space-compact[data-orientation='vertical']
+  > :not(:last-child)
+  > .genux-button[data-fill='solid'] {
+  margin-block-end: 1px;
+}
+/* Native compact buttons drop their transition and hide ::before on hover; here that pseudo
+   element is the button face, so both return. Keyboard focus stays immediate. */
+.genux-space-compact > * > .genux-button.genux-button.genux-button:not(:focus-visible) {
+  transition-property: background-color, border-color, color, opacity, box-shadow;
+  transition-duration: var(--motion-duration-button-feedback);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-space-compact > * > .genux-button.genux-button.genux-button:hover::before {
+  display: block;
+}
+
+/* Addon: fixed text at the field height, on the quiet surface next to the field well. */
+.genux-space-addon.ant-space-addon {
+  box-sizing: border-box;
+  flex: none;
+  min-height: var(--genux-component-height);
+  padding-inline: var(--space-md);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: var(--text);
+  line-height: var(--line-height);
+  background: var(--surface);
+  border-color: transparent;
+}
+.genux-space-addon.ant-space-addon-status-error {
+  color: var(--error);
+  border-color: var(--error);
+}
+.genux-space-addon.ant-space-addon-status-warning {
+  color: var(--warning);
+  border-color: var(--warning);
+}
+.genux-space-addon.ant-space-addon-disabled {
+  color: var(--genux-input-disabled-text);
+  background: var(--genux-input-disabled-bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-space-compact > * > .genux-button.genux-button.genux-button {
+    transition-duration: 0ms;
+  }
+}
+
+/* Space page examples. */
+.genux-space-demo {
+  display: grid;
+  gap: var(--space-section);
+  min-width: 0;
+}
+.genux-space-demo-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-space-demo-navigation a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-space-demo-section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xl);
+  min-width: 0;
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-space-demo-section > header {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: var(--reading-width);
+}
+.genux-space-demo :is(h3, h4, p) {
+  margin: 0;
+}
+.genux-space-demo h3 {
+  font-size: var(--text-section);
+}
+.genux-space-demo h4 {
+  font-size: var(--text-large);
+}
+.genux-space-demo-section > header > p:last-child,
+.genux-space-demo-muted {
+  color: var(--muted);
+}
+.genux-space-demo-error {
+  color: var(--error);
+}
+.genux-space-demo-panel {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  min-width: 0;
+  padding: var(--space-md);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.genux-space-demo-group {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+.genux-space-demo-fields {
+  display: grid;
+  gap: var(--space-xl);
+}
+.genux-space-demo-field {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+}

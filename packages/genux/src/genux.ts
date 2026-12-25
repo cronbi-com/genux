@@ -32,3 +32,13 @@ export * from '../../../docs/src/react/GenUXSources';
 export { default as GenUXSources } from '../../../docs/src/react/GenUXSources';
 export * from '../../../docs/src/react/GenUXThoughtChain';
 export { default as GenUXThoughtChain } from '../../../docs/src/react/GenUXThoughtChain';
+
+// Conversation parts on Ant Design X; GenUXXProvider shares the theme and the language.
+export * from '../../../docs/src/react/GenUXXProvider';
+export { default as GenUXXProvider } from '../../../docs/src/react/GenUXXProvider';
+export * from '../../../docs/src/react/GenUXWelcome';
+export { default as GenUXWelcome } from '../../../docs/src/react/GenUXWelcome';
+export * from '../../../docs/src/react/GenUXPrompts';
+export { default as GenUXPrompts } from '../../../docs/src/react/GenUXPrompts';
+export * from '../../../docs/src/react/GenUXThink';
+export { default as GenUXThink } from '../../../docs/src/react/GenUXThink';

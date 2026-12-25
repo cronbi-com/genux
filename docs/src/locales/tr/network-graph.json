@@ -1,0 +1,23 @@
+{
+  "Network graph": "Ağ şeması",
+  "Items that are linked in any direction, without a first or a last one.": "Her yönde bağlı öğeler; ilki ya da sonuncusu yoktur.",
+  "GenUXNetworkGraph uses the installed Ant Design Charts 2.1.1 NetworkGraph for the layout and the links. The items push each other apart until none of them overlap.": "GenUXNetworkGraph, yerleşim ve bağlantılar için kurulu Ant Design Charts 2.1.1 NetworkGraph bileşenini kullanır. Öğeler hiçbiri üst üste gelmeyene kadar birbirini iter.",
+  "Use it when the links themselves are the message, for example systems that share data.": "Asıl anlatılan bağlantılarsa kullanın; örneğin veri paylaşan sistemler.",
+  "Use Organization chart or Indented tree when every item has one place above it.": "Her öğe tek bir yere bağlıysa Kurum şemasını ya da Girintili ağacı kullanın.",
+  "Use a table when there are more than about thirty items.": "Yaklaşık otuzdan çok öğe varsa tablo kullanın.",
+  "The distance between two items has no meaning.": "İki öğe arasındaki uzaklığın anlamı yoktur.",
+  "Systems that share data": "Veri paylaşan sistemler",
+  "The order of nodes and links does not matter.": "nodes ve links sırası önemli değildir.",
+  "01 · Linked items": "01 · Bağlı öğeler",
+  "There is no first and no last item. Press one to see everything it is linked with.": "İlk ya da son öğe yoktur. Bağlı olduğu her şeyi görmek için birine basın.",
+  "Shop systems": "Mağaza sistemleri",
+  "Each link is an exchange of data.": "Her bağlantı bir veri alışverişidir.",
+  "Till": "Kasa",
+  "Web shop": "Web mağazası",
+  "People and projects": "Kişiler ve projeler",
+  "A mark tells people and projects apart, so the net is clear without color.": "İşaret kişileri projelerden ayırır; ağ renk olmadan da anlaşılır.",
+  "Who works on what": "Kim ne üzerinde çalışıyor",
+  "Person": "Kişi",
+  "New website": "Yeni web sitesi",
+  "Warehouse move": "Depo taşınması"
+}

@@ -1,0 +1,59 @@
+/* GenUXXProvider paints nothing; only its page examples need rules. */
+/* x-provider page examples. */
+.genux-x-provider-demo {
+  display: grid;
+  gap: var(--space-section);
+  min-width: 0;
+}
+.genux-x-provider-demo-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-x-provider-demo-navigation a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-x-provider-demo-section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xl);
+  min-width: 0;
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-x-provider-demo-section > header {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: var(--reading-width);
+}
+.genux-x-provider-demo :is(h3, p, ul, dl, dd) {
+  margin: 0;
+}
+.genux-x-provider-demo h3 {
+  font-size: var(--text-section);
+}
+.genux-x-provider-demo-section > header > p:last-child,
+.genux-x-provider-demo-muted {
+  color: var(--muted);
+}
+.genux-x-provider-demo-stage {
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+  min-width: 0;
+}
+.genux-x-provider-demo-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--space-lg);
+}
+.genux-x-provider-demo-words > div {
+  display: grid;
+  gap: var(--space-xs);
+  align-content: start;
+  justify-items: start;
+}
+.genux-x-provider-demo-words dt {
+  color: var(--muted);
+}

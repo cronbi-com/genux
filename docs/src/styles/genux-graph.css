@@ -1,0 +1,219 @@
+/* Shared by all diagrams: Ant Design Charts draws the links on a canvas, the nodes above it are real
+   buttons at their own text size, and the table below holds every item. */
+.genux-graph {
+  display: grid;
+  gap: var(--space-md);
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-graph-caption,
+.genux-graph-unavailable {
+  display: grid;
+  gap: var(--space-xs);
+}
+.genux-graph p {
+  margin: 0;
+}
+.genux-graph-title {
+  font-weight: var(--font-weight-label, 600);
+  overflow-wrap: break-word;
+}
+.genux-graph-description,
+.genux-graph-detail,
+.genux-graph-note {
+  color: var(--muted);
+  overflow-wrap: break-word;
+}
+.genux-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.genux-graph-legend > li {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+/* Kinds differ by shape, so meaning never depends on color alone. */
+.genux-graph-mark {
+  flex: none;
+  inline-size: 0.875em;
+  block-size: 0.875em;
+  background: currentcolor;
+}
+.genux-graph-mark[data-kind='0'] {
+  border-radius: 50%;
+}
+.genux-graph-mark[data-kind='1'] {
+  background: transparent;
+  border: 2px solid currentcolor;
+}
+.genux-graph-mark[data-kind='2'] {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.genux-graph-mark[data-kind='3'] {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+.genux-graph-scroll,
+.genux-graph-table-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+.genux-graph-scroll {
+  overflow-y: hidden;
+}
+.genux-graph-plot {
+  position: relative;
+  min-width: 100%;
+}
+.genux-graph-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.genux-graph-canvas > div {
+  height: 100%;
+}
+.genux-graph-nodes {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.genux-graph-node {
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(14rem, 100%);
+  min-height: var(--target-min);
+  margin: 0;
+  background: var(--panel);
+  border: 1px solid var(--control-boundary, var(--line));
+  border-radius: var(--radius);
+}
+.genux-graph-nodes[data-placed] > .genux-graph-node {
+  position: absolute;
+}
+.genux-graph-press {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: var(--target-min);
+  min-height: var(--target-min);
+  padding: calc(var(--space-xs) / 2) var(--space-sm);
+  background: transparent;
+  border: 0;
+  border-radius: inherit;
+  color: inherit;
+  font: inherit;
+  line-height: 1.4;
+  text-align: start;
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--motion-duration-button-feedback);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-graph-press:hover {
+  background: var(--surface);
+}
+.genux-graph-text {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* A selected node changes its fill and shows a check; the room for the check is always there. */
+.genux-graph-press > .genux-icon {
+  flex: none;
+  opacity: 0;
+}
+.genux-graph-node[data-selected] {
+  border-color: var(--ink);
+}
+.genux-graph-node[data-selected] > .genux-graph-press {
+  background: var(--soft);
+}
+.genux-graph-node[data-selected] > .genux-graph-press > .genux-icon {
+  opacity: 1;
+}
+/* The central button focus of focus-01.css paints the inverted fill; here it lands at once. */
+:root[data-input-modality='keyboard'] .genux-graph-node .genux-graph-press:focus-visible {
+  transition-property: opacity;
+}
+:root[data-input-modality='keyboard'] .genux-graph-press:focus-visible .genux-graph-detail {
+  color: inherit;
+}
+.genux-graph-table-scroll {
+  border: 0 solid transparent;
+  border-bottom-width: var(--focus-marker);
+  outline: none;
+  transition-property: color, background-color, opacity;
+}
+:root[data-input-modality='keyboard'] .genux-graph-table-scroll:focus-visible {
+  border-bottom-color: var(--focus-color);
+}
+.genux-graph-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.genux-graph-table caption {
+  padding-bottom: var(--space-xs);
+  font-weight: var(--font-weight-label, 600);
+  text-align: start;
+}
+.genux-graph-table :is(th, td) {
+  padding: var(--space-xs) var(--space-md) var(--space-xs) 0;
+  border-bottom: 1px solid var(--soft);
+  text-align: start;
+  vertical-align: top;
+}
+.genux-graph-table tbody th {
+  font-weight: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-graph-press {
+    transition-duration: 0ms;
+  }
+}
+
+/* Example pages of the diagrams. */
+.genux-graph-demo {
+  display: grid;
+  gap: var(--space-section);
+  min-width: 0;
+}
+.genux-graph-demo-section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xl);
+  min-width: 0;
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-graph-demo-section > header {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: var(--reading-width);
+}
+.genux-graph-demo-section > header :is(h3, p) {
+  margin: 0;
+}
+.genux-graph-demo-section h3 {
+  font-size: var(--text-section);
+}
+.genux-graph-demo-section > header > p:last-child {
+  color: var(--muted);
+}

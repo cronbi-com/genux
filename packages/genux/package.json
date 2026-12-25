@@ -29,6 +29,10 @@
       "types": "./dist/types/packages/genux/src/genux.d.ts",
       "import": "./dist/genux.js"
     },
+    "./graphs": {
+      "types": "./dist/types/packages/genux/src/graphs.d.ts",
+      "import": "./dist/graphs.js"
+    },
     "./frappe": {
       "types": "./dist/types/packages/genux/src/frappe.d.ts",
       "import": "./dist/frappe.js"
@@ -52,6 +56,7 @@
   "peerDependencies": {
     "@ant-design/colors": "^8.0.1",
     "@ant-design/cssinjs": "^2.1.2",
+    "@ant-design/graphs": "^2.1.1",
     "@ant-design/x": "^2.9.0",
     "@ant-design/x-card": "^2.9.0",
     "@ant-design/x-sdk": "^2.9.0",
@@ -62,6 +67,9 @@
     "react-dom": "^19.2.0"
   },
   "peerDependenciesMeta": {
+    "@ant-design/graphs": {
+      "optional": true
+    },
     "@ant-design/x": {
       "optional": true
     },

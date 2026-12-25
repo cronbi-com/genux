@@ -1,0 +1,500 @@
+/* Native Tabs skin. A quiet tint and accent text mark the open tab; Tabs and Segmented have no
+   selection underline. Dark --soft equals --surface, so the accent tint keeps the tab apart. */
+.genux-tabs.ant-tabs {
+  --tabs-row: max(var(--genux-component-height), var(--genux-compact-height));
+  --tabs-close: max(var(--genux-compact-height), 2.5rem);
+  --tabs-rail: min(40%, 16rem);
+  --tabs-current: var(--genux-mode-dark, var(--soft))
+    var(--genux-mode-light, color-mix(in srgb, var(--accent) 14%, transparent));
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  font: inherit;
+}
+/* The repeated class outranks the native card, size and placement rules (five classes). */
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  gap: var(--space-xs);
+}
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav::before {
+  border-color: var(--line);
+}
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-list {
+  gap: var(--space-xs);
+  transition-property: transform, opacity;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+/* The selected tint fades in place, so the travelling native bar has no job. */
+.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-ink-bar {
+  display: none;
+}
+
+/* One tab: the row paints, the native tab button inside owns the target and the focus cue. */
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab.ant-tabs-tab {
+  position: relative;
+  align-items: stretch;
+  min-height: var(--tabs-row);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  transition-property: background-color, color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab .ant-tabs-tab-btn {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: inherit;
+  color: inherit;
+  font: inherit;
+  text-shadow: none;
+  outline: none;
+  transition-property: background-color, color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab .ant-tabs-tab-icon {
+  display: inline-flex;
+  flex: none;
+  margin: 0;
+}
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab .ant-tabs-tab-icon > svg {
+  margin: 0;
+}
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs-card
+  > .ant-tabs-nav
+  .ant-tabs-tab:not(.ant-tabs-tab-active) {
+  background: var(--surface);
+}
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs
+  > .ant-tabs-nav
+  .ant-tabs-tab:not(.ant-tabs-tab-active, .ant-tabs-tab-disabled):hover {
+  background: var(--surface);
+  color: var(--ink);
+}
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab.ant-tabs-tab-active {
+  background: var(--tabs-current);
+  color: var(--accent);
+}
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab.ant-tabs-tab-disabled {
+  color: var(--muted);
+  opacity: var(--opacity-disabled, 0.5);
+}
+
+/* Keyboard focus: focus-01.css paints the focus surface and its one start edge on the tab, at once
+   and outside motion. The older docs marker (docs-accessibility.css) steps aside. */
+:root[data-input-modality='keyboard']
+  .genux-tabs.genux-tabs.ant-tabs.ant-tabs
+  > .ant-tabs-nav
+  .ant-tabs-tab.ant-tabs-tab-focus {
+  color: var(--ink);
+}
+:root[data-input-modality='keyboard']
+  .genux-tabs.genux-tabs.ant-tabs.ant-tabs
+  > .ant-tabs-nav
+  .ant-tabs-tab.ant-tabs-tab-focus.ant-tabs-tab-active {
+  color: var(--focus-link-ink, var(--accent));
+}
+.genux-tabs.genux-tabs.genux-tabs.ant-tabs.ant-tabs
+  > .ant-tabs-nav
+  .ant-tabs-tab
+  .ant-tabs-tab-btn:focus-visible::after {
+  content: none;
+}
+
+/* Side lists. */
+.genux-tabs.genux-tabs.ant-tabs:is(.ant-tabs-left, .ant-tabs-right) > .ant-tabs-nav {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: var(--tabs-rail);
+}
+.genux-tabs.genux-tabs.ant-tabs:is(.ant-tabs-left, .ant-tabs-right)
+  > .ant-tabs-nav
+  :is(.ant-tabs-nav-wrap, .ant-tabs-nav-list) {
+  min-width: 0;
+  white-space: normal;
+}
+.genux-tabs.genux-tabs.ant-tabs:is(.ant-tabs-left, .ant-tabs-right)
+  > .ant-tabs-nav
+  .ant-tabs-nav-list {
+  flex: 1 1 auto;
+}
+.genux-tabs.genux-tabs.ant-tabs:is(.ant-tabs-left, .ant-tabs-right)
+  > .ant-tabs-nav
+  .ant-tabs-tab
+  .ant-tabs-tab-btn {
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+/* Close, add and more are native buttons; docs keyboard focus gives them the shared button fill. */
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-remove,
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-add,
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition-property: background-color, color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-remove {
+  flex: none;
+  width: var(--tabs-close);
+}
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-add {
+  flex: none;
+  min-width: var(--tabs-row);
+  min-height: var(--tabs-row);
+}
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-more {
+  min-height: var(--tabs-row);
+  padding-inline: var(--space-md);
+  white-space: nowrap;
+}
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-more > svg {
+  flex: none;
+}
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-more::after {
+  content: none;
+}
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-remove:hover,
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-add:hover,
+.genux-tabs.genux-tabs.ant-tabs
+  > .ant-tabs-nav
+  .ant-tabs-nav-more:is(:hover, [aria-expanded='true']) {
+  background: var(--surface);
+  color: var(--ink);
+}
+/* The fill is their only focus cue: it stays under a pointer or an open list and never fades in. */
+:root[data-input-modality='keyboard']
+  .genux-tabs.genux-tabs.ant-tabs
+  > .ant-tabs-nav
+  :is(.ant-tabs-tab-remove, .ant-tabs-nav-add, .ant-tabs-nav-more):focus-visible {
+  background: var(--focus-button-bg);
+  color: var(--focus-button-ink);
+  transition-property: opacity;
+}
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab-with-remove .ant-tabs-tab-btn {
+  padding-inline-end: var(--space-xs);
+}
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-extra-content {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+}
+/* More tabs than room: a thin line says so, also on touch where swiping replaces the menu. */
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-wrap::before,
+.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-wrap::after {
+  background: var(--line);
+  box-shadow: none;
+  transition-property: opacity;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-tabs.genux-tabs.ant-tabs:is(.ant-tabs-top, .ant-tabs-bottom)
+  > .ant-tabs-nav
+  .ant-tabs-nav-wrap::before,
+.genux-tabs.genux-tabs.ant-tabs:is(.ant-tabs-top, .ant-tabs-bottom)
+  > .ant-tabs-nav
+  .ant-tabs-nav-wrap::after {
+  width: 1px;
+}
+.genux-tabs.genux-tabs.ant-tabs:is(.ant-tabs-left, .ant-tabs-right)
+  > .ant-tabs-nav
+  .ant-tabs-nav-wrap::before,
+.genux-tabs.genux-tabs.ant-tabs:is(.ant-tabs-left, .ant-tabs-right)
+  > .ant-tabs-nav
+  .ant-tabs-nav-wrap::after {
+  height: 1px;
+}
+
+/* Panels start under the first label. The marker replaces a ring on a focused panel. */
+.genux-tabs.ant-tabs > .ant-tabs-body-holder .ant-tabs-content {
+  min-width: 0;
+  padding: var(--space-md);
+  font: inherit;
+  outline: none;
+}
+.genux-tabs.genux-tabs.ant-tabs:is(.ant-tabs-left, .ant-tabs-right) > .ant-tabs-body-holder {
+  border-color: var(--line);
+}
+:root[data-input-modality='keyboard']
+  .genux-tabs.ant-tabs
+  > .ant-tabs-body-holder
+  .ant-tabs-content:focus-visible {
+  box-shadow: inset var(--focus-marker) 0 0 0 var(--focus-color);
+}
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-body-holder .ant-tabs-switch-enter-active,
+.genux-tabs.genux-tabs.ant-tabs > .ant-tabs-body-holder .ant-tabs-switch-leave-active {
+  transition-property: opacity;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+
+/* The "More" list repeats the shared menu look of genux-dropdown.css on its own class. */
+.genux-tabs-popup {
+  --tabs-popup-inset: var(--space-sm);
+  z-index: var(--overlay-popup-z);
+  width: min(280px, calc(100vw - var(--tabs-popup-inset) * 2));
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--text);
+  line-height: var(--line-height);
+}
+body .genux-tabs-popup .ant-tabs-dropdown-menu {
+  max-height: min(24rem, calc(100dvh - var(--tabs-popup-inset) * 2));
+  padding: var(--space-xs);
+  overscroll-behavior: contain;
+  text-align: start;
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+  font: inherit;
+}
+body .genux-tabs-popup .ant-tabs-dropdown-menu .ant-tabs-dropdown-menu-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  min-height: max(var(--target-min), var(--genux-component-height));
+  margin: 0;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius);
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  white-space: normal;
+  transition-property: background-color, color, opacity;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+body .genux-tabs-popup .ant-tabs-dropdown-menu .ant-tabs-dropdown-menu-item > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+body
+  .genux-tabs-popup
+  .ant-tabs-dropdown-menu
+  .ant-tabs-dropdown-menu-item:not(.ant-tabs-dropdown-menu-item-disabled):hover {
+  background: var(--surface);
+}
+/* Arrow keys move this highlight while focus stays on the More button. */
+body
+  .genux-tabs-popup
+  .ant-tabs-dropdown-menu
+  .ant-tabs-dropdown-menu-item.ant-tabs-dropdown-menu-item-selected {
+  background: var(--focus-bg, var(--surface));
+}
+body .genux-tabs-popup .ant-tabs-dropdown-menu .ant-tabs-dropdown-menu-item-selected::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--focus-marker);
+  background: var(--focus-color);
+}
+body .genux-tabs-popup .ant-tabs-dropdown-menu .ant-tabs-dropdown-menu-item-disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled, 0.5);
+}
+body .genux-tabs-popup .ant-tabs-dropdown-menu .ant-tabs-dropdown-menu-item-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--genux-compact-height);
+  min-height: var(--genux-compact-height);
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius);
+  color: var(--muted);
+  font: inherit;
+  transition-property: background-color, color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+body .genux-tabs-popup .ant-tabs-dropdown-menu .ant-tabs-dropdown-menu-item-remove:hover {
+  color: var(--ink);
+}
+.genux-tabs-popup-motion-enter,
+.genux-tabs-popup-motion-appear {
+  animation: genux-tabs-popup-open var(--motion-duration-standard) var(--motion-easing) both;
+}
+.genux-tabs-popup-motion-leave {
+  animation: genux-tabs-popup-close var(--motion-duration-standard) var(--motion-easing) both;
+}
+@keyframes genux-tabs-popup-open {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes genux-tabs-popup-close {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@media (any-pointer: coarse) {
+  .genux-tabs.ant-tabs {
+    --tabs-row: max(var(--genux-component-height), var(--target-min));
+    --tabs-close: var(--target-min);
+  }
+  body .genux-tabs-popup .ant-tabs-dropdown-menu .ant-tabs-dropdown-menu-item-remove {
+    width: max(var(--genux-compact-height), var(--target-min));
+    min-height: max(var(--genux-compact-height), var(--target-min));
+  }
+}
+@media (forced-colors: active) {
+  .genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab.ant-tabs-tab-active {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  :root[data-input-modality='keyboard']
+    .genux-tabs.genux-tabs.genux-tabs.ant-tabs.ant-tabs
+    :is(.ant-tabs-tab-btn, .ant-tabs-content):focus-visible {
+    outline: var(--focus-forced-outline-width) solid CanvasText;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-tabs.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-list,
+  .genux-tabs.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-wrap::before,
+  .genux-tabs.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-nav-wrap::after,
+  .genux-tabs.genux-tabs.genux-tabs.ant-tabs.ant-tabs > .ant-tabs-nav .ant-tabs-tab.ant-tabs-tab,
+  .genux-tabs.genux-tabs.genux-tabs.ant-tabs.ant-tabs
+    > .ant-tabs-nav
+    :is(.ant-tabs-tab-btn, .ant-tabs-tab-remove, .ant-tabs-nav-add, .ant-tabs-nav-more),
+  body .genux-tabs-popup .ant-tabs-dropdown-menu .ant-tabs-dropdown-menu-item,
+  body .genux-tabs-popup .ant-tabs-dropdown-menu .ant-tabs-dropdown-menu-item-remove {
+    transition-duration: 0ms;
+  }
+  .genux-tabs-popup-motion-enter,
+  .genux-tabs-popup-motion-appear,
+  .genux-tabs-popup-motion-leave {
+    animation: none;
+  }
+}
+
+/* Example composition. */
+.genux-tabs-demo,
+.genux-tabs-demo-section,
+.genux-tabs-demo-section > header,
+.genux-tabs-demo-panel,
+.genux-tabs-demo-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.genux-tabs-demo {
+  gap: var(--space-section);
+}
+.genux-tabs-demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-tabs-demo-links a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-tabs-demo-section {
+  gap: var(--space-xl);
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-tabs-demo-section > header {
+  gap: var(--space-xs);
+}
+.genux-tabs-demo-panel {
+  gap: var(--space-md);
+}
+.genux-tabs-demo-field {
+  gap: var(--space-xs);
+}
+.genux-tabs-demo :is(h3, h4, p, dl, dd, ul) {
+  margin: 0;
+}
+.genux-tabs-demo-section h3 {
+  font-size: var(--text-section);
+}
+.genux-tabs-demo-panel h4 {
+  font-size: var(--text-large);
+}
+.genux-tabs-demo-section > header > p:last-child,
+.genux-tabs-demo-note,
+.genux-tabs-demo-facts dt {
+  color: var(--muted);
+}
+.genux-tabs-demo-section > header > p:last-child {
+  max-width: 720px;
+}
+.genux-tabs-demo-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: var(--space-md);
+}
+.genux-tabs-demo-facts dd {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.genux-tabs-demo-files {
+  display: grid;
+  gap: var(--space-sm);
+  padding: 0;
+  list-style: none;
+}
+.genux-tabs-demo-files li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.genux-tabs-demo-files svg {
+  flex: none;
+  color: var(--muted);
+}
+.genux-tabs-demo-choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  min-height: var(--target-min);
+}

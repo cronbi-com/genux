@@ -1,0 +1,114 @@
+/* GenUXThink: native Ant Design X Think; the title row holds one GenUX text button. */
+.genux-think {
+  --button-padding-inline: var(--space-sm);
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+}
+.genux-think.genux-think .ant-think-status-wrapper {
+  max-width: 100%;
+  gap: 0;
+  color: var(--muted);
+  font-size: var(--text);
+  line-height: var(--line-height);
+}
+.genux-think.genux-think .ant-think-status-icon {
+  flex: none;
+  font-size: inherit;
+}
+.genux-think.genux-think .ant-think-status-text {
+  min-width: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+/* The button brings its own arrow, so the native one steps aside. */
+.genux-think.genux-think .ant-think-status-down-icon {
+  display: none;
+}
+.genux-think .ant-think-status-text .genux-button .genux-icon {
+  rotate: 0deg;
+  transition-property: rotate;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.genux-think .ant-think-status-text .genux-button[aria-expanded='true'] .genux-icon {
+  rotate: 90deg;
+}
+.genux-think.genux-think .ant-think-content {
+  width: auto;
+  margin-block-start: var(--space-xs);
+  /* The line starts under the middle of the 20 px state icon. */
+  margin-inline-start: 9px;
+  padding-inline-start: calc(var(--space-md) + 1px);
+  color: var(--muted);
+  border-inline-start: 2px solid var(--line);
+}
+.genux-think-steps {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: var(--prose-measure);
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.genux-think-steps > :is(p, ul, ol) {
+  margin: 0;
+}
+.genux-think.genux-think .ant-motion-collapse {
+  transition-property: height, opacity !important;
+  transition-duration: var(--motion-duration-standard) !important;
+  transition-timing-function: var(--motion-easing) !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-think .ant-think-status-text .genux-button .genux-icon {
+    transition-duration: 0ms;
+  }
+  .genux-think.genux-think .ant-motion-collapse {
+    transition-duration: 0ms !important;
+  }
+}
+
+/* think page examples. */
+.genux-think-demo {
+  display: grid;
+  gap: var(--space-section);
+  min-width: 0;
+}
+.genux-think-demo-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-think-demo-navigation a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-think-demo-section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xl);
+  min-width: 0;
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-think-demo-section > header {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: var(--reading-width);
+}
+.genux-think-demo :is(h3, p, ul, dl, dd) {
+  margin: 0;
+}
+.genux-think-demo h3 {
+  font-size: var(--text-section);
+}
+.genux-think-demo-section > header > p:last-child,
+.genux-think-demo-muted {
+  color: var(--muted);
+}
+.genux-think-demo-stage {
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+  min-width: 0;
+}

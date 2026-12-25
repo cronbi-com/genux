@@ -1,0 +1,102 @@
+/* GenUXWelcome: native Ant Design X Welcome with the GenUX type, ink and surface roles. */
+.genux-welcome.genux-welcome {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-md);
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  font-family: inherit;
+}
+.genux-welcome.genux-welcome.ant-welcome-filled {
+  padding: var(--space-lg);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.genux-welcome.genux-welcome .ant-welcome-icon {
+  flex: none;
+  align-items: center;
+  height: auto;
+  min-height: calc(var(--text-section) * var(--line-height));
+  color: var(--accent);
+}
+.genux-welcome .ant-welcome-icon > .genux-icon {
+  width: 2rem;
+  height: 2rem;
+}
+.genux-welcome.genux-welcome .ant-welcome-content-wrapper {
+  flex: 1 1 14rem;
+  gap: var(--space-xs);
+}
+.genux-welcome.genux-welcome .ant-welcome-title-wrapper {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-xs) var(--space-md);
+}
+.genux-welcome.genux-welcome .ant-welcome-title-wrapper > .ant-welcome-title {
+  flex: 1 1 14rem;
+}
+.genux-welcome.genux-welcome .ant-welcome-title.ant-welcome-title {
+  min-width: 0;
+  margin: 0;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--text-section);
+  font-weight: var(--font-weight-label, 550);
+  line-height: var(--line-height);
+  overflow-wrap: break-word;
+}
+.genux-welcome.genux-welcome .ant-welcome-description {
+  max-width: var(--prose-measure);
+  color: var(--muted);
+  font-size: var(--text);
+  line-height: var(--line-height);
+}
+.genux-welcome.genux-welcome .ant-welcome-extra {
+  margin-inline-start: 0;
+}
+
+/* welcome page examples. */
+.genux-welcome-demo {
+  display: grid;
+  gap: var(--space-section);
+  min-width: 0;
+}
+.genux-welcome-demo-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-welcome-demo-navigation a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-welcome-demo-section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xl);
+  min-width: 0;
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-welcome-demo-section > header {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: var(--reading-width);
+}
+.genux-welcome-demo :is(h3, p, ul, dl, dd) {
+  margin: 0;
+}
+.genux-welcome-demo h3 {
+  font-size: var(--text-section);
+}
+.genux-welcome-demo-section > header > p:last-child,
+.genux-welcome-demo-muted {
+  color: var(--muted);
+}
+.genux-welcome-demo-stage {
+  display: grid;
+  align-content: start;
+  gap: var(--space-lg);
+  min-width: 0;
+}

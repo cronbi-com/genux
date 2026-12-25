@@ -41,4 +41,17 @@
 @import '../../../docs/src/styles/genux-upload.css';
 @import '../../../docs/src/styles/genux-badge.css';
 @import '../../../docs/src/styles/genux-fab.css';
+@import '../../../docs/src/styles/genux-layout.css';
+@import '../../../docs/src/styles/genux-grid.css';
+@import '../../../docs/src/styles/genux-flex.css';
+@import '../../../docs/src/styles/genux-space.css';
+@import '../../../docs/src/styles/genux-menu.css';
+@import '../../../docs/src/styles/genux-tabs.css';
+@import '../../../docs/src/styles/genux-affix.css';
+@import '../../../docs/src/styles/genux-anchor.css';
+@import '../../../docs/src/styles/genux-x-provider.css';
+@import '../../../docs/src/styles/genux-welcome.css';
+@import '../../../docs/src/styles/genux-prompts.css';
+@import '../../../docs/src/styles/genux-think.css';
+@import '../../../docs/src/styles/genux-graph.css';
 @import '../../../docs/src/styles/adaptive-components.scss';

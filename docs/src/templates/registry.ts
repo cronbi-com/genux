@@ -63,6 +63,26 @@ import Chart, * as ChartPage from './components/Chart';
 import Listy, * as ListyPage from './components/Listy';
 import Badge, * as BadgePage from './components/Badge';
 import Fab, * as FabPage from './components/Fab';
+import Layout, * as LayoutPage from './components/Layout';
+import Grid, * as GridPage from './components/Grid';
+import Flex, * as FlexPage from './components/Flex';
+import Space, * as SpacePage from './components/Space';
+import Menu, * as MenuPage from './components/Menu';
+import Tabs, * as TabsPage from './components/Tabs';
+import Affix, * as AffixPage from './components/Affix';
+import Anchor, * as AnchorPage from './components/Anchor';
+import XProvider, * as XProviderPage from './components/XProvider';
+import Welcome, * as WelcomePage from './components/Welcome';
+import Prompts, * as PromptsPage from './components/Prompts';
+import Think, * as ThinkPage from './components/Think';
+import FlowGraph, * as FlowGraphPage from './components/FlowGraph';
+import FlowDirectionGraph, * as FlowDirectionGraphPage from './components/FlowDirectionGraph';
+import OrganizationChart, * as OrganizationChartPage from './components/OrganizationChart';
+import IndentedTree, * as IndentedTreePage from './components/IndentedTree';
+import MindMap, * as MindMapPage from './components/MindMap';
+import NetworkGraph, * as NetworkGraphPage from './components/NetworkGraph';
+import Dendrogram, * as DendrogramPage from './components/Dendrogram';
+import Fishbone, * as FishbonePage from './components/Fishbone';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -446,6 +466,126 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: FabPage.title,
     description: FabPage.description,
     sourcePath: 'docs/src/templates/components/Fab.tsx',
+  },
+  layout: {
+    Template: Layout,
+    title: LayoutPage.title,
+    description: LayoutPage.description,
+    sourcePath: 'docs/src/templates/components/Layout.tsx',
+  },
+  grid: {
+    Template: Grid,
+    title: GridPage.title,
+    description: GridPage.description,
+    sourcePath: 'docs/src/templates/components/Grid.tsx',
+  },
+  flex: {
+    Template: Flex,
+    title: FlexPage.title,
+    description: FlexPage.description,
+    sourcePath: 'docs/src/templates/components/Flex.tsx',
+  },
+  space: {
+    Template: Space,
+    title: SpacePage.title,
+    description: SpacePage.description,
+    sourcePath: 'docs/src/templates/components/Space.tsx',
+  },
+  menu: {
+    Template: Menu,
+    title: MenuPage.title,
+    description: MenuPage.description,
+    sourcePath: 'docs/src/templates/components/Menu.tsx',
+  },
+  tabs: {
+    Template: Tabs,
+    title: TabsPage.title,
+    description: TabsPage.description,
+    sourcePath: 'docs/src/templates/components/Tabs.tsx',
+  },
+  affix: {
+    Template: Affix,
+    title: AffixPage.title,
+    description: AffixPage.description,
+    sourcePath: 'docs/src/templates/components/Affix.tsx',
+  },
+  anchor: {
+    Template: Anchor,
+    title: AnchorPage.title,
+    description: AnchorPage.description,
+    sourcePath: 'docs/src/templates/components/Anchor.tsx',
+  },
+  'x-provider': {
+    Template: XProvider,
+    title: XProviderPage.title,
+    description: XProviderPage.description,
+    sourcePath: 'docs/src/templates/components/XProvider.tsx',
+  },
+  welcome: {
+    Template: Welcome,
+    title: WelcomePage.title,
+    description: WelcomePage.description,
+    sourcePath: 'docs/src/templates/components/Welcome.tsx',
+  },
+  prompts: {
+    Template: Prompts,
+    title: PromptsPage.title,
+    description: PromptsPage.description,
+    sourcePath: 'docs/src/templates/components/Prompts.tsx',
+  },
+  think: {
+    Template: Think,
+    title: ThinkPage.title,
+    description: ThinkPage.description,
+    sourcePath: 'docs/src/templates/components/Think.tsx',
+  },
+  'flow-graph': {
+    Template: FlowGraph,
+    title: FlowGraphPage.title,
+    description: FlowGraphPage.description,
+    sourcePath: 'docs/src/templates/components/FlowGraph.tsx',
+  },
+  'flow-direction-graph': {
+    Template: FlowDirectionGraph,
+    title: FlowDirectionGraphPage.title,
+    description: FlowDirectionGraphPage.description,
+    sourcePath: 'docs/src/templates/components/FlowDirectionGraph.tsx',
+  },
+  'organization-chart': {
+    Template: OrganizationChart,
+    title: OrganizationChartPage.title,
+    description: OrganizationChartPage.description,
+    sourcePath: 'docs/src/templates/components/OrganizationChart.tsx',
+  },
+  'indented-tree': {
+    Template: IndentedTree,
+    title: IndentedTreePage.title,
+    description: IndentedTreePage.description,
+    sourcePath: 'docs/src/templates/components/IndentedTree.tsx',
+  },
+  'mind-map': {
+    Template: MindMap,
+    title: MindMapPage.title,
+    description: MindMapPage.description,
+    sourcePath: 'docs/src/templates/components/MindMap.tsx',
+  },
+  'network-graph': {
+    Template: NetworkGraph,
+    title: NetworkGraphPage.title,
+    description: NetworkGraphPage.description,
+    sourcePath: 'docs/src/templates/components/NetworkGraph.tsx',
+  },
+  dendrogram: {
+    Template: Dendrogram,
+    title: DendrogramPage.title,
+    description: DendrogramPage.description,
+    sourcePath: 'docs/src/templates/components/Dendrogram.tsx',
+  },
+  fishbone: {
+    Template: Fishbone,
+    title: FishbonePage.title,
+    description: FishbonePage.description,
+    sourcePath: 'docs/src/templates/components/Fishbone.tsx',
   },
 };
 

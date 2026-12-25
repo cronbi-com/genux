@@ -1,0 +1,98 @@
+/* GenUXFlex: native Flex owns direction, wrap and alignment; the inline gap reads --space-*. */
+.genux-flex {
+  min-width: 0;
+  max-width: 100%;
+}
+.genux-flex:is(ul, ol) {
+  list-style: none;
+}
+/* The gap is the only space between items; page prose margins do not add to it. */
+.genux-flex:is(ul, ol, dl) > * {
+  margin: 0;
+}
+/* A flex form control group keeps no browser frame of its own. */
+.genux-flex:is(fieldset) {
+  border: 0;
+}
+
+/* Flex page examples. */
+.genux-flex-demo {
+  display: grid;
+  gap: var(--space-section);
+  min-width: 0;
+}
+.genux-flex-demo-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-flex-demo-navigation a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-flex-demo-section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xl);
+  min-width: 0;
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-flex-demo-section > header {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: var(--reading-width);
+}
+.genux-flex-demo :is(h3, p) {
+  margin: 0;
+}
+.genux-flex-demo h3 {
+  font-size: var(--text-section);
+}
+.genux-flex-demo-section > header > p:last-child,
+.genux-flex-demo-muted {
+  color: var(--muted);
+}
+.genux-flex-demo :is(.genux-flex-demo-name, .genux-flex-demo-muted) {
+  overflow-wrap: anywhere;
+}
+.genux-flex-demo .genux-flex-demo-name {
+  font-size: var(--text-large);
+}
+/* The track shows the container, so direction, gap and alignment stay visible. */
+.genux-flex-demo .genux-flex-demo-track {
+  min-block-size: 14rem;
+  padding: var(--space-md);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.genux-flex-demo-stage {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  /* Cards grow with a wide screen and still leave free room for the alignment choice. */
+  flex: 0 1 max(15rem, 26%);
+  min-width: 0;
+  padding: var(--space-md);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+/* A stacked track measures its line downwards, so the card width no longer applies. */
+.genux-flex-demo .genux-flex-demo-track[data-orientation='vertical'] > li {
+  flex-basis: auto;
+}
+.genux-flex-demo-list > li {
+  padding-block: var(--space-sm);
+}
+.genux-flex-demo-list > li + li {
+  border-block-start: 1px solid var(--line);
+}
+.genux-flex-demo-card {
+  flex: 1 1 220px;
+  min-width: 0;
+  padding: var(--space-md);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}

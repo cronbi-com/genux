@@ -82,9 +82,49 @@ import { translations as themeBuilderStates } from '../../theme-builder/states';
 import previewWorkbench from './preview-workbench.json';
 import docsReference from './docs-reference.json';
 import adaptive from './adaptive.json';
+import layoutDocs from './layout.json';
+import gridDocs from './grid.json';
+import flexDocs from './flex.json';
+import spaceDocs from './space.json';
+import menuDocs from './menu.json';
+import tabsDocs from './tabs.json';
+import affixDocs from './affix.json';
+import anchorDocs from './anchor.json';
+import xProviderDocs from './x-provider.json';
+import welcomeDocs from './welcome.json';
+import promptsDocs from './prompts.json';
+import thinkDocs from './think.json';
+import flowGraphDocs from './flow-graph.json';
+import flowDirectionGraphDocs from './flow-direction-graph.json';
+import organizationChartDocs from './organization-chart.json';
+import indentedTreeDocs from './indented-tree.json';
+import mindMapDocs from './mind-map.json';
+import networkGraphDocs from './network-graph.json';
+import dendrogramDocs from './dendrogram.json';
+import fishboneDocs from './fishbone.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
+  ...layoutDocs,
+  ...gridDocs,
+  ...flexDocs,
+  ...spaceDocs,
+  ...menuDocs,
+  ...tabsDocs,
+  ...affixDocs,
+  ...anchorDocs,
+  ...xProviderDocs,
+  ...welcomeDocs,
+  ...promptsDocs,
+  ...thinkDocs,
+  ...flowGraphDocs,
+  ...flowDirectionGraphDocs,
+  ...organizationChartDocs,
+  ...indentedTreeDocs,
+  ...mindMapDocs,
+  ...networkGraphDocs,
+  ...dendrogramDocs,
+  ...fishboneDocs,
   ...exampleOptions,
   ...fabDocs,
   ...fabApi,

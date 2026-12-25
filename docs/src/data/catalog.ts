@@ -25,6 +25,26 @@ import { uxPatternComponents } from './catalog-ux-patterns';
 import { listyComponents } from './catalog-listy';
 import { badgeComponents } from './catalog-badge';
 import { fabComponents } from './catalog-fab';
+import { layoutComponents } from './catalog-layout';
+import { gridComponents } from './catalog-grid';
+import { flexComponents } from './catalog-flex';
+import { spaceComponents } from './catalog-space';
+import { menuComponents } from './catalog-menu';
+import { tabsComponents } from './catalog-tabs';
+import { affixComponents } from './catalog-affix';
+import { anchorComponents } from './catalog-anchor';
+import { xProviderComponents } from './catalog-x-provider';
+import { welcomeComponents } from './catalog-welcome';
+import { promptsComponents } from './catalog-prompts';
+import { thinkComponents } from './catalog-think';
+import { flowGraphComponents } from './catalog-flow-graph';
+import { flowDirectionGraphComponents } from './catalog-flow-direction-graph';
+import { organizationChartComponents } from './catalog-organization-chart';
+import { indentedTreeComponents } from './catalog-indented-tree';
+import { mindMapComponents } from './catalog-mind-map';
+import { networkGraphComponents } from './catalog-network-graph';
+import { dendrogramComponents } from './catalog-dendrogram';
+import { fishboneComponents } from './catalog-fishbone';
 
 export type ComponentDoc = {
   slug: string;
@@ -3726,4 +3746,24 @@ export default function PeerCards() {
   ...listyComponents,
   ...badgeComponents,
   ...fabComponents,
+  ...layoutComponents,
+  ...gridComponents,
+  ...flexComponents,
+  ...spaceComponents,
+  ...menuComponents,
+  ...tabsComponents,
+  ...affixComponents,
+  ...anchorComponents,
+  ...xProviderComponents,
+  ...welcomeComponents,
+  ...promptsComponents,
+  ...thinkComponents,
+  ...flowGraphComponents,
+  ...flowDirectionGraphComponents,
+  ...organizationChartComponents,
+  ...indentedTreeComponents,
+  ...mindMapComponents,
+  ...networkGraphComponents,
+  ...dendrogramComponents,
+  ...fishboneComponents,
 ];

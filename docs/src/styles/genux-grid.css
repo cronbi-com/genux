@@ -1,0 +1,109 @@
+/* GenUXRow and GenUXCol: native Row and Col own the 24 columns, breakpoints and the gutter. */
+.genux-grid {
+  min-width: 0;
+}
+/* A long word or a wide child may not push its column past the measured width. */
+.genux-grid-col {
+  min-width: 0;
+}
+
+/* Grid page examples. */
+.genux-grid-demo {
+  display: grid;
+  gap: var(--space-section);
+  min-width: 0;
+}
+.genux-grid-demo-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-xl);
+}
+.genux-grid-demo-navigation a {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min);
+}
+.genux-grid-demo-section {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xl);
+  min-width: 0;
+  scroll-margin-block-start: var(--space-lg);
+}
+.genux-grid-demo-section > header {
+  display: grid;
+  gap: var(--space-xs);
+  max-width: var(--reading-width);
+}
+.genux-grid-demo :is(h3, h4, p, ul, dl, dd) {
+  margin: 0;
+}
+.genux-grid-demo h3 {
+  font-size: var(--text-section);
+}
+.genux-grid-demo h4 {
+  font-size: var(--text-large);
+}
+.genux-grid-demo-section > header > p:last-child,
+.genux-grid-demo-muted {
+  color: var(--muted);
+}
+.genux-grid-demo-panel {
+  display: grid;
+  align-content: start;
+  gap: var(--space-md);
+  min-width: 0;
+  height: 100%;
+  padding: var(--space-md);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow-wrap: anywhere;
+}
+.genux-grid-demo-quiet {
+  background: var(--surface);
+  border-color: transparent;
+}
+.genux-grid-demo .genux-grid-demo-lines {
+  padding: 0;
+  list-style: none;
+}
+.genux-grid-demo .genux-grid-demo-lines > li {
+  margin: 0;
+  padding-block: var(--space-sm);
+  border-block-start: 1px solid var(--line);
+}
+.genux-grid-demo .genux-grid-demo-lines > li:last-child {
+  padding-block-end: 0;
+}
+.genux-grid-demo-number,
+.genux-grid-demo-facts dd {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.genux-grid-demo-facts,
+.genux-grid-demo-figure {
+  gap: var(--space-xs);
+}
+.genux-grid-demo-facts {
+  display: grid;
+}
+.genux-grid-demo-facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-md);
+}
+.genux-grid-demo-facts > div:last-child {
+  padding-block-start: var(--space-xs);
+  border-block-start: 1px solid var(--control-boundary);
+}
+.genux-grid-demo-facts dt {
+  color: var(--muted);
+}
+.genux-grid-demo-facts dd {
+  color: var(--ink);
+}
+.genux-grid-demo-value {
+  font-size: var(--text-section);
+}

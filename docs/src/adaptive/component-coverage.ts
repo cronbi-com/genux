@@ -445,6 +445,95 @@ const docSlugCoverage = {
       composite: 'menu',
     }),
   ),
+  layout: docOnly(
+    contract('content', 'stack-to-row', 'docs/src/react/GenUXLayout.tsx', {
+      activation: 'delegated',
+      composite: 'disclosure',
+    }),
+  ),
+  grid: docOnly(contract('content', 'fluid-fill', 'docs/src/react/GenUXGrid.tsx')),
+  flex: docOnly(contract('content', 'wrap-flow', 'docs/src/react/GenUXFlex.tsx')),
+  space: docOnly(
+    contract('content', 'wrap-flow', 'docs/src/react/GenUXSpace.tsx', { activation: 'delegated' }),
+  ),
+  menu: docOnly(
+    contract('navigation', 'fluid-fill', 'docs/src/react/GenUXMenu.tsx', {
+      activation: 'semantic-click',
+      composite: 'menu',
+    }),
+  ),
+  tabs: docOnly(
+    contract('navigation', 'scroll-region', 'docs/src/react/GenUXTabs.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
+  affix: docOnly(
+    contract('navigation', 'inline-intrinsic', 'docs/src/react/GenUXAffix.tsx', {
+      activation: 'delegated',
+    }),
+  ),
+  anchor: docOnly(
+    contract('navigation', 'fluid-fill', 'docs/src/react/GenUXAnchor.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
+  'x-provider': docOnly(
+    contract('ai', 'fluid-fill', 'docs/src/react/GenUXXProvider.tsx', { activation: 'delegated' }),
+  ),
+  welcome: docOnly(
+    contract('ai', 'stack-to-row', 'docs/src/react/GenUXWelcome.tsx', { activation: 'delegated' }),
+  ),
+  prompts: docOnly(
+    contract('ai', 'wrap-flow', 'docs/src/react/GenUXPrompts.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
+  think: docOnly(
+    contract('ai', 'disclosure', 'docs/src/react/GenUXThink.tsx', {
+      activation: 'semantic-click',
+      composite: 'disclosure',
+    }),
+  ),
+  'flow-graph': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXFlowGraph.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
+  'flow-direction-graph': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXFlowDirectionGraph.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
+  'organization-chart': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXOrganizationChart.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
+  'indented-tree': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXIndentedTree.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
+  'mind-map': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXMindMap.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
+  'network-graph': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXNetworkGraph.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
+  dendrogram: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXDendrogram.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
+  fishbone: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXFishbone.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

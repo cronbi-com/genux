@@ -288,6 +288,13 @@ function adaptiveOwnership() {
         // A generated runtime chunk has no module or facade of its own and serves every owner.
         if (Object.keys(output.modules).length === 0 && output.facadeModuleId == null)
           add(output.fileName, BUNDLER_RUNTIME, []);
+        // An entry whose modules all moved to shared chunks only re-exports them; its facade is the source.
+        else if (Object.keys(output.modules).length === 0)
+          add(
+            output.fileName,
+            sourceOf.get(output.facadeModuleId),
+            ownersOf(output.facadeModuleId),
+          );
         for (const [id, module] of Object.entries(output.modules)) {
           // Only the exact output-only Rolldown runtime is ownerless glue; other unknown ids still fail.
           if (id === ROLLDOWN_RUNTIME) add(output.fileName, BUNDLER_RUNTIME, []);

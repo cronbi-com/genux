@@ -169,6 +169,21 @@ export {
 } from '../../../docs/src/fab/options';
 export { layoutFab, placeFabTrigger } from '../../../docs/src/fab/geometry';
 
+export * from '../../../docs/src/react/GenUXLayout';
+export * from '../../../docs/src/react/GenUXGrid';
+export * from '../../../docs/src/react/GenUXFlex';
+export { default as GenUXFlex } from '../../../docs/src/react/GenUXFlex';
+export * from '../../../docs/src/react/GenUXSpace';
+export { default as GenUXSpace } from '../../../docs/src/react/GenUXSpace';
+export * from '../../../docs/src/react/GenUXMenu';
+export { default as GenUXMenu } from '../../../docs/src/react/GenUXMenu';
+export * from '../../../docs/src/react/GenUXTabs';
+export { default as GenUXTabs } from '../../../docs/src/react/GenUXTabs';
+export * from '../../../docs/src/react/GenUXAffix';
+export { default as GenUXAffix } from '../../../docs/src/react/GenUXAffix';
+export * from '../../../docs/src/react/GenUXAnchor';
+export { default as GenUXAnchor } from '../../../docs/src/react/GenUXAnchor';
+
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';
 

@@ -75,6 +75,7 @@
     "esbuild": "$esbuild"
   },
   "dependencies": {
+    "@ant-design/graphs": "2.1.1",
     "@ant-design/x": "2.9.0",
     "@ant-design/x-card": "2.9.0",
     "@ant-design/x-sdk": "2.9.0"
