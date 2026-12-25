@@ -52,6 +52,7 @@ import { transferComponent } from './catalog-transfer';
 import { mentionsComponent } from './catalog-mentions';
 import { rateComponent } from './catalog-rate';
 import { colorPickerComponent } from './catalog-color-picker';
+import { watermarkComponent } from './catalog-watermark';
 
 export type ComponentDoc = {
   slug: string;
@@ -3780,4 +3781,5 @@ export default function PeerCards() {
   mentionsComponent,
   rateComponent,
   colorPickerComponent,
+  watermarkComponent,
 ];

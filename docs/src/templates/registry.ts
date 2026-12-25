@@ -90,6 +90,7 @@ import Transfer, * as TransferPage from './components/Transfer';
 import Mentions, * as MentionsPage from './components/Mentions';
 import Rate, * as RatePage from './components/Rate';
 import ColorPicker, * as ColorPickerPage from './components/ColorPicker';
+import Watermark, * as WatermarkPage from './components/Watermark';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -635,6 +636,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: ColorPickerPage.title,
     description: ColorPickerPage.description,
     sourcePath: 'docs/src/templates/components/ColorPicker.tsx',
+  },
+  watermark: {
+    Template: Watermark,
+    title: WatermarkPage.title,
+    description: WatermarkPage.description,
+    sourcePath: 'docs/src/templates/components/Watermark.tsx',
   },
 };
 

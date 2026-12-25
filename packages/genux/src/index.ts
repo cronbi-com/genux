@@ -198,6 +198,8 @@ export * from '../../../docs/src/react/GenUXRate';
 export { default as GenUXRate } from '../../../docs/src/react/GenUXRate';
 export * from '../../../docs/src/react/GenUXColorPicker';
 export { default as GenUXColorPicker } from '../../../docs/src/react/GenUXColorPicker';
+export * from '../../../docs/src/react/GenUXWatermark';
+export { default as GenUXWatermark } from '../../../docs/src/react/GenUXWatermark';
 
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';

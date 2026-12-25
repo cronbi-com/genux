@@ -551,6 +551,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-fishbone.ts'],
   },
+  watermark: {
+    adapters: ['GenUXWatermark.tsx'],
+    styles: ['genux-watermark.css'],
+    tests: ['tree-field-additions'],
+    catalogFiles: ['catalog-watermark.ts'],
+  },
   'color-picker': {
     adapters: ['GenUXColorPicker.tsx'],
     styles: ['genux-color-picker.css'],

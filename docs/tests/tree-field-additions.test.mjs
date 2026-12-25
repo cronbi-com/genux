@@ -240,7 +240,11 @@ test('Rate keeps the score and its meaning in text and clamps a value outside th
 
   const status = index =>
     text(h.document.getElementById(groups[index].getAttribute('aria-describedby')));
-  assert.match(status(0), /Not rated yet/, 'an empty score says so instead of showing 0 stars only');
+  assert.match(
+    status(0),
+    /Not rated yet/,
+    'an empty score says so instead of showing 0 stars only',
+  );
   // A score beyond the scale is clamped, never rendered as an impossible value.
   assert.equal(status(1), '5 of 5 · Excellent');
 
@@ -279,4 +283,24 @@ test('ColorPicker commits only a complete hex value and announces a preset by it
   // An unnamed colour falls back to the value itself rather than an empty announcement.
   await h.type(hex, '#123456');
   assert.equal(text(status), 'Chosen colour: #123456');
+});
+
+test('Watermark states its status in text and paints nothing when no line is supplied', async t => {
+  const h = await mount(
+    t,
+    `import GenUXWatermark from '../src/react/GenUXWatermark';
+    export default function Demo(){return <GenUXProvider appearance="docs">
+      <GenUXWatermark lines={['Draft','  ']} note="This record is a draft."><p>Marked body</p></GenUXWatermark>
+      <GenUXWatermark lines={[]} note="This record is published."><p>Plain body</p></GenUXWatermark>
+    </GenUXProvider>}`,
+  );
+  const areas = [...h.document.querySelectorAll('.genux-watermark')];
+  assert.equal(areas.length, 2);
+  const note = area => text(h.document.getElementById(area.getAttribute('aria-describedby')));
+  assert.equal(note(areas[0]), 'This record is a draft.', 'the status exists as a sentence');
+  // Without a line the component says so rather than linking an empty note.
+  assert.equal(note(areas[1]), 'This area carries no watermark.');
+  // The marked content is never replaced by the overlay.
+  const surface = areas[0].querySelector('.genux-watermark-surface');
+  assert.equal(text(surface.querySelector('p')), 'Marked body');
 });

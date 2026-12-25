@@ -534,6 +534,11 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  watermark: docOnly(
+    contract('feedback', 'fluid-fill', 'docs/src/react/GenUXWatermark.tsx', {
+      activation: 'none',
+    }),
+  ),
   'color-picker': docOnly(
     contract('field', 'stack-to-row', 'docs/src/react/GenUXColorPicker.tsx', {
       activation: 'native-control',
