@@ -629,6 +629,81 @@ const docSlugCoverage = {
       caret: 'owns-caret',
     }),
   ),
+  tooltip: docOnly(
+    contract('feedback', 'fluid-fill', 'docs/src/react/GenUXTooltip.tsx', {
+      activation: 'delegated',
+    }),
+  ),
+  popover: docOnly(
+    contract('feedback', 'fluid-fill', 'docs/src/react/GenUXPopover.tsx', {
+      activation: 'delegated',
+    }),
+  ),
+  spin: docOnly(
+    contract('feedback', 'fluid-fill', 'docs/src/react/GenUXSpin.tsx', { activation: 'none' }),
+  ),
+  skeleton: docOnly(
+    contract('feedback', 'fluid-fill', 'docs/src/react/GenUXSkeleton.tsx', { activation: 'none' }),
+  ),
+  progress: docOnly(
+    contract('feedback', 'fluid-fill', 'docs/src/react/GenUXProgress.tsx', { activation: 'none' }),
+  ),
+  result: docOnly(
+    contract('feedback', 'fluid-fill', 'docs/src/react/GenUXResult.tsx', { activation: 'none' }),
+  ),
+  app: docOnly(
+    contract('feedback', 'fluid-fill', 'docs/src/react/GenUXApp.tsx', { activation: 'delegated' }),
+  ),
+  tour: docOnly(
+    contract('feedback', 'fluid-fill', 'docs/src/react/GenUXTour.tsx', { activation: 'delegated' }),
+  ),
+  'border-beam': docOnly(
+    contract('feedback', 'fluid-fill', 'docs/src/react/GenUXBorderBeam.tsx', {
+      activation: 'none',
+    }),
+  ),
+  'file-card': docOnly(
+    contract('ai', 'fluid-fill', 'docs/src/react/GenUXFileCard.tsx', { activation: 'none' }),
+  ),
+  actions: docOnly(
+    contract('ai', 'fluid-fill', 'docs/src/react/GenUXActions.tsx', { activation: 'delegated' }),
+  ),
+  attachments: docOnly(
+    contract('ai', 'fluid-fill', 'docs/src/react/GenUXAttachments.tsx', {
+      activation: 'delegated',
+    }),
+  ),
+  'code-highlighter': docOnly(
+    contract('ai', 'fluid-fill', 'docs/src/react/GenUXCodeHighlighter.tsx', {
+      activation: 'delegated',
+    }),
+  ),
+  conversations: docOnly(
+    contract('ai', 'fluid-fill', 'docs/src/react/GenUXConversations.tsx', {
+      activation: 'delegated',
+    }),
+  ),
+  pie: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXPie.tsx', { activation: 'none' }),
+  ),
+  gauge: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXGauge.tsx', { activation: 'none' }),
+  ),
+  heatmap: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXHeatmap.tsx', { activation: 'none' }),
+  ),
+  radar: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXRadar.tsx', { activation: 'none' }),
+  ),
+  'radial-bar': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXRadialBar.tsx', { activation: 'none' }),
+  ),
+  rose: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXRose.tsx', { activation: 'none' }),
+  ),
+  liquid: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXLiquid.tsx', { activation: 'none' }),
+  ),
   rate: docOnly(
     contract('choice', 'wrap-flow', 'docs/src/react/GenUXRate.tsx', {
       activation: 'native-control',

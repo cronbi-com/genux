@@ -109,6 +109,27 @@ import TreeSelectDemo from '../../react/TreeSelectDemo';
 import DividerDemo from '../../react/DividerDemo';
 import TransferDemo from '../../react/TransferDemo';
 import MentionsDemo from '../../react/MentionsDemo';
+import TooltipDemo from '../../react/TooltipDemo';
+import PopoverDemo from '../../react/PopoverDemo';
+import SpinDemo from '../../react/SpinDemo';
+import SkeletonDemo from '../../react/SkeletonDemo';
+import ProgressDemo from '../../react/ProgressDemo';
+import ResultDemo from '../../react/ResultDemo';
+import AppDemo from '../../react/AppDemo';
+import TourDemo from '../../react/TourDemo';
+import BorderBeamDemo from '../../react/BorderBeamDemo';
+import FileCardDemo from '../../react/FileCardDemo';
+import ActionsDemo from '../../react/ActionsDemo';
+import AttachmentsDemo from '../../react/AttachmentsDemo';
+import CodeHighlighterDemo from '../../react/CodeHighlighterDemo';
+import ConversationsDemo from '../../react/ConversationsDemo';
+import PieDemo from '../../react/PieDemo';
+import GaugeDemo from '../../react/GaugeDemo';
+import HeatmapDemo from '../../react/HeatmapDemo';
+import RadarDemo from '../../react/RadarDemo';
+import RadialBarDemo from '../../react/RadialBarDemo';
+import RoseDemo from '../../react/RoseDemo';
+import LiquidDemo from '../../react/LiquidDemo';
 import RateDemo from '../../react/RateDemo';
 import ColorPickerDemo from '../../react/ColorPickerDemo';
 import WatermarkDemo from '../../react/WatermarkDemo';
@@ -203,6 +224,9 @@ import treeSelectStyles from '../../styles/genux-tree-select.css?url';
 import dividerStyles from '../../styles/genux-divider.css?url';
 import transferStyles from '../../styles/genux-transfer.css?url';
 import mentionsStyles from '../../styles/genux-mentions.css?url';
+import statusStyles from '../../styles/genux-status.css?url';
+import replyStyles from '../../styles/genux-reply.css?url';
+import polarStyles from '../../styles/genux-polar.css?url';
 import rateStyles from '../../styles/genux-rate.css?url';
 import colorPickerStyles from '../../styles/genux-color-picker.css?url';
 import watermarkStyles from '../../styles/genux-watermark.css?url';
@@ -308,6 +332,27 @@ const demos = {
   divider: DividerDemo,
   transfer: TransferDemo,
   mentions: MentionsDemo,
+  tooltip: TooltipDemo,
+  popover: PopoverDemo,
+  spin: SpinDemo,
+  skeleton: SkeletonDemo,
+  progress: ProgressDemo,
+  result: ResultDemo,
+  app: AppDemo,
+  tour: TourDemo,
+  'border-beam': BorderBeamDemo,
+  'file-card': FileCardDemo,
+  actions: ActionsDemo,
+  attachments: AttachmentsDemo,
+  'code-highlighter': CodeHighlighterDemo,
+  conversations: ConversationsDemo,
+  pie: PieDemo,
+  gauge: GaugeDemo,
+  heatmap: HeatmapDemo,
+  radar: RadarDemo,
+  'radial-bar': RadialBarDemo,
+  rose: RoseDemo,
+  liquid: LiquidDemo,
   rate: RateDemo,
   'color-picker': ColorPickerDemo,
   watermark: WatermarkDemo,
@@ -406,6 +451,9 @@ const stylesheetUrls: Record<string, string> = {
   'genux-divider.css': dividerStyles,
   'genux-transfer.css': transferStyles,
   'genux-mentions.css': mentionsStyles,
+  'genux-status.css': statusStyles,
+  'genux-reply.css': replyStyles,
+  'genux-polar.css': polarStyles,
   'genux-rate.css': rateStyles,
   'genux-color-picker.css': colorPickerStyles,
   'genux-watermark.css': watermarkStyles,
@@ -601,6 +649,29 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'divider' && <DividerDemo documentation client:load />}
             {component.slug === 'transfer' && <TransferDemo documentation client:load />}
             {component.slug === 'mentions' && <MentionsDemo documentation client:load />}
+            {component.slug === 'tooltip' && <TooltipDemo documentation client:load />}
+            {component.slug === 'popover' && <PopoverDemo documentation client:load />}
+            {component.slug === 'spin' && <SpinDemo documentation client:load />}
+            {component.slug === 'skeleton' && <SkeletonDemo documentation client:load />}
+            {component.slug === 'progress' && <ProgressDemo documentation client:load />}
+            {component.slug === 'result' && <ResultDemo documentation client:load />}
+            {component.slug === 'app' && <AppDemo documentation client:load />}
+            {component.slug === 'tour' && <TourDemo documentation client:load />}
+            {component.slug === 'border-beam' && <BorderBeamDemo documentation client:load />}
+            {component.slug === 'file-card' && <FileCardDemo documentation client:load />}
+            {component.slug === 'actions' && <ActionsDemo documentation client:load />}
+            {component.slug === 'attachments' && <AttachmentsDemo documentation client:load />}
+            {component.slug === 'code-highlighter' && (
+              <CodeHighlighterDemo documentation client:load />
+            )}
+            {component.slug === 'conversations' && <ConversationsDemo documentation client:load />}
+            {component.slug === 'pie' && <PieDemo documentation client:load />}
+            {component.slug === 'gauge' && <GaugeDemo documentation client:load />}
+            {component.slug === 'heatmap' && <HeatmapDemo documentation client:load />}
+            {component.slug === 'radar' && <RadarDemo documentation client:load />}
+            {component.slug === 'radial-bar' && <RadialBarDemo documentation client:load />}
+            {component.slug === 'rose' && <RoseDemo documentation client:load />}
+            {component.slug === 'liquid' && <LiquidDemo documentation client:load />}
             {component.slug === 'rate' && <RateDemo documentation client:load />}
             {component.slug === 'color-picker' && <ColorPickerDemo documentation client:load />}
             {component.slug === 'watermark' && <WatermarkDemo documentation client:load />}

@@ -107,6 +107,7 @@ import treeSelectDocs from './tree-select.json';
 import dividerDocs from './divider.json';
 import transferDocs from './transfer.json';
 import mentionsDocs from './mentions.json';
+import statusExamples from './status-examples.json';
 import rateDocs from './rate.json';
 import colorPickerDocs from './color-picker.json';
 import watermarkDocs from './watermark.json';
@@ -146,6 +147,7 @@ const messages: Readonly<Record<string, string>> = {
   ...dividerDocs,
   ...transferDocs,
   ...mentionsDocs,
+  ...statusExamples,
   ...rateDocs,
   ...colorPickerDocs,
   ...watermarkDocs,

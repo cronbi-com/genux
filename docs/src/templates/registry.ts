@@ -88,6 +88,27 @@ import TreeSelect, * as TreeSelectPage from './components/TreeSelect';
 import Divider, * as DividerPage from './components/Divider';
 import Transfer, * as TransferPage from './components/Transfer';
 import Mentions, * as MentionsPage from './components/Mentions';
+import Tooltip, * as TooltipPage from './components/Tooltip';
+import Popover, * as PopoverPage from './components/Popover';
+import Spin, * as SpinPage from './components/Spin';
+import Skeleton, * as SkeletonPage from './components/Skeleton';
+import Progress, * as ProgressPage from './components/Progress';
+import Result, * as ResultPage from './components/Result';
+import App, * as AppPage from './components/App';
+import Tour, * as TourPage from './components/Tour';
+import BorderBeam, * as BorderBeamPage from './components/BorderBeam';
+import FileCard, * as FileCardPage from './components/FileCard';
+import Actions, * as ActionsPage from './components/Actions';
+import Attachments, * as AttachmentsPage from './components/Attachments';
+import CodeHighlighter, * as CodeHighlighterPage from './components/CodeHighlighter';
+import Conversations, * as ConversationsPage from './components/Conversations';
+import Pie, * as PiePage from './components/Pie';
+import Gauge, * as GaugePage from './components/Gauge';
+import Heatmap, * as HeatmapPage from './components/Heatmap';
+import Radar, * as RadarPage from './components/Radar';
+import RadialBar, * as RadialBarPage from './components/RadialBar';
+import Rose, * as RosePage from './components/Rose';
+import Liquid, * as LiquidPage from './components/Liquid';
 import Rate, * as RatePage from './components/Rate';
 import ColorPicker, * as ColorPickerPage from './components/ColorPicker';
 import Watermark, * as WatermarkPage from './components/Watermark';
@@ -638,6 +659,132 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: MentionsPage.title,
     description: MentionsPage.description,
     sourcePath: 'docs/src/templates/components/Mentions.tsx',
+  },
+  tooltip: {
+    Template: Tooltip,
+    title: TooltipPage.title,
+    description: TooltipPage.description,
+    sourcePath: 'docs/src/templates/components/Tooltip.tsx',
+  },
+  popover: {
+    Template: Popover,
+    title: PopoverPage.title,
+    description: PopoverPage.description,
+    sourcePath: 'docs/src/templates/components/Popover.tsx',
+  },
+  spin: {
+    Template: Spin,
+    title: SpinPage.title,
+    description: SpinPage.description,
+    sourcePath: 'docs/src/templates/components/Spin.tsx',
+  },
+  skeleton: {
+    Template: Skeleton,
+    title: SkeletonPage.title,
+    description: SkeletonPage.description,
+    sourcePath: 'docs/src/templates/components/Skeleton.tsx',
+  },
+  progress: {
+    Template: Progress,
+    title: ProgressPage.title,
+    description: ProgressPage.description,
+    sourcePath: 'docs/src/templates/components/Progress.tsx',
+  },
+  result: {
+    Template: Result,
+    title: ResultPage.title,
+    description: ResultPage.description,
+    sourcePath: 'docs/src/templates/components/Result.tsx',
+  },
+  app: {
+    Template: App,
+    title: AppPage.title,
+    description: AppPage.description,
+    sourcePath: 'docs/src/templates/components/App.tsx',
+  },
+  tour: {
+    Template: Tour,
+    title: TourPage.title,
+    description: TourPage.description,
+    sourcePath: 'docs/src/templates/components/Tour.tsx',
+  },
+  'border-beam': {
+    Template: BorderBeam,
+    title: BorderBeamPage.title,
+    description: BorderBeamPage.description,
+    sourcePath: 'docs/src/templates/components/BorderBeam.tsx',
+  },
+  'file-card': {
+    Template: FileCard,
+    title: FileCardPage.title,
+    description: FileCardPage.description,
+    sourcePath: 'docs/src/templates/components/FileCard.tsx',
+  },
+  actions: {
+    Template: Actions,
+    title: ActionsPage.title,
+    description: ActionsPage.description,
+    sourcePath: 'docs/src/templates/components/Actions.tsx',
+  },
+  attachments: {
+    Template: Attachments,
+    title: AttachmentsPage.title,
+    description: AttachmentsPage.description,
+    sourcePath: 'docs/src/templates/components/Attachments.tsx',
+  },
+  'code-highlighter': {
+    Template: CodeHighlighter,
+    title: CodeHighlighterPage.title,
+    description: CodeHighlighterPage.description,
+    sourcePath: 'docs/src/templates/components/CodeHighlighter.tsx',
+  },
+  conversations: {
+    Template: Conversations,
+    title: ConversationsPage.title,
+    description: ConversationsPage.description,
+    sourcePath: 'docs/src/templates/components/Conversations.tsx',
+  },
+  pie: {
+    Template: Pie,
+    title: PiePage.title,
+    description: PiePage.description,
+    sourcePath: 'docs/src/templates/components/Pie.tsx',
+  },
+  gauge: {
+    Template: Gauge,
+    title: GaugePage.title,
+    description: GaugePage.description,
+    sourcePath: 'docs/src/templates/components/Gauge.tsx',
+  },
+  heatmap: {
+    Template: Heatmap,
+    title: HeatmapPage.title,
+    description: HeatmapPage.description,
+    sourcePath: 'docs/src/templates/components/Heatmap.tsx',
+  },
+  radar: {
+    Template: Radar,
+    title: RadarPage.title,
+    description: RadarPage.description,
+    sourcePath: 'docs/src/templates/components/Radar.tsx',
+  },
+  'radial-bar': {
+    Template: RadialBar,
+    title: RadialBarPage.title,
+    description: RadialBarPage.description,
+    sourcePath: 'docs/src/templates/components/RadialBar.tsx',
+  },
+  rose: {
+    Template: Rose,
+    title: RosePage.title,
+    description: RosePage.description,
+    sourcePath: 'docs/src/templates/components/Rose.tsx',
+  },
+  liquid: {
+    Template: Liquid,
+    title: LiquidPage.title,
+    description: LiquidPage.description,
+    sourcePath: 'docs/src/templates/components/Liquid.tsx',
   },
   rate: {
     Template: Rate,

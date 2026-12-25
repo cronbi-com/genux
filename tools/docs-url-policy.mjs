@@ -1,5 +1,5 @@
 import { readFile, readdir } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { JSDOM } from 'jsdom';
 import policy from '../docs/src/data/url-policy.json' with { type: 'json' };
@@ -82,7 +82,8 @@ export async function validateUrlBuild(directory, { base = '/' } = {}) {
     if (!linked.has(path)) findings.push(`Orphaned canonical document: ${path}`);
   // Reconcile emitted HTML against discovery too: registering a page kind alone must not
   // silently publish a canonical document omitted from the registry and sitemap.
-  for (const file of await readdir(directory, { recursive: true })) {
+  for (const entry of await readdir(directory, { recursive: true })) {
+    const file = entry.split(sep).join('/');
     if (!file.endsWith('.html') || file.startsWith('preview/') || file === '404.html') continue;
     const path =
       file === 'index.html'

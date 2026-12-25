@@ -50,6 +50,27 @@ import { treeSelectComponent } from './catalog-tree-select';
 import { dividerComponent } from './catalog-divider';
 import { transferComponent } from './catalog-transfer';
 import { mentionsComponent } from './catalog-mentions';
+import { tooltipComponent } from './catalog-tooltip';
+import { popoverComponent } from './catalog-popover';
+import { spinComponent } from './catalog-spin';
+import { skeletonComponent } from './catalog-skeleton';
+import { progressComponent } from './catalog-progress';
+import { resultComponent } from './catalog-result';
+import { appComponent } from './catalog-app';
+import { tourComponent } from './catalog-tour';
+import { borderBeamComponent } from './catalog-border-beam';
+import { fileCardComponent } from './catalog-file-card';
+import { actionsComponent } from './catalog-actions';
+import { attachmentsComponent } from './catalog-attachments';
+import { codeHighlighterComponent } from './catalog-code-highlighter';
+import { conversationsComponent } from './catalog-conversations';
+import { pieComponent } from './catalog-pie';
+import { gaugeComponent } from './catalog-gauge';
+import { heatmapComponent } from './catalog-heatmap';
+import { radarComponent } from './catalog-radar';
+import { radialBarComponent } from './catalog-radial-bar';
+import { roseComponent } from './catalog-rose';
+import { liquidComponent } from './catalog-liquid';
 import { rateComponent } from './catalog-rate';
 import { colorPickerComponent } from './catalog-color-picker';
 import { watermarkComponent } from './catalog-watermark';
@@ -3793,6 +3814,27 @@ export default function PeerCards() {
   dividerComponent,
   transferComponent,
   mentionsComponent,
+  tooltipComponent,
+  popoverComponent,
+  spinComponent,
+  skeletonComponent,
+  progressComponent,
+  resultComponent,
+  appComponent,
+  tourComponent,
+  borderBeamComponent,
+  fileCardComponent,
+  actionsComponent,
+  attachmentsComponent,
+  codeHighlighterComponent,
+  conversationsComponent,
+  pieComponent,
+  gaugeComponent,
+  heatmapComponent,
+  radarComponent,
+  radialBarComponent,
+  roseComponent,
+  liquidComponent,
   rateComponent,
   colorPickerComponent,
   watermarkComponent,
