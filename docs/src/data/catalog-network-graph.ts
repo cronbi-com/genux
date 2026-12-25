@@ -29,7 +29,7 @@ export default function Example() {
       title="Shop systems"
       nodes={[
         { id: 'orders', label: 'Orders' },
-        { id: 'stock', label: 'Stock' },
+        { id: 'stock', label: 'Inventory' },
         { id: 'web', label: 'Web shop' },
       ]}
       links={[

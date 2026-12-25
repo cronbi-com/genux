@@ -467,6 +467,13 @@ const overlayBackdropRows: OverlayBackdropRow[] = [
     popup: overlayBackdropDialogPopup,
   },
   {
+    key: 'image-preview',
+    route: '/components/image/',
+    kind: 'modal',
+    selector: '[data-preview-example="image-preview"] .genux-image-open',
+    popup: '.genux-image-dialog .ant-modal[role=dialog]',
+  },
+  {
     key: 'modal',
     route: '/components/modal/',
     kind: 'modal',

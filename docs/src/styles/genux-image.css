@@ -1,0 +1,118 @@
+.genux-demo .genux-image-gallery {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  width: 100%;
+  min-width: 0;
+}
+.genux-demo .genux-image-thumb {
+  position: relative;
+}
+.genux-demo .genux-image-item {
+  display: grid;
+  align-content: start;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.genux-demo .genux-image-open {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: var(--space-sm);
+  cursor: zoom-in;
+  justify-content: end;
+  align-items: end;
+  border-block-end: var(--focus-marker) solid transparent;
+}
+.genux-demo .genux-media[data-image-state='loaded'] + .genux-image-open {
+  display: grid;
+}
+.genux-demo .genux-image-open > span {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.genux-demo .genux-image-open:focus-visible {
+  outline: none;
+  border-block-end-color: var(--focus-color);
+}
+.genux-demo .genux-image-open:is(:hover, :focus-visible) > span {
+  color: var(--accent);
+}
+.genux-demo .genux-image-caption,
+.genux-image-help {
+  color: var(--muted);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  overflow-wrap: anywhere;
+}
+/* The modal header already exposes the same Tweaker while a preview is open. */
+:root:has(.genux-image-dialog.genux-overlay-active) [data-tweaker-page-trigger] {
+  visibility: hidden;
+}
+.genux-image-dialog .genux-overlay-title {
+  padding-inline-end: var(--space-xl);
+}
+.genux-image-viewer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  text-align: center;
+}
+.genux-image-scroll {
+  overflow: auto;
+  max-height: 48vh;
+  overscroll-behavior: contain;
+  border-radius: var(--radius);
+  border-block-end: var(--focus-marker) solid transparent;
+}
+.genux-image-scroll:focus-visible {
+  outline: none;
+  border-block-end-color: var(--focus-color);
+}
+.genux-image-rotation {
+  position: relative;
+  overflow: clip;
+}
+.genux-image-scroll img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  height: auto;
+  max-width: none;
+}
+.genux-image-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+  justify-content: center;
+}
+.genux-image-info {
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.genux-demo .genux-image-example {
+  width: 100%;
+  max-width: 820px;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: minmax(0, 1fr);
+}
+.genux-demo .genux-image-example-single {
+  max-width: 480px;
+}
+.genux-demo .genux-image-example > button {
+  justify-self: start;
+}

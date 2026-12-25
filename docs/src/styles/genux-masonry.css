@@ -1,0 +1,68 @@
+.genux-demo .genux-masonry {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-masonry > [role='listitem'] {
+  display: flow-root;
+  min-width: 0;
+}
+.genux-demo .genux-masonry[data-columns] > [role='listitem'] {
+  position: absolute;
+  width: var(--masonry-width);
+}
+.genux-demo .genux-masonry-example {
+  width: 100%;
+  min-width: 0;
+  max-width: 1080px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+.genux-demo .genux-masonry-example button {
+  justify-self: start;
+}
+.genux-demo .genux-masonry-example article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+}
+.genux-demo .genux-masonry-example article strong {
+  font-weight: var(--font-weight-strong, 600);
+}
+.genux-demo .genux-masonry-example article span {
+  color: var(--muted);
+}
+.genux-demo .genux-masonry-example article img {
+  width: 100%;
+  display: block;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-masonry-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

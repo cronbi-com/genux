@@ -1,0 +1,71 @@
+.genux-demo .genux-descriptions {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-descriptions .ant-descriptions-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.genux-demo .genux-descriptions .ant-descriptions-title {
+  font-size: max(var(--text-large, 16px), var(--font-size-body, var(--text)));
+  font-weight: var(--font-weight-strong, 600);
+  color: var(--ink);
+  white-space: normal;
+  text-overflow: clip;
+}
+.genux-demo .genux-descriptions .ant-descriptions-view {
+  border-color: var(--line);
+  border-radius: var(--radius);
+}
+.genux-demo .genux-descriptions .ant-descriptions-view table {
+  width: 100%;
+  table-layout: fixed;
+}
+.genux-demo
+  .genux-descriptions[data-layout='vertical']
+  .ant-descriptions:not(.ant-descriptions-bordered)
+  .ant-descriptions-row
+  > th {
+  padding-bottom: var(--space-xs);
+}
+.genux-demo .genux-descriptions .ant-descriptions-item-container {
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.genux-demo .genux-descriptions .ant-descriptions-item-label,
+.genux-demo .genux-descriptions .ant-descriptions-item-content {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  color: var(--ink);
+}
+.genux-demo .genux-descriptions .ant-descriptions-item-label {
+  color: var(--muted);
+  font-size: var(--font-size-label, var(--text));
+}
+.genux-demo .genux-descriptions .ant-descriptions-bordered .ant-descriptions-item-label {
+  background: var(--field-bg);
+}
+.genux-demo .genux-descriptions .ant-descriptions-item-content {
+  font-weight: var(--font-weight-body, 400);
+}
+.genux-demo .genux-description-missing {
+  color: var(--muted);
+}
+.genux-demo .genux-descriptions-example {
+  width: 100%;
+  max-width: 1024px;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: minmax(0, 1fr);
+}
+.genux-demo .genux-descriptions-example > button {
+  justify-self: start;
+}

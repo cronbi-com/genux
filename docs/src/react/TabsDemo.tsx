@@ -202,7 +202,7 @@ function TabsExamples() {
             value={variant}
             onChange={setVariant}
             options={[
-              { value: 'line', label: t('Line') },
+              { value: 'line', label: t('Underline') },
               { value: 'card', label: t('Card') },
             ]}
           />

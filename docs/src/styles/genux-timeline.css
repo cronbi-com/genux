@@ -1,0 +1,58 @@
+.genux-demo .genux-timeline,
+.genux-demo .genux-timeline-example {
+  min-width: 0;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-timeline-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  max-width: 880px;
+  margin-inline: auto;
+}
+.genux-demo .genux-timeline-example button {
+  justify-self: start;
+}
+.genux-demo .genux-timeline-entry {
+  display: grid;
+  gap: var(--space-xs);
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-body, 400);
+}
+.genux-demo .genux-timeline-entry strong {
+  font-weight: var(--font-weight-strong, 600);
+}
+.genux-demo .genux-timeline-entry time,
+.genux-demo .genux-timeline-entry span {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.genux-demo .genux-timeline .ant-timeline-item-content {
+  min-width: 0;
+  padding-block-end: var(--space-md);
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-demo .genux-timeline .anticon-spin,
+  .genux-demo .genux-timeline .anticon-spin svg {
+    animation: none;
+  }
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-timeline-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

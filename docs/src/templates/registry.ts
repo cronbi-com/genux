@@ -32,12 +32,33 @@ import Modal, * as ModalPage from './components/Modal';
 import Popconfirm, * as PopconfirmPage from './components/Popconfirm';
 import DateTime, * as DateTimePage from './components/DateTime';
 import EmptyState, * as EmptyStatePage from './components/EmptyState';
+import Bubble, * as BubblePage from './components/Bubble';
+import Sources, * as SourcesPage from './components/Sources';
+import ThoughtChain, * as ThoughtChainPage from './components/ThoughtChain';
+import Timeline, * as TimelinePage from './components/Timeline';
+import Calendar, * as CalendarPage from './components/Calendar';
+import Masonry, * as MasonryPage from './components/Masonry';
+import QRCode, * as QRCodePage from './components/QRCode';
+import Descriptions, * as DescriptionsPage from './components/Descriptions';
+import Statistic, * as StatisticPage from './components/Statistic';
+import Image, * as ImagePage from './components/Image';
+import Typography, * as TypographyPage from './components/Typography';
 import Avatar, * as AvatarPage from './components/Avatar';
 import Media, * as MediaPage from './components/Media';
 import ContentPatterns, * as ContentPatternsPage from './components/ContentPatterns';
 import Carousel, * as CarouselPage from './components/Carousel';
 import Upload, * as UploadPage from './components/Upload';
 import RichMenu, * as RichMenuPage from './components/RichMenu';
+import Line, * as LinePage from './components/Line';
+import Area, * as AreaPage from './components/Area';
+import Bar, * as BarPage from './components/Bar';
+import DualAxes, * as DualAxesPage from './components/DualAxes';
+import Tiny, * as TinyPage from './components/Tiny';
+import Scatter, * as ScatterPage from './components/Scatter';
+import Histogram, * as HistogramPage from './components/Histogram';
+import Stock, * as StockPage from './components/Stock';
+import Box, * as BoxPage from './components/Box';
+import Violin, * as ViolinPage from './components/Violin';
 import Chart, * as ChartPage from './components/Chart';
 import Listy, * as ListyPage from './components/Listy';
 import Badge, * as BadgePage from './components/Badge';
@@ -260,6 +281,72 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     description: EmptyStatePage.description,
     sourcePath: 'docs/src/templates/components/EmptyState.tsx',
   },
+  bubble: {
+    Template: Bubble,
+    title: BubblePage.title,
+    description: BubblePage.description,
+    sourcePath: 'docs/src/templates/components/Bubble.tsx',
+  },
+  sources: {
+    Template: Sources,
+    title: SourcesPage.title,
+    description: SourcesPage.description,
+    sourcePath: 'docs/src/templates/components/Sources.tsx',
+  },
+  'thought-chain': {
+    Template: ThoughtChain,
+    title: ThoughtChainPage.title,
+    description: ThoughtChainPage.description,
+    sourcePath: 'docs/src/templates/components/ThoughtChain.tsx',
+  },
+  timeline: {
+    Template: Timeline,
+    title: TimelinePage.title,
+    description: TimelinePage.description,
+    sourcePath: 'docs/src/templates/components/Timeline.tsx',
+  },
+  calendar: {
+    Template: Calendar,
+    title: CalendarPage.title,
+    description: CalendarPage.description,
+    sourcePath: 'docs/src/templates/components/Calendar.tsx',
+  },
+  masonry: {
+    Template: Masonry,
+    title: MasonryPage.title,
+    description: MasonryPage.description,
+    sourcePath: 'docs/src/templates/components/Masonry.tsx',
+  },
+  'qr-code': {
+    Template: QRCode,
+    title: QRCodePage.title,
+    description: QRCodePage.description,
+    sourcePath: 'docs/src/templates/components/QRCode.tsx',
+  },
+  descriptions: {
+    Template: Descriptions,
+    title: DescriptionsPage.title,
+    description: DescriptionsPage.description,
+    sourcePath: 'docs/src/templates/components/Descriptions.tsx',
+  },
+  statistic: {
+    Template: Statistic,
+    title: StatisticPage.title,
+    description: StatisticPage.description,
+    sourcePath: 'docs/src/templates/components/Statistic.tsx',
+  },
+  image: {
+    Template: Image,
+    title: ImagePage.title,
+    description: ImagePage.description,
+    sourcePath: 'docs/src/templates/components/Image.tsx',
+  },
+  typography: {
+    Template: Typography,
+    title: TypographyPage.title,
+    description: TypographyPage.description,
+    sourcePath: 'docs/src/templates/components/Typography.tsx',
+  },
   avatar: {
     Template: Avatar,
     title: AvatarPage.title,
@@ -295,6 +382,66 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: RichMenuPage.title,
     description: RichMenuPage.description,
     sourcePath: 'docs/src/templates/components/RichMenu.tsx',
+  },
+  line: {
+    Template: Line,
+    title: LinePage.title,
+    description: LinePage.description,
+    sourcePath: 'docs/src/templates/components/Line.tsx',
+  },
+  area: {
+    Template: Area,
+    title: AreaPage.title,
+    description: AreaPage.description,
+    sourcePath: 'docs/src/templates/components/Area.tsx',
+  },
+  bar: {
+    Template: Bar,
+    title: BarPage.title,
+    description: BarPage.description,
+    sourcePath: 'docs/src/templates/components/Bar.tsx',
+  },
+  'dual-axes': {
+    Template: DualAxes,
+    title: DualAxesPage.title,
+    description: DualAxesPage.description,
+    sourcePath: 'docs/src/templates/components/DualAxes.tsx',
+  },
+  tiny: {
+    Template: Tiny,
+    title: TinyPage.title,
+    description: TinyPage.description,
+    sourcePath: 'docs/src/templates/components/Tiny.tsx',
+  },
+  scatter: {
+    Template: Scatter,
+    title: ScatterPage.title,
+    description: ScatterPage.description,
+    sourcePath: 'docs/src/templates/components/Scatter.tsx',
+  },
+  histogram: {
+    Template: Histogram,
+    title: HistogramPage.title,
+    description: HistogramPage.description,
+    sourcePath: 'docs/src/templates/components/Histogram.tsx',
+  },
+  stock: {
+    Template: Stock,
+    title: StockPage.title,
+    description: StockPage.description,
+    sourcePath: 'docs/src/templates/components/Stock.tsx',
+  },
+  box: {
+    Template: Box,
+    title: BoxPage.title,
+    description: BoxPage.description,
+    sourcePath: 'docs/src/templates/components/Box.tsx',
+  },
+  violin: {
+    Template: Violin,
+    title: ViolinPage.title,
+    description: ViolinPage.description,
+    sourcePath: 'docs/src/templates/components/Violin.tsx',
   },
   chart: {
     Template: Chart,

@@ -22,7 +22,7 @@ function NetworkGraphExamples() {
             defaultSelectedId="orders"
             nodes={[
               { id: 'orders', label: t('Orders') },
-              { id: 'stock', label: t('Stock') },
+              { id: 'stock', label: t('Inventory') },
               { id: 'till', label: t('Till') },
               { id: 'invoice', label: t('Invoices') },
               { id: 'web', label: t('Web shop') },

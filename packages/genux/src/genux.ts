@@ -26,6 +26,12 @@ export {
   default as GenUXSurface,
   genuxComponentNames,
 } from '../../../docs/src/react/genux/GenUXSurface';
+export * from '../../../docs/src/react/GenUXBubble';
+export { default as GenUXBubble } from '../../../docs/src/react/GenUXBubble';
+export * from '../../../docs/src/react/GenUXSources';
+export { default as GenUXSources } from '../../../docs/src/react/GenUXSources';
+export * from '../../../docs/src/react/GenUXThoughtChain';
+export { default as GenUXThoughtChain } from '../../../docs/src/react/GenUXThoughtChain';
 
 // Conversation parts on Ant Design X; GenUXXProvider shares the theme and the language.
 export * from '../../../docs/src/react/GenUXXProvider';
