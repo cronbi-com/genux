@@ -114,6 +114,7 @@ import senderDocs from './sender.json';
 import suggestionDocs from './suggestion.json';
 import folderDocs from './folder.json';
 import systemNotificationDocs from './system-notification.json';
+import chartShareDocs from './chart-share.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
@@ -149,6 +150,7 @@ const messages: Readonly<Record<string, string>> = {
   ...suggestionDocs,
   ...folderDocs,
   ...systemNotificationDocs,
+  ...chartShareDocs,
   ...exampleOptions,
   ...fabDocs,
   ...fabApi,

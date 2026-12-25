@@ -200,6 +200,15 @@ export * from '../../../docs/src/react/GenUXColorPicker';
 export { default as GenUXColorPicker } from '../../../docs/src/react/GenUXColorPicker';
 export * from '../../../docs/src/react/GenUXWatermark';
 export { default as GenUXWatermark } from '../../../docs/src/react/GenUXWatermark';
+export * from '../../../docs/src/react/ChartShare';
+export * from '../../../docs/src/react/GenUXFunnel';
+export { default as GenUXFunnel } from '../../../docs/src/react/GenUXFunnel';
+export * from '../../../docs/src/react/GenUXWaterfall';
+export { default as GenUXWaterfall } from '../../../docs/src/react/GenUXWaterfall';
+export * from '../../../docs/src/react/GenUXBullet';
+export { default as GenUXBullet } from '../../../docs/src/react/GenUXBullet';
+export * from '../../../docs/src/react/GenUXBidirectionalBar';
+export { default as GenUXBidirectionalBar } from '../../../docs/src/react/GenUXBidirectionalBar';
 
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';

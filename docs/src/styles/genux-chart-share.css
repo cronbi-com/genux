@@ -1,0 +1,157 @@
+.genux-demo .genux-share,
+.genux-demo .genux-share-example {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-body, 400);
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-share-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  max-width: 720px;
+  margin-inline: auto;
+}
+.genux-demo .genux-share {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+/* The plot scrolls inside its own box; the page never scrolls sideways for a wide chart. */
+.genux-demo .genux-share-plot {
+  min-width: 0;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: var(--space-sm);
+}
+.genux-demo .genux-share-plot svg {
+  display: block;
+  width: var(--genux-share-width, 100%);
+  min-width: 100%;
+  height: 240px;
+}
+.genux-demo .genux-share-reading {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.genux-demo .genux-share-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+/* Funnel: each stage is a trapezoid; the active stage keeps a non-colour marker as well. */
+.genux-demo .genux-funnel-stage {
+  fill: var(--accent);
+  opacity: 0.55;
+}
+.genux-demo .genux-funnel-stage.genux-funnel-active {
+  opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+
+/* Waterfall: a rise and a fall differ by pattern and outline, not by colour alone. */
+.genux-demo .genux-waterfall-base {
+  stroke: var(--line);
+  stroke-width: 0.6;
+}
+.genux-demo .genux-waterfall-step {
+  fill: var(--accent);
+  opacity: 0.6;
+}
+.genux-demo .genux-waterfall-fall {
+  fill: var(--muted);
+}
+.genux-demo .genux-waterfall-total {
+  fill: var(--ink);
+  opacity: 0.75;
+}
+.genux-demo .genux-waterfall-active {
+  opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+
+/* Bullet: the band, the measured bar and the target marker stay distinguishable without colour. */
+.genux-demo .genux-bullet-band {
+  fill: var(--muted);
+}
+.genux-demo .genux-bullet-value {
+  fill: var(--accent);
+}
+.genux-demo .genux-bullet-target {
+  fill: var(--ink);
+}
+.genux-demo .genux-bullet-row.genux-bullet-active .genux-bullet-value {
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+.genux-demo .genux-bullet-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--muted);
+}
+
+/* Bidirectional: one shared extent, with each side marked by fill and outline. */
+.genux-demo .genux-bidi-axis {
+  stroke: var(--line);
+  stroke-width: 0.6;
+}
+.genux-demo .genux-bidi-left {
+  fill: var(--accent);
+  opacity: 0.75;
+}
+.genux-demo .genux-bidi-right {
+  fill: var(--muted);
+  opacity: 0.75;
+}
+.genux-demo .genux-bidi-active {
+  opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+.genux-demo .genux-bidi-swatch-left,
+.genux-demo .genux-bidi-swatch-right {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+}
+.genux-demo .genux-bidi-swatch-left {
+  background: var(--accent);
+}
+.genux-demo .genux-bidi-swatch-right {
+  background: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genux-demo .genux-share-plot * {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-share-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

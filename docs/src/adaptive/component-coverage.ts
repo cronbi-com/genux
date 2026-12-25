@@ -547,6 +547,30 @@ const docSlugCoverage = {
       composite: 'combobox',
     }),
   ),
+  funnel: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXFunnel.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  waterfall: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXWaterfall.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  bullet: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXBullet.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  'bidirectional-bar': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXBidirectionalBar.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
   folder: docOnly(
     contract('ai', 'split-panes', 'docs/src/react/GenUXFolder.tsx', {
       activation: 'semantic-click',

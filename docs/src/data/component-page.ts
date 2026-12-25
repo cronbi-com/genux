@@ -563,6 +563,30 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['composer-additions'],
     catalogFiles: ['catalog-suggestion.ts'],
   },
+  funnel: {
+    adapters: ['GenUXFunnel.tsx', 'ChartShare.tsx', 'ChartFrame.tsx', 'StatPlot.tsx'],
+    styles: ['genux-chart-share.css'],
+    tests: ['share-chart-additions'],
+    catalogFiles: ['catalog-funnel.ts'],
+  },
+  waterfall: {
+    adapters: ['GenUXWaterfall.tsx', 'ChartShare.tsx', 'ChartFrame.tsx', 'StatPlot.tsx'],
+    styles: ['genux-chart-share.css'],
+    tests: ['share-chart-additions'],
+    catalogFiles: ['catalog-waterfall.ts'],
+  },
+  bullet: {
+    adapters: ['GenUXBullet.tsx', 'ChartShare.tsx', 'ChartFrame.tsx', 'StatPlot.tsx'],
+    styles: ['genux-chart-share.css'],
+    tests: ['share-chart-additions'],
+    catalogFiles: ['catalog-bullet.ts'],
+  },
+  'bidirectional-bar': {
+    adapters: ['GenUXBidirectionalBar.tsx', 'ChartShare.tsx', 'ChartFrame.tsx', 'StatPlot.tsx'],
+    styles: ['genux-chart-share.css'],
+    tests: ['share-chart-additions'],
+    catalogFiles: ['catalog-bidirectional-bar.ts'],
+  },
   folder: {
     adapters: ['GenUXFolder.tsx', 'GenUXXProvider.tsx'],
     styles: ['genux-folder.css'],

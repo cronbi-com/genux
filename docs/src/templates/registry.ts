@@ -95,6 +95,10 @@ import Sender, * as SenderPage from './components/Sender';
 import Suggestion, * as SuggestionPage from './components/Suggestion';
 import Folder, * as FolderPage from './components/Folder';
 import SystemNotification, * as SystemNotificationPage from './components/SystemNotification';
+import Funnel, * as FunnelPage from './components/Funnel';
+import Waterfall, * as WaterfallPage from './components/Waterfall';
+import Bullet, * as BulletPage from './components/Bullet';
+import BidirectionalBar, * as BidirectionalBarPage from './components/BidirectionalBar';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -670,6 +674,30 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: SystemNotificationPage.title,
     description: SystemNotificationPage.description,
     sourcePath: 'docs/src/templates/components/SystemNotification.tsx',
+  },
+  funnel: {
+    Template: Funnel,
+    title: FunnelPage.title,
+    description: FunnelPage.description,
+    sourcePath: 'docs/src/templates/components/Funnel.tsx',
+  },
+  waterfall: {
+    Template: Waterfall,
+    title: WaterfallPage.title,
+    description: WaterfallPage.description,
+    sourcePath: 'docs/src/templates/components/Waterfall.tsx',
+  },
+  bullet: {
+    Template: Bullet,
+    title: BulletPage.title,
+    description: BulletPage.description,
+    sourcePath: 'docs/src/templates/components/Bullet.tsx',
+  },
+  'bidirectional-bar': {
+    Template: BidirectionalBar,
+    title: BidirectionalBarPage.title,
+    description: BidirectionalBarPage.description,
+    sourcePath: 'docs/src/templates/components/BidirectionalBar.tsx',
   },
 };
 

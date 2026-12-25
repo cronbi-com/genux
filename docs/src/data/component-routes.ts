@@ -143,6 +143,10 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   suggestion: route('SuggestionDemo', 'default', 'genux-composer'),
   folder: route('FolderDemo', 'default', 'genux-folder'),
   'system-notification': route('SystemNotificationDemo', 'default', 'genux-folder'),
+  funnel: route('FunnelDemo', 'default', 'genux-chart-share'),
+  waterfall: route('WaterfallDemo', 'default', 'genux-chart-share'),
+  bullet: route('BulletDemo', 'default', 'genux-chart-share'),
+  'bidirectional-bar': route('BidirectionalBarDemo', 'default', 'genux-chart-share'),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */

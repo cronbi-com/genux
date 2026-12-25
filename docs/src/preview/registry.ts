@@ -109,6 +109,10 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   suggestion: () => import('../react/SuggestionDemo'),
   folder: () => import('../react/FolderDemo'),
   'system-notification': () => import('../react/SystemNotificationDemo'),
+  funnel: () => import('../react/FunnelDemo'),
+  waterfall: () => import('../react/WaterfallDemo'),
+  bullet: () => import('../react/BulletDemo'),
+  'bidirectional-bar': () => import('../react/BidirectionalBarDemo'),
 };
 
 export const previewRegistry: Readonly<Record<string, PreviewEntry>> = Object.fromEntries(

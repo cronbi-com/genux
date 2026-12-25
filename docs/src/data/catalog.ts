@@ -57,6 +57,10 @@ import { senderComponent } from './catalog-sender';
 import { suggestionComponent } from './catalog-suggestion';
 import { folderComponent } from './catalog-folder';
 import { systemNotificationComponent } from './catalog-system-notification';
+import { funnelComponent } from './catalog-funnel';
+import { waterfallComponent } from './catalog-waterfall';
+import { bulletComponent } from './catalog-bullet';
+import { bidirectionalBarComponent } from './catalog-bidirectional-bar';
 
 export type ComponentDoc = {
   slug: string;
@@ -3790,4 +3794,8 @@ export default function PeerCards() {
   suggestionComponent,
   folderComponent,
   systemNotificationComponent,
+  funnelComponent,
+  waterfallComponent,
+  bulletComponent,
+  bidirectionalBarComponent,
 ];
