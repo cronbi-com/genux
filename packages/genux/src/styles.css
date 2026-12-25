@@ -55,4 +55,6 @@
 @import '../../../docs/src/styles/genux-think.css';
 @import '../../../docs/src/styles/genux-graph.css';
 @import '../../../docs/src/styles/genux-tree.css';
+@import '../../../docs/src/styles/genux-tree-select.css';
+@import '../../../docs/src/styles/genux-divider.css';
 @import '../../../docs/src/styles/adaptive-components.scss';

@@ -46,6 +46,8 @@ import { networkGraphComponents } from './catalog-network-graph';
 import { dendrogramComponents } from './catalog-dendrogram';
 import { fishboneComponents } from './catalog-fishbone';
 import { treeComponent } from './catalog-tree';
+import { treeSelectComponent } from './catalog-tree-select';
+import { dividerComponent } from './catalog-divider';
 
 export type ComponentDoc = {
   slug: string;
@@ -3768,4 +3770,6 @@ export default function PeerCards() {
   ...dendrogramComponents,
   ...fishboneComponents,
   treeComponent,
+  treeSelectComponent,
+  dividerComponent,
 ];

@@ -19,7 +19,14 @@ async function mount(t, source) {
     await new Promise(resolve => setTimeout(resolve, 50));
     await harness.dispose();
   });
-  return harness;
+  // Native Select popups open on mousedown, not on click.
+  const open = async control =>
+    harness.act(async () => {
+      control.dispatchEvent(
+        new harness.window.MouseEvent('mousedown', { bubbles: true, cancelable: true, button: 0 }),
+      );
+    });
+  return Object.assign(harness, { open });
 }
 const text = node => node?.textContent.trim();
 
@@ -61,5 +68,80 @@ test('a tree keeps selection, checks and open branches independent while a refus
     text(h.document.querySelector('[data-move]')),
     'studio,records',
     'a refused move returns the same tree',
+  );
+});
+
+test('TreeSelect commits only a chosen node, keeps the two value shapes apart and links its validation', async t => {
+  const h = await mount(
+    t,
+    `import GenUXTreeSelect from '../src/react/GenUXTreeSelect';
+    const data=[{key:'studio',label:'Studio',children:[{key:'studio-design',label:'Design'},{key:'studio-billing',label:'Billing',disabled:true}]},{key:'records',label:'Records',children:[{key:'records-design',label:'Design'}]}];
+    export default function Demo(){const[one,setOne]=useState(null);const[many,setMany]=useState([]);
+    return <GenUXProvider appearance="docs">
+      <GenUXTreeSelect label="Destination" nodes={data} value={one} onChange={setOne} defaultExpandedKeys={['studio','records']} error={one?undefined:'Choose a destination.'}/>
+      <GenUXTreeSelect multiple label="Areas" nodes={data} value={many} onChange={setMany} checkedStrategy="child" defaultExpandedKeys={['studio','records']}/>
+      <output>{String(one)+'|'+many.join()}</output></GenUXProvider>}`,
+  );
+  const output = () => text(h.document.querySelector('output'));
+  const field = name => h.document.querySelector(`input[id="${name}"]`);
+  const single = [...h.document.querySelectorAll('label')].find(l => text(l) === 'Destination');
+  const multiple = [...h.document.querySelectorAll('label')].find(l => text(l) === 'Areas');
+  const input = label => field(label.getAttribute('for'));
+
+  // The error message is linked to its own field and announced; the other field stays clean.
+  const invalid = input(single);
+  assert.equal(invalid.getAttribute('aria-invalid'), 'true');
+  const described = invalid.getAttribute('aria-describedby').split(' ');
+  const alert = described.map(id => h.document.getElementById(id)).find(n => n?.role === 'alert');
+  assert.equal(text(alert), 'Choose a destination.');
+  assert.equal(input(multiple).hasAttribute('aria-invalid'), false);
+
+  // A closed popup stays in the document, so every lookup is scoped to the open one.
+  const popup = () =>
+    h.document.querySelector('.ant-select-dropdown:not(.ant-select-dropdown-hidden)');
+  const node = name =>
+    [...(popup()?.querySelectorAll('.ant-select-tree-node-content-wrapper') ?? [])].find(
+      item => text(item) === name,
+    );
+  await h.open(invalid.closest('.ant-select'));
+  await h.waitFor(() => !!node('Studio'), 'the branch popup opens');
+  assert.equal(output(), 'null|', 'opening a branch commits nothing');
+  await h.click(node('Billing'));
+  assert.equal(output(), 'null|', 'an unavailable node is never committed');
+  await h.click(node('Studio'));
+  assert.equal(output(), 'studio|', 'a chosen branch is committed immediately');
+
+  // Multiple mode reports an array, never the single string shape.
+  const box = name =>
+    node(name)?.closest('.ant-select-tree-treenode')?.querySelector('.ant-select-tree-checkbox');
+  await h.open(input(multiple).closest('.ant-select'));
+  await h.waitFor(() => !!box('Studio'), 'the check boxes appear');
+  await h.click(box('Studio'));
+  const [chosen, checked] = output().split('|');
+  assert.equal(chosen, 'studio', 'the single field is untouched');
+  assert.equal(checked, 'studio-design', 'the child strategy reports available leaves only');
+});
+
+test('a plain Divider leaves the accessibility tree while a named boundary stays announced', async t => {
+  const h = await mount(
+    t,
+    `import GenUXDivider from '../src/react/GenUXDivider';
+    export default function Demo(){return <GenUXProvider appearance="docs">
+      <p>Before</p><GenUXDivider variant="dashed"/><p>After</p>
+      <GenUXDivider text="Waiting items" textPlacement="start"/>
+      <div className="genux-divider-row"><a href="#a">A</a><GenUXDivider orientation="vertical"/><a href="#b">B</a></div>
+    </GenUXProvider>}`,
+  );
+  const separators = [...h.document.querySelectorAll('[role="separator"]')];
+  assert.equal(separators.length, 3, 'native Divider always renders a separator');
+  const hidden = separators.filter(node => node.closest('[aria-hidden="true"]'));
+  assert.equal(hidden.length, 2, 'the plain and the vertical rails are decorative');
+  const named = separators.find(node => !node.closest('[aria-hidden="true"]'));
+  assert.equal(text(named), 'Waiting items', 'only the rail with text is announced');
+  // A vertical rail never carries text, whatever a caller passes as placement.
+  assert.equal(
+    h.document.querySelector('.ant-divider-vertical').textContent,
+    '',
+    'the vertical rail has no text',
   );
 });

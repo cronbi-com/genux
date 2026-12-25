@@ -103,6 +103,8 @@ import networkGraphDocs from './network-graph.json';
 import dendrogramDocs from './dendrogram.json';
 import fishboneDocs from './fishbone.json';
 import treeDocs from './tree.json';
+import treeSelectDocs from './tree-select.json';
+import dividerDocs from './divider.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
@@ -127,6 +129,8 @@ const messages: Readonly<Record<string, string>> = {
   ...dendrogramDocs,
   ...fishboneDocs,
   ...treeDocs,
+  ...treeSelectDocs,
+  ...dividerDocs,
   ...exampleOptions,
   ...fabDocs,
   ...fabApi,

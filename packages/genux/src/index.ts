@@ -186,6 +186,10 @@ export { default as GenUXAnchor } from '../../../docs/src/react/GenUXAnchor';
 export * from '../../../docs/src/react/GenUXTreeData';
 export * from '../../../docs/src/react/GenUXTree';
 export { default as GenUXTree } from '../../../docs/src/react/GenUXTree';
+export * from '../../../docs/src/react/GenUXTreeSelect';
+export { default as GenUXTreeSelect } from '../../../docs/src/react/GenUXTreeSelect';
+export * from '../../../docs/src/react/GenUXDivider';
+export { default as GenUXDivider } from '../../../docs/src/react/GenUXDivider';
 
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';

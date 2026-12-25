@@ -98,6 +98,8 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   dendrogram: () => import('../react/DendrogramDemo'),
   fishbone: () => import('../react/FishboneDemo'),
   tree: () => import('../react/TreeDemo'),
+  'tree-select': () => import('../react/TreeSelectDemo'),
+  divider: () => import('../react/DividerDemo'),
 };
 
 export const previewRegistry: Readonly<Record<string, PreviewEntry>> = Object.fromEntries(

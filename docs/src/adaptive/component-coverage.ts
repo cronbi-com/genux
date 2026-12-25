@@ -534,6 +534,17 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  divider: docOnly(
+    contract('content', 'fluid-fill', 'docs/src/react/GenUXDivider.tsx', {
+      activation: 'none',
+    }),
+  ),
+  'tree-select': docOnly(
+    contract('field', 'fluid-fill', 'docs/src/react/GenUXTreeSelect.tsx', {
+      activation: 'native-control',
+      composite: 'disclosure',
+    }),
+  ),
   tree: docOnly(
     contract('navigation', 'scroll-region', 'docs/src/react/GenUXTree.tsx', {
       activation: 'semantic-click',
