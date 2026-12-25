@@ -178,3 +178,46 @@ test('Transfer names its move actions, reports only the chosen keys and translat
     'the chosen total is announced',
   );
 });
+
+test('Mentions keeps the typed text immediate and reports a person only on an explicit choice', async t => {
+  const h = await mount(
+    t,
+    `import GenUXMentions from '../src/react/GenUXMentions';
+    const people=[{value:'ayse',label:'Ayşe',detail:'Design review'},{value:'archive',label:'Archive team',disabled:true}];
+    export default function Demo(){const[note,setNote]=useState('');const[tagged,setTagged]=useState([]);
+    return <GenUXProvider appearance="docs"><GenUXMentions label="Note" value={note} onChange={setNote} options={people}
+      onMention={o=>setTagged(l=>[...l,o.label])} error={note?undefined:'Write a sentence.'}/>
+    <output>{note+'|'+tagged.join()}</output></GenUXProvider>}`,
+  );
+  const output = () => text(h.document.querySelector('output'));
+  const label = [...h.document.querySelectorAll('label')].find(l => text(l) === 'Note');
+  const field = h.document.getElementById(label.getAttribute('for'));
+  assert.equal(field.tagName, 'TEXTAREA', 'the field is a real multiline control');
+  assert.equal(field.getAttribute('aria-invalid'), 'true');
+
+  // Typing is immediate and is never rewritten by the suggestion list.
+  await h.type(field, 'Needs a decision from @');
+  assert.equal(output().split('|')[0], 'Needs a decision from @');
+  assert.equal(output().split('|')[1], '', 'typing alone reports no mention');
+  // Native Mentions starts measuring on key-up, so the prefix key has to be released.
+  await h.act(async () => {
+    field.selectionStart = field.value.length;
+    field.selectionEnd = field.value.length;
+    field.dispatchEvent(
+      new h.window.KeyboardEvent('keyup', { key: '@', code: 'Digit2', bubbles: true }),
+    );
+  });
+  await h.waitFor(
+    () => h.document.querySelectorAll('.ant-mentions-dropdown-menu-item').length > 0,
+    'the name list opens on the prefix',
+  );
+  const row = name =>
+    [...h.document.querySelectorAll('.ant-mentions-dropdown-menu-item')].find(item =>
+      text(item).includes(name),
+    );
+  assert.ok(row('Ayşe'), 'the available person is offered');
+  await h.click(row('Ayşe'));
+  const [value, tagged] = output().split('|');
+  assert.ok(value.includes('ayse'), 'the chosen tag is inserted into the text');
+  assert.equal(tagged, 'Ayşe', 'an explicit choice reports the person once');
+});

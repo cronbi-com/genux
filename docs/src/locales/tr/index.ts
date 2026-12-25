@@ -106,6 +106,7 @@ import treeDocs from './tree.json';
 import treeSelectDocs from './tree-select.json';
 import dividerDocs from './divider.json';
 import transferDocs from './transfer.json';
+import mentionsDocs from './mentions.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
@@ -133,6 +134,7 @@ const messages: Readonly<Record<string, string>> = {
   ...treeSelectDocs,
   ...dividerDocs,
   ...transferDocs,
+  ...mentionsDocs,
   ...exampleOptions,
   ...fabDocs,
   ...fabApi,

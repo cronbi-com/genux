@@ -135,6 +135,7 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   'tree-select': route('TreeSelectDemo', 'default', 'genux-tree-select'),
   divider: route('DividerDemo', 'default', 'genux-divider'),
   transfer: route('TransferDemo', 'default', 'genux-transfer'),
+  mentions: route('MentionsDemo', 'default', 'genux-mentions'),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */

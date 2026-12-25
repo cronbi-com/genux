@@ -534,6 +534,13 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  mentions: docOnly(
+    contract('field', 'fluid-fill', 'docs/src/react/GenUXMentions.tsx', {
+      activation: 'native-control',
+      caret: 'owns-caret',
+      composite: 'combobox',
+    }),
+  ),
   transfer: docOnly(
     contract('field', 'stack-to-row', 'docs/src/react/GenUXTransfer.tsx', {
       activation: 'native-control',

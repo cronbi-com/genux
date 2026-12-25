@@ -87,6 +87,7 @@ import Tree, * as TreePage from './components/Tree';
 import TreeSelect, * as TreeSelectPage from './components/TreeSelect';
 import Divider, * as DividerPage from './components/Divider';
 import Transfer, * as TransferPage from './components/Transfer';
+import Mentions, * as MentionsPage from './components/Mentions';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -614,6 +615,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: TransferPage.title,
     description: TransferPage.description,
     sourcePath: 'docs/src/templates/components/Transfer.tsx',
+  },
+  mentions: {
+    Template: Mentions,
+    title: MentionsPage.title,
+    description: MentionsPage.description,
+    sourcePath: 'docs/src/templates/components/Mentions.tsx',
   },
 };
 
