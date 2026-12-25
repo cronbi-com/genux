@@ -1,0 +1,100 @@
+.genux-demo .genux-tree-select,
+.genux-demo .genux-tree-select-example {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-body, 400);
+}
+.genux-demo .genux-tree-select-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  max-width: 480px;
+  margin-inline: auto;
+}
+.genux-demo .genux-tree-select {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+.genux-demo .genux-tree-select > label {
+  font-weight: var(--font-weight-label, 400);
+}
+.genux-demo .genux-tree-select > p {
+  margin: 0;
+  color: var(--muted);
+}
+.genux-demo .genux-tree-select > p[role='alert'] {
+  color: var(--error);
+}
+.genux-demo .genux-tree-select .ant-select {
+  min-width: 0;
+  width: 100%;
+  min-height: var(--genux-component-height, 56px);
+  font-size: inherit;
+}
+.genux-demo .genux-tree-select .ant-select-selector {
+  min-height: var(--genux-component-height, 56px);
+  border-radius: var(--radius);
+  padding-inline: var(--space-sm);
+}
+/* Checked branches arrive as removable items; each keeps a readable label and its own target. */
+.genux-demo .genux-tree-select .ant-select-selection-item {
+  min-height: var(--slot-size, 32px);
+  align-items: center;
+  border-radius: var(--radius);
+  background: var(--soft);
+  color: var(--ink);
+}
+.genux-demo .genux-tree-select .ant-select-selection-item-remove {
+  display: grid;
+  place-items: center;
+  min-width: var(--slot-size, 32px);
+  min-height: var(--slot-size, 32px);
+  color: var(--muted);
+}
+.genux-demo .genux-tree-select .ant-select-tree-treenode {
+  align-items: center;
+  min-height: var(--target-min, 48px);
+}
+.genux-demo .genux-tree-select .ant-select-tree-node-content-wrapper {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min, 48px);
+  min-width: 0;
+  border-radius: var(--radius);
+}
+.genux-demo .genux-tree-select .ant-select-tree-switcher {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  min-width: var(--slot-size, 32px);
+  min-height: var(--slot-size, 32px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-demo .genux-tree-select .ant-select-tree-switcher-icon,
+  .genux-demo .genux-tree-select .ant-motion-collapse {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-tree-select-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}
