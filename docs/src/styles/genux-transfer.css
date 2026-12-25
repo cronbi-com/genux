@@ -77,8 +77,11 @@
   width: 100%;
   min-height: var(--target-min, 48px);
 }
+/* The row text gives way first; an action name never breaks inside a word. */
 .genux-demo .genux-transfer-rows .genux-button {
+  flex: none;
   margin-inline-start: auto;
+  overflow-wrap: normal;
 }
 .genux-demo .genux-transfer-body > p {
   margin: 0;

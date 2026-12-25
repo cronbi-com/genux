@@ -26,6 +26,25 @@
   display: block;
   padding: var(--space-md);
 }
+/* App messages: the native list hangs from the top edge; this one stands on the bottom edge,
+   newest message lowest, and moves in from below. */
+.genux-app-message.genux-app-message {
+  inset-block: auto max(var(--space-lg), env(safe-area-inset-bottom));
+  flex-direction: column-reverse;
+}
+.genux-app-message.genux-app-message .ant-message-notice {
+  inset-block: auto var(--notification-y, 0);
+}
+.genux-app-message.genux-app-message
+  .ant-message-fade:is(
+    .ant-message-fade-appear-prepare,
+    .ant-message-fade-enter-prepare,
+    .ant-message-fade-appear-start,
+    .ant-message-fade-enter-start,
+    .ant-message-fade-leave-active
+  ) {
+  transform: translate3d(-50%, var(--space-md), 0);
+}
 @media (prefers-reduced-motion: reduce) {
   .genux-beam *,
   .genux-beam *::before,

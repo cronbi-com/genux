@@ -133,6 +133,7 @@
   "Name the task separately from its numerical percentage.": "Görev adını sayısal yüzdeden ayrı belirtin.",
   "Choose success, error, warning or info to match the outcome.": "Sonuca göre success, error, warning veya info seçin.",
   "Configure the message service used by descendants calling useGenUXApp.": "Alt bileşenlerin useGenUXApp ile kullandığı mesaj hizmetini yapılandırın.",
+  "Configure the message service used by descendants calling useGenUXApp. Messages open at the bottom center; set top to place them at the top.": "Alt bileşenlerin useGenUXApp ile kullandığı mesaj hizmetini yapılandırın. Mesajlar altta ortada açılır; üstte göstermek için top değerini verin.",
   "Set open to false on close and finish to end a controlled tour.": "Kontrollü bir turu sonlandırmak için kapatma ve bitiş olaylarında open değerini false yapın.",
   "A positive duration sets the travel time in seconds. Reduced motion keeps the content still.": "Pozitif süre, hareketin kaç saniye süreceğini belirler. Azaltılmış hareket ayarında içerik sabit kalır.",
   "Pass the file size in bytes to let the card format its size.": "Kartın boyutu biçimlendirmesi için dosya büyüklüğünü bayt olarak iletin.",

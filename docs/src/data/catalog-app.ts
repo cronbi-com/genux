@@ -33,7 +33,8 @@ export const appComponent: ComponentDoc = {
       property: 'message',
       type: 'AppProps["message"]',
       defaultValue: 'undefined',
-      description: 'Configure the message service used by descendants calling useGenUXApp.',
+      description:
+        'Configure the message service used by descendants calling useGenUXApp. Messages open at the bottom center; set top to place them at the top.',
     },
   ],
   accessibility: ['Use the context hook inside the application boundary.'],
