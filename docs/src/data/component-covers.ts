@@ -25,6 +25,29 @@ const picture = (x: number, y: number, w: number, h: number) =>
     'main',
   );
 const windowFrame = box(24, 12, 112, 72, 'edge');
+/** A ring slice around x and y; the angles are degrees clockwise from the top. */
+const slice = (
+  x: number,
+  y: number,
+  r: number,
+  hole: number,
+  a: number,
+  b: number,
+  role: string,
+) => {
+  const at = (radius: number, angle: number) => {
+    const turn = (angle * Math.PI) / 180;
+    return `${(x + radius * Math.sin(turn)).toFixed(1)} ${(y - radius * Math.cos(turn)).toFixed(1)}`;
+  };
+  const large = b - a > 180 ? 1 : 0;
+  return path(
+    `M${at(r, a)}A${r} ${r} 0 ${large} 1 ${at(r, b)}L${at(hole, b)}A${hole} ${hole} 0 ${large} 0 ${at(hole, a)}z`,
+    role,
+  );
+};
+/** A closed ring in two halves: one arc cannot end where it starts. */
+const ring = (x: number, y: number, r: number, hole: number) =>
+  slice(x, y, r, hole, 0, 180, 'plate') + slice(x, y, r, hole, 180, 360, 'plate');
 
 export const componentCovers: Readonly<Record<string, string>> = {
   // Actions
@@ -920,4 +943,155 @@ export const componentCovers: Readonly<Record<string, string>> = {
     box(34, 59, 50, 9, 'tint', 4) +
     box(90, 58, 34, 8, 'strong', 4) +
     box(58, 74, 44, 7, 'text', 3),
+
+  // Hints, status and page level feedback
+  tooltip:
+    box(36, 18, 88, 26, 'strong', 4) +
+    path('M74 44h12l-6 7z', 'strong') +
+    text(46, 29, 68, 'on') +
+    box(56, 58, 48, 20, 'edge') +
+    text(66, 66, 28),
+  popover:
+    box(28, 10, 104, 48, 'edge', 4) +
+    text(38, 19, 40, 'strong') +
+    text(38, 30, 76) +
+    box(94, 40, 28, 11, 'main') +
+    path('M74 58l6 6 6-6') +
+    box(56, 68, 48, 18, 'tint') +
+    text(66, 75, 28, 'main'),
+  spin: ring(80, 48, 28, 22) + slice(80, 48, 28, 22, 0, 110, 'main'),
+  skeleton:
+    dot(42, 32, 12, 'plate') +
+    box(62, 22, 48, 7, 'plate') +
+    box(62, 35, 74, 7, 'plate') +
+    box(30, 54, 106, 9, 'plate') +
+    box(30, 70, 72, 9, 'plate'),
+  progress:
+    text(28, 20, 40) +
+    box(28, 31, 104, 8, 'plate', 4) +
+    box(28, 31, 68, 8, 'main', 4) +
+    text(28, 54, 30) +
+    box(28, 65, 104, 8, 'plate', 4) +
+    box(28, 65, 36, 8, 'main', 4),
+  result:
+    dot(80, 28, 15) +
+    path('M73 28l5 5 9-10', 'stroke-on') +
+    text(52, 52, 56, 'strong') +
+    text(44, 62, 72) +
+    box(62, 73, 36, 12, 'tint'),
+  app:
+    windowFrame +
+    path('M24 26h112') +
+    dot(31, 19, 2, 'text') +
+    dot(38, 19, 2, 'text') +
+    box(56, 32, 48, 12, 'tint') +
+    dot(63, 38, 3) +
+    text(70, 36, 26, 'main') +
+    text(34, 54, 60) +
+    text(34, 64, 84) +
+    text(34, 74, 44),
+  tour:
+    text(24, 16, 40) +
+    box(24, 28, 40, 18, 'edge-main') +
+    text(32, 35, 24, 'main') +
+    path('M64 37h10') +
+    box(74, 24, 62, 56, 'edge', 4) +
+    text(82, 33, 30, 'strong') +
+    text(82, 43, 44) +
+    each([0, 1, 2], i => dot(84 + i * 8, 69, 2.5, i ? 'plate' : 'main')) +
+    box(110, 63, 20, 12, 'main'),
+  'border-beam':
+    box(28, 18, 104, 60, 'edge', 6) +
+    path('M76 18h50a6 6 0 0 1 6 6v26', 'stroke-main') +
+    dot(132, 50, 3.5) +
+    text(42, 34, 44, 'strong') +
+    text(42, 46, 70) +
+    text(42, 58, 52),
+
+  // AI conversation
+  'file-card':
+    box(24, 28, 112, 40, 'edge', 4) +
+    path('M34 35h12l7 7v19H34z', 'tint') +
+    path('M46 35l7 7h-7z', 'main') +
+    text(64, 41, 50, 'strong') +
+    text(64, 52, 32),
+  actions:
+    box(24, 16, 112, 38, 'plate', 4) +
+    text(34, 26, 84) +
+    text(34, 38, 58) +
+    each([24, 46, 68], (x, i) => box(x, 62, 18, 18, i ? 'edge' : 'tint')) +
+    path('M29 71l3 3 5-6', 'stroke-main') +
+    path('M51 71h8M55 67v8') +
+    path('M73 71h8'),
+  attachments:
+    box(24, 14, 112, 40, 'dash', 4) +
+    path('M80 44V25M73 32l7-7 7 7', 'stroke-main') +
+    each([24, 82], x => box(x, 62, 54, 20, 'edge') + box(x + 6, 67, 8, 10, 'tint', 1)) +
+    text(44, 70, 26) +
+    text(102, 70, 26),
+  'code-highlighter':
+    windowFrame +
+    path('M24 27h112') +
+    text(32, 18, 24) +
+    box(120, 16, 8, 8, 'tint', 2) +
+    text(32, 36, 18, 'main') +
+    text(54, 36, 34, 'strong') +
+    text(42, 48, 28) +
+    text(74, 48, 40, 'main') +
+    text(42, 60, 48, 'strong') +
+    text(32, 72, 10, 'main'),
+  conversations:
+    box(36, 8, 88, 80, 'edge', 4) +
+    text(44, 16, 26) +
+    box(40, 26, 80, 16, 'tint') +
+    text(47, 32, 50, 'main') +
+    text(47, 50, 58) +
+    text(47, 62, 40) +
+    text(47, 74, 52),
+
+  // Round charts
+  pie:
+    slice(80, 48, 38, 0, 0, 150, 'main') +
+    slice(80, 48, 38, 0, 150, 250, 'tint') +
+    slice(80, 48, 38, 0, 250, 315, 'text') +
+    slice(80, 48, 38, 0, 315, 360, 'plate'),
+  gauge:
+    slice(80, 66, 46, 34, -90, 90, 'plate') +
+    slice(80, 66, 46, 34, -90, 35, 'main') +
+    path('M80 66l15-22') +
+    dot(80, 66, 5, 'strong') +
+    text(64, 80, 32),
+  heatmap: each([0, 1, 2, 3], row =>
+    each([0, 1, 2, 3, 4, 5], column =>
+      box(
+        26 + column * 18,
+        13 + row * 18,
+        16,
+        16,
+        ['plate', 'tint', 'main'][
+          [0, 1, 1, 2, 1, 0, 1, 2, 2, 1, 0, 0, 0, 1, 2, 2, 1, 1, 1, 0, 1, 1, 2, 0][
+            row * 6 + column
+          ]!
+        ]!,
+        1,
+      ),
+    ),
+  ),
+  radar:
+    path('M80 8l38 28-15 45H57L42 36z', 'edge') +
+    path('M80 28l19 14-7 22H68l-7-22z') +
+    path('M80 48V8M80 48l38-12M80 48l23 33M80 48L57 81M80 48L42 36') +
+    path('M80 16l24 24-9 29-31-5-10-24z', 'tint') +
+    path('M80 16l24 24-9 29-31-5-10-24z', 'stroke-main'),
+  'radial-bar': each(
+    [38, 28, 18],
+    (r, i) => ring(80, 48, r, r - 7) + slice(80, 48, r, r - 7, 0, [270, 200, 130][i]!, 'main'),
+  ),
+  rose: each([40, 32, 24, 36, 20, 28], (r, i) =>
+    slice(80, 48, r, 6, i * 60 + 1, i * 60 + 59, ['main', 'tint', 'text'][i % 3]!),
+  ),
+  liquid:
+    dot(80, 48, 38, 'edge') +
+    path('M46.500 50c11-8 22-8 33.500 0s22.500 8 33.500 0a33.500 33.500 0 0 1-67 0z', 'main') +
+    text(68, 32, 24, 'strong'),
 };
