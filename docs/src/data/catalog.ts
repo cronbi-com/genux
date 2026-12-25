@@ -55,6 +55,8 @@ import { colorPickerComponent } from './catalog-color-picker';
 import { watermarkComponent } from './catalog-watermark';
 import { senderComponent } from './catalog-sender';
 import { suggestionComponent } from './catalog-suggestion';
+import { folderComponent } from './catalog-folder';
+import { systemNotificationComponent } from './catalog-system-notification';
 
 export type ComponentDoc = {
   slug: string;
@@ -3786,4 +3788,6 @@ export default function PeerCards() {
   watermarkComponent,
   senderComponent,
   suggestionComponent,
+  folderComponent,
+  systemNotificationComponent,
 ];

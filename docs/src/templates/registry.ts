@@ -93,6 +93,8 @@ import ColorPicker, * as ColorPickerPage from './components/ColorPicker';
 import Watermark, * as WatermarkPage from './components/Watermark';
 import Sender, * as SenderPage from './components/Sender';
 import Suggestion, * as SuggestionPage from './components/Suggestion';
+import Folder, * as FolderPage from './components/Folder';
+import SystemNotification, * as SystemNotificationPage from './components/SystemNotification';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -656,6 +658,18 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: SuggestionPage.title,
     description: SuggestionPage.description,
     sourcePath: 'docs/src/templates/components/Suggestion.tsx',
+  },
+  folder: {
+    Template: Folder,
+    title: FolderPage.title,
+    description: FolderPage.description,
+    sourcePath: 'docs/src/templates/components/Folder.tsx',
+  },
+  'system-notification': {
+    Template: SystemNotification,
+    title: SystemNotificationPage.title,
+    description: SystemNotificationPage.description,
+    sourcePath: 'docs/src/templates/components/SystemNotification.tsx',
   },
 };
 

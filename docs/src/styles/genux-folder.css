@@ -1,0 +1,101 @@
+.genux-demo .genux-folder,
+.genux-demo .genux-folder-example,
+.genux-demo .genux-system-notification,
+.genux-demo .genux-system-notification-example {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-body, 400);
+}
+.genux-demo .genux-folder-example,
+.genux-demo .genux-system-notification-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  max-width: 720px;
+  margin-inline: auto;
+}
+.genux-demo .genux-folder > p,
+.genux-demo .genux-folder-example > p,
+.genux-demo .genux-system-notification-example > p {
+  margin: 0;
+  color: var(--muted);
+}
+/* The tree and its preview stack in a narrow container and split when space allows. */
+.genux-demo .genux-folder .ant-folder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-md);
+  min-width: 0;
+  font-size: inherit;
+}
+.genux-demo .genux-folder .ant-folder-directoryTree {
+  flex: 1 1 240px;
+  min-width: 0;
+  border-radius: var(--radius);
+}
+.genux-demo .genux-folder .ant-folder-filePreview {
+  flex: 2 1 320px;
+  min-width: 0;
+  border-radius: var(--radius);
+  overflow-x: auto;
+}
+.genux-demo .genux-folder .ant-tree-treenode {
+  align-items: center;
+  min-height: var(--target-min, 48px);
+}
+.genux-demo .genux-folder .ant-tree-node-content-wrapper {
+  display: flex;
+  align-items: center;
+  min-height: var(--target-min, 48px);
+  min-width: 0;
+  border-radius: var(--radius);
+}
+.genux-demo .genux-folder pre,
+.genux-demo .genux-folder code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: max(14px, var(--font-size-code, var(--text)));
+}
+.genux-demo .genux-system-notification {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  justify-items: start;
+  padding: var(--space-lg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.genux-demo .genux-system-notification > p {
+  margin: 0;
+}
+.genux-demo .genux-system-notification > p[role='status'] {
+  color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-demo .genux-folder .ant-motion-collapse,
+  .genux-demo .genux-folder .ant-tree-switcher-icon {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    :is(.genux-folder-example, .genux-system-notification-example) {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

@@ -112,6 +112,8 @@ import colorPickerDocs from './color-picker.json';
 import watermarkDocs from './watermark.json';
 import senderDocs from './sender.json';
 import suggestionDocs from './suggestion.json';
+import folderDocs from './folder.json';
+import systemNotificationDocs from './system-notification.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
@@ -145,6 +147,8 @@ const messages: Readonly<Record<string, string>> = {
   ...watermarkDocs,
   ...senderDocs,
   ...suggestionDocs,
+  ...folderDocs,
+  ...systemNotificationDocs,
   ...exampleOptions,
   ...fabDocs,
   ...fabApi,

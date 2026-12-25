@@ -46,3 +46,7 @@ export * from '../../../docs/src/react/GenUXSender';
 export { default as GenUXSender } from '../../../docs/src/react/GenUXSender';
 export * from '../../../docs/src/react/GenUXSuggestion';
 export { default as GenUXSuggestion } from '../../../docs/src/react/GenUXSuggestion';
+export * from '../../../docs/src/react/GenUXFolder';
+export { default as GenUXFolder } from '../../../docs/src/react/GenUXFolder';
+export * from '../../../docs/src/react/GenUXSystemNotification';
+export { default as GenUXSystemNotification } from '../../../docs/src/react/GenUXSystemNotification';

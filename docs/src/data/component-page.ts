@@ -563,6 +563,18 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['composer-additions'],
     catalogFiles: ['catalog-suggestion.ts'],
   },
+  folder: {
+    adapters: ['GenUXFolder.tsx', 'GenUXXProvider.tsx'],
+    styles: ['genux-folder.css'],
+    tests: ['composer-additions'],
+    catalogFiles: ['catalog-folder.ts'],
+  },
+  'system-notification': {
+    adapters: ['GenUXSystemNotification.tsx', 'GenUXXProvider.tsx'],
+    styles: ['genux-folder.css'],
+    tests: ['composer-additions'],
+    catalogFiles: ['catalog-system-notification.ts'],
+  },
   watermark: {
     adapters: ['GenUXWatermark.tsx'],
     styles: ['genux-watermark.css'],

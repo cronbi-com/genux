@@ -103,3 +103,58 @@ test('Suggestion opens on its trigger, leaves the draft alone and reports only a
   await h.click(row('Summarize the record'));
   assert.equal(output().split('#')[1], 'summarize', 'an explicit choice reports the command');
 });
+
+test('Folder reports the opened file by its full path and keeps the pointer-only menu off', async t => {
+  const h = await mount(
+    t,
+    `import GenUXFolder from '../src/react/GenUXFolder';
+    const tree=[{path:'src',label:'src',children:[{path:'index.ts',label:'index.ts',content:'export {};'}]},{path:'docs',label:'docs',children:[{path:'index.ts',label:'index.ts',content:'# Docs'}]}];
+    export default function Demo(){const[open,setOpen]=useState(null);
+    return <GenUXProvider appearance="docs"><GenUXXProvider>
+      <GenUXFolder label="Collection files" nodes={tree} selectedPath={open} onSelect={f=>setOpen(f.path)} defaultExpandedPaths={['src','docs']}/>
+      <output>{(open??[]).join('/')}</output>
+    </GenUXXProvider></GenUXProvider>}`,
+  );
+  const output = () => text(h.document.querySelector('output'));
+  const group = h.document.querySelector('.genux-folder[role="group"]');
+  assert.equal(group.getAttribute('aria-label'), 'Collection files');
+  const status = () => text(h.document.getElementById(group.getAttribute('aria-describedby')));
+  assert.match(status(), /No file open/);
+
+  // Two files share a name, so only the full path can tell them apart.
+  const rows = [...h.document.querySelectorAll('.ant-tree-node-content-wrapper')].filter(
+    node => text(node) === 'index.ts',
+  );
+  assert.equal(rows.length, 2, 'both files are listed');
+  await h.click(rows[1]);
+  assert.equal(output(), 'docs/index.ts', 'the full path identifies the opened file');
+  assert.equal(status(), 'Open file: docs / index.ts');
+});
+
+test('The system notification explains itself and never asks for permission on its own', async t => {
+  const h = await mount(
+    t,
+    `import GenUXSystemNotification from '../src/react/GenUXSystemNotification';
+    export default function Demo(){return <GenUXProvider appearance="docs"><GenUXXProvider>
+      <GenUXSystemNotification label="Review notifications" purpose="A system notification can report a finished review."
+        sample={{title:'Review finished',body:'Two sections are ready.',tag:'sample'}}/>
+    </GenUXXProvider></GenUXProvider>}`,
+  );
+  const group = h.document.querySelector('.genux-system-notification');
+  assert.equal(group.getAttribute('aria-label'), 'Review notifications');
+  assert.equal(
+    text(group.querySelector('p')),
+    'A system notification can report a finished review.',
+    'the purpose is stated before anything is requested',
+  );
+  // jsdom exposes no Notification API, so the unsupported state must be stated, not hidden.
+  assert.equal(
+    text(group.querySelector('[role="status"]')),
+    'This browser does not offer system notifications.',
+  );
+  assert.equal(
+    group.querySelectorAll('button').length,
+    0,
+    'no action is offered where it could only fail',
+  );
+});

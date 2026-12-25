@@ -547,6 +547,17 @@ const docSlugCoverage = {
       composite: 'combobox',
     }),
   ),
+  folder: docOnly(
+    contract('ai', 'split-panes', 'docs/src/react/GenUXFolder.tsx', {
+      activation: 'semantic-click',
+      composite: 'disclosure',
+    }),
+  ),
+  'system-notification': docOnly(
+    contract('feedback', 'inline-intrinsic', 'docs/src/react/GenUXSystemNotification.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
   watermark: docOnly(
     contract('feedback', 'fluid-fill', 'docs/src/react/GenUXWatermark.tsx', {
       activation: 'none',
