@@ -1,0 +1,159 @@
+.genux-demo .genux-transfer,
+.genux-demo .genux-transfer-example {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-body, 400);
+}
+.genux-demo .genux-transfer-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  max-width: 720px;
+  margin-inline: auto;
+}
+.genux-demo .genux-transfer > p {
+  margin: 0;
+  color: var(--muted);
+}
+/* The pair of lists stacks in a narrow container and forms a row when space allows. */
+.genux-demo .genux-transfer .ant-transfer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--space-md);
+  min-width: 0;
+  font-size: inherit;
+}
+.genux-demo .genux-transfer .ant-transfer-section {
+  flex: 1 1 240px;
+  min-width: 0;
+  border-color: var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.genux-demo .genux-transfer .ant-transfer-list-header,
+.genux-demo .genux-transfer .ant-transfer-list-footer {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+  font-size: inherit;
+}
+/* GenUX owns the list body, so each row is a label around a named check box. */
+.genux-demo .genux-transfer-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+  min-width: 0;
+  padding: var(--space-sm);
+}
+.genux-demo .genux-transfer-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.genux-demo .genux-transfer-rows li,
+.genux-demo .genux-transfer-all {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  min-height: var(--target-min, 48px);
+  border-radius: var(--radius);
+  padding-inline: var(--space-xs);
+}
+.genux-demo .genux-transfer-rows label,
+.genux-demo .genux-transfer-all {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  width: 100%;
+  min-height: var(--target-min, 48px);
+}
+.genux-demo .genux-transfer-rows input[type='checkbox'],
+.genux-demo .genux-transfer-all input[type='checkbox'] {
+  width: var(--slot-size, 32px);
+  height: var(--slot-size, 32px);
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
+.genux-demo .genux-transfer-rows button {
+  margin-inline-start: auto;
+  min-height: var(--slot-size, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-size: inherit;
+  font-family: inherit;
+  padding-inline: var(--space-sm);
+}
+.genux-demo .genux-transfer-body > p {
+  margin: 0;
+  color: var(--muted);
+}
+.genux-demo .genux-transfer .ant-transfer-list-content-item {
+  min-height: var(--target-min, 48px);
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.genux-demo .genux-transfer-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+  padding-block: var(--space-xs);
+}
+.genux-demo .genux-transfer-detail {
+  color: var(--muted);
+}
+.genux-demo .genux-transfer .ant-transfer-list-content-item-disabled .genux-transfer-item {
+  color: var(--muted);
+}
+/* Named move actions wrap instead of shrinking below a usable target. */
+.genux-demo .genux-transfer .ant-transfer-actions {
+  display: flex;
+  flex-direction: column;
+  align-self: center;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.genux-demo .genux-transfer .ant-transfer-actions .ant-btn {
+  min-height: var(--slot-size, 32px);
+  height: auto;
+  white-space: normal;
+  font-size: inherit;
+}
+.genux-demo .genux-transfer .ant-transfer-list-search {
+  font-size: inherit;
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-demo .genux-transfer .ant-transfer-list-content-item,
+  .genux-demo .genux-transfer .ant-btn {
+    transition: none;
+  }
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-transfer-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

@@ -102,6 +102,21 @@ import mindMapDocs from './mind-map.json';
 import networkGraphDocs from './network-graph.json';
 import dendrogramDocs from './dendrogram.json';
 import fishboneDocs from './fishbone.json';
+import treeDocs from './tree.json';
+import treeSelectDocs from './tree-select.json';
+import dividerDocs from './divider.json';
+import transferDocs from './transfer.json';
+import mentionsDocs from './mentions.json';
+import rateDocs from './rate.json';
+import colorPickerDocs from './color-picker.json';
+import watermarkDocs from './watermark.json';
+import senderDocs from './sender.json';
+import suggestionDocs from './suggestion.json';
+import folderDocs from './folder.json';
+import systemNotificationDocs from './system-notification.json';
+import chartShareDocs from './chart-share.json';
+import chartNestDocs from './chart-nest.json';
+import chartRelationDocs from './chart-relation.json';
 import componentsOverview from './components-overview.json';
 
 const messages: Readonly<Record<string, string>> = {
@@ -126,6 +141,21 @@ const messages: Readonly<Record<string, string>> = {
   ...networkGraphDocs,
   ...dendrogramDocs,
   ...fishboneDocs,
+  ...treeDocs,
+  ...treeSelectDocs,
+  ...dividerDocs,
+  ...transferDocs,
+  ...mentionsDocs,
+  ...rateDocs,
+  ...colorPickerDocs,
+  ...watermarkDocs,
+  ...senderDocs,
+  ...suggestionDocs,
+  ...folderDocs,
+  ...systemNotificationDocs,
+  ...chartShareDocs,
+  ...chartNestDocs,
+  ...chartRelationDocs,
   ...componentsOverview,
   ...exampleOptions,
   ...fabDocs,

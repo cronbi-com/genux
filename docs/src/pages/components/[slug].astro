@@ -104,6 +104,28 @@ import MindMapDemo from '../../react/MindMapDemo';
 import NetworkGraphDemo from '../../react/NetworkGraphDemo';
 import DendrogramDemo from '../../react/DendrogramDemo';
 import FishboneDemo from '../../react/FishboneDemo';
+import TreeDemo from '../../react/TreeDemo';
+import TreeSelectDemo from '../../react/TreeSelectDemo';
+import DividerDemo from '../../react/DividerDemo';
+import TransferDemo from '../../react/TransferDemo';
+import MentionsDemo from '../../react/MentionsDemo';
+import RateDemo from '../../react/RateDemo';
+import ColorPickerDemo from '../../react/ColorPickerDemo';
+import WatermarkDemo from '../../react/WatermarkDemo';
+import SenderDemo from '../../react/SenderDemo';
+import SuggestionDemo from '../../react/SuggestionDemo';
+import FolderDemo from '../../react/FolderDemo';
+import SystemNotificationDemo from '../../react/SystemNotificationDemo';
+import FunnelDemo from '../../react/FunnelDemo';
+import WaterfallDemo from '../../react/WaterfallDemo';
+import BulletDemo from '../../react/BulletDemo';
+import BidirectionalBarDemo from '../../react/BidirectionalBarDemo';
+import TreemapDemo from '../../react/TreemapDemo';
+import SunburstDemo from '../../react/SunburstDemo';
+import CirclePackingDemo from '../../react/CirclePackingDemo';
+import SankeyDemo from '../../react/SankeyDemo';
+import VennDemo from '../../react/VennDemo';
+import WordCloudDemo from '../../react/WordCloudDemo';
 import { extractDemoStyles } from '../../ssr/styles';
 import { sourceHref } from '../../published-sources';
 import workspaceStyles from '../../styles/workspace.css?url';
@@ -176,6 +198,19 @@ import welcomeStyles from '../../styles/genux-welcome.css?url';
 import promptsStyles from '../../styles/genux-prompts.css?url';
 import thinkStyles from '../../styles/genux-think.css?url';
 import graphStyles from '../../styles/genux-graph.css?url';
+import treeStyles from '../../styles/genux-tree.css?url';
+import treeSelectStyles from '../../styles/genux-tree-select.css?url';
+import dividerStyles from '../../styles/genux-divider.css?url';
+import transferStyles from '../../styles/genux-transfer.css?url';
+import mentionsStyles from '../../styles/genux-mentions.css?url';
+import rateStyles from '../../styles/genux-rate.css?url';
+import colorPickerStyles from '../../styles/genux-color-picker.css?url';
+import watermarkStyles from '../../styles/genux-watermark.css?url';
+import composerStyles from '../../styles/genux-composer.css?url';
+import folderStyles from '../../styles/genux-folder.css?url';
+import chartShareStyles from '../../styles/genux-chart-share.css?url';
+import chartNestStyles from '../../styles/genux-chart-nest.css?url';
+import chartRelationStyles from '../../styles/genux-chart-relation.css?url';
 import previewDocumentStyles from '../../styles/preview-document.css?url';
 import previewWorkbenchStyles from '../../styles/preview-workbench.css?url';
 export function getStaticPaths() {
@@ -268,6 +303,28 @@ const demos = {
   'network-graph': NetworkGraphDemo,
   dendrogram: DendrogramDemo,
   fishbone: FishboneDemo,
+  tree: TreeDemo,
+  'tree-select': TreeSelectDemo,
+  divider: DividerDemo,
+  transfer: TransferDemo,
+  mentions: MentionsDemo,
+  rate: RateDemo,
+  'color-picker': ColorPickerDemo,
+  watermark: WatermarkDemo,
+  sender: SenderDemo,
+  suggestion: SuggestionDemo,
+  folder: FolderDemo,
+  'system-notification': SystemNotificationDemo,
+  funnel: FunnelDemo,
+  waterfall: WaterfallDemo,
+  bullet: BulletDemo,
+  'bidirectional-bar': BidirectionalBarDemo,
+  treemap: TreemapDemo,
+  sunburst: SunburstDemo,
+  'circle-packing': CirclePackingDemo,
+  sankey: SankeyDemo,
+  venn: VennDemo,
+  'word-cloud': WordCloudDemo,
 };
 // Hashed URLs of the route stylesheets; the component route contract decides which a route loads
 // and in which cascade order. The head links and the generated Astro example read the same list.
@@ -344,6 +401,19 @@ const stylesheetUrls: Record<string, string> = {
   'genux-prompts.css': promptsStyles,
   'genux-think.css': thinkStyles,
   'genux-graph.css': graphStyles,
+  'genux-tree.css': treeStyles,
+  'genux-tree-select.css': treeSelectStyles,
+  'genux-divider.css': dividerStyles,
+  'genux-transfer.css': transferStyles,
+  'genux-mentions.css': mentionsStyles,
+  'genux-rate.css': rateStyles,
+  'genux-color-picker.css': colorPickerStyles,
+  'genux-watermark.css': watermarkStyles,
+  'genux-composer.css': composerStyles,
+  'genux-folder.css': folderStyles,
+  'genux-chart-share.css': chartShareStyles,
+  'genux-chart-nest.css': chartNestStyles,
+  'genux-chart-relation.css': chartRelationStyles,
 };
 const routeSheets = routeStylesheets(component.slug).map(file => {
   const href = stylesheetUrls[file];
@@ -526,6 +596,32 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'network-graph' && <NetworkGraphDemo documentation client:load />}
             {component.slug === 'dendrogram' && <DendrogramDemo documentation client:load />}
             {component.slug === 'fishbone' && <FishboneDemo documentation client:load />}
+            {component.slug === 'tree' && <TreeDemo documentation client:load />}
+            {component.slug === 'tree-select' && <TreeSelectDemo documentation client:load />}
+            {component.slug === 'divider' && <DividerDemo documentation client:load />}
+            {component.slug === 'transfer' && <TransferDemo documentation client:load />}
+            {component.slug === 'mentions' && <MentionsDemo documentation client:load />}
+            {component.slug === 'rate' && <RateDemo documentation client:load />}
+            {component.slug === 'color-picker' && <ColorPickerDemo documentation client:load />}
+            {component.slug === 'watermark' && <WatermarkDemo documentation client:load />}
+            {component.slug === 'sender' && <SenderDemo documentation client:load />}
+            {component.slug === 'suggestion' && <SuggestionDemo documentation client:load />}
+            {component.slug === 'folder' && <FolderDemo documentation client:load />}
+            {component.slug === 'system-notification' && (
+              <SystemNotificationDemo documentation client:load />
+            )}
+            {component.slug === 'funnel' && <FunnelDemo documentation client:load />}
+            {component.slug === 'waterfall' && <WaterfallDemo documentation client:load />}
+            {component.slug === 'bullet' && <BulletDemo documentation client:load />}
+            {component.slug === 'bidirectional-bar' && (
+              <BidirectionalBarDemo documentation client:load />
+            )}
+            {component.slug === 'treemap' && <TreemapDemo documentation client:load />}
+            {component.slug === 'sunburst' && <SunburstDemo documentation client:load />}
+            {component.slug === 'circle-packing' && <CirclePackingDemo documentation client:load />}
+            {component.slug === 'sankey' && <SankeyDemo documentation client:load />}
+            {component.slug === 'venn' && <VennDemo documentation client:load />}
+            {component.slug === 'word-cloud' && <WordCloudDemo documentation client:load />}
           </div>
           <noscript>
             <p>

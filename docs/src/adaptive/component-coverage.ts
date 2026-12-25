@@ -534,6 +534,138 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  sender: docOnly(
+    contract('ai', 'fluid-fill', 'docs/src/react/GenUXSender.tsx', {
+      activation: 'native-control',
+      caret: 'owns-caret',
+    }),
+  ),
+  suggestion: docOnly(
+    contract('ai', 'fluid-fill', 'docs/src/react/GenUXSuggestion.tsx', {
+      activation: 'native-control',
+      caret: 'owns-caret',
+      composite: 'combobox',
+    }),
+  ),
+  funnel: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXFunnel.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  waterfall: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXWaterfall.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  bullet: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXBullet.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  'bidirectional-bar': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXBidirectionalBar.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  treemap: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXTreemap.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  sunburst: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXSunburst.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  'circle-packing': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXCirclePacking.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  sankey: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXSankey.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  venn: docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXVenn.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  'word-cloud': docOnly(
+    contract('data', 'scroll-region', 'docs/src/react/GenUXWordCloud.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  folder: docOnly(
+    contract('ai', 'split-panes', 'docs/src/react/GenUXFolder.tsx', {
+      activation: 'semantic-click',
+      composite: 'disclosure',
+    }),
+  ),
+  'system-notification': docOnly(
+    contract('feedback', 'inline-intrinsic', 'docs/src/react/GenUXSystemNotification.tsx', {
+      activation: 'semantic-click',
+    }),
+  ),
+  watermark: docOnly(
+    contract('feedback', 'fluid-fill', 'docs/src/react/GenUXWatermark.tsx', {
+      activation: 'none',
+    }),
+  ),
+  'color-picker': docOnly(
+    contract('field', 'stack-to-row', 'docs/src/react/GenUXColorPicker.tsx', {
+      activation: 'native-control',
+      caret: 'owns-caret',
+    }),
+  ),
+  rate: docOnly(
+    contract('choice', 'wrap-flow', 'docs/src/react/GenUXRate.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  mentions: docOnly(
+    contract('field', 'fluid-fill', 'docs/src/react/GenUXMentions.tsx', {
+      activation: 'native-control',
+      caret: 'owns-caret',
+      composite: 'combobox',
+    }),
+  ),
+  transfer: docOnly(
+    contract('field', 'stack-to-row', 'docs/src/react/GenUXTransfer.tsx', {
+      activation: 'native-control',
+      composite: 'checkbox-group',
+    }),
+  ),
+  divider: docOnly(
+    contract('content', 'fluid-fill', 'docs/src/react/GenUXDivider.tsx', {
+      activation: 'none',
+      composite: 'separator',
+    }),
+  ),
+  'tree-select': docOnly(
+    contract('field', 'fluid-fill', 'docs/src/react/GenUXTreeSelect.tsx', {
+      activation: 'native-control',
+      composite: 'disclosure',
+    }),
+  ),
+  tree: docOnly(
+    contract('navigation', 'scroll-region', 'docs/src/react/GenUXTree.tsx', {
+      activation: 'semantic-click',
+      composite: 'disclosure',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

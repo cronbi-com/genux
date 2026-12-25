@@ -45,6 +45,28 @@ import { mindMapComponents } from './catalog-mind-map';
 import { networkGraphComponents } from './catalog-network-graph';
 import { dendrogramComponents } from './catalog-dendrogram';
 import { fishboneComponents } from './catalog-fishbone';
+import { treeComponent } from './catalog-tree';
+import { treeSelectComponent } from './catalog-tree-select';
+import { dividerComponent } from './catalog-divider';
+import { transferComponent } from './catalog-transfer';
+import { mentionsComponent } from './catalog-mentions';
+import { rateComponent } from './catalog-rate';
+import { colorPickerComponent } from './catalog-color-picker';
+import { watermarkComponent } from './catalog-watermark';
+import { senderComponent } from './catalog-sender';
+import { suggestionComponent } from './catalog-suggestion';
+import { folderComponent } from './catalog-folder';
+import { systemNotificationComponent } from './catalog-system-notification';
+import { funnelComponent } from './catalog-funnel';
+import { waterfallComponent } from './catalog-waterfall';
+import { bulletComponent } from './catalog-bullet';
+import { bidirectionalBarComponent } from './catalog-bidirectional-bar';
+import { treemapComponent } from './catalog-treemap';
+import { sunburstComponent } from './catalog-sunburst';
+import { circlePackingComponent } from './catalog-circle-packing';
+import { sankeyComponent } from './catalog-sankey';
+import { vennComponent } from './catalog-venn';
+import { wordCloudComponent } from './catalog-word-cloud';
 
 export type ComponentDoc = {
   slug: string;
@@ -3766,4 +3788,26 @@ export default function PeerCards() {
   ...networkGraphComponents,
   ...dendrogramComponents,
   ...fishboneComponents,
+  treeComponent,
+  treeSelectComponent,
+  dividerComponent,
+  transferComponent,
+  mentionsComponent,
+  rateComponent,
+  colorPickerComponent,
+  watermarkComponent,
+  senderComponent,
+  suggestionComponent,
+  folderComponent,
+  systemNotificationComponent,
+  funnelComponent,
+  waterfallComponent,
+  bulletComponent,
+  bidirectionalBarComponent,
+  treemapComponent,
+  sunburstComponent,
+  circlePackingComponent,
+  sankeyComponent,
+  vennComponent,
+  wordCloudComponent,
 ];

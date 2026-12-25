@@ -712,4 +712,212 @@ export const componentCovers: Readonly<Record<string, string>> = {
     path('M40 20l16 28M74 20l16 28M40 76l16-28M74 76l16-28M34 34h14M68 34h14M34 62h14M68 62h14') +
     box(116, 38, 28, 20, 'main') +
     text(123, 46, 14, 'on'),
+
+  // Trees, pickers and chat input
+  tree:
+    path('M41 26v46M41 38h11M41 72h11M57 44v12M57 56h11') +
+    box(35, 12, 12, 12, 'main') +
+    text(53, 16, 48, 'strong') +
+    box(51, 32, 12, 12, 'tint') +
+    text(69, 36, 44) +
+    box(67, 50, 60, 12, 'tint') +
+    text(73, 54, 40, 'main') +
+    box(51, 66, 12, 12, 'plate') +
+    text(69, 70, 36),
+  'tree-select':
+    field(10) +
+    chevron(122, 20) +
+    box(28, 34, 104, 52, 'edge') +
+    chevron(38, 44) +
+    text(47, 42, 44, 'strong') +
+    box(45, 51, 84, 13, 'tint') +
+    text(52, 56, 48, 'main') +
+    text(52, 72, 36),
+  divider:
+    text(30, 16, 100) +
+    text(30, 26, 72) +
+    path('M24 48h36M100 48h36') +
+    text(67, 46, 26, 'main') +
+    text(30, 66, 100) +
+    text(30, 76, 58),
+  transfer:
+    each(
+      [18, 94],
+      (x, side) =>
+        box(x, 14, 48, 68, 'edge') +
+        box(x, 14, 48, 13, 'plate') +
+        text(x + 7, 19, 22) +
+        each([33, 48, 63], (y, i) =>
+          i < 2 || side === 0
+            ? box(x + 6, y, 9, 9, i === side ? 'main' : 'edge', 2) + text(x + 20, y + 3, 20)
+            : '',
+        ),
+    ) +
+    box(72, 30, 16, 16, 'main') +
+    path('M78 34l4 4-4 4', 'stroke-on') +
+    box(72, 50, 16, 16, 'edge') +
+    path('M82 54l-4 4 4 4'),
+  mentions:
+    box(28, 10, 104, 30, 'edge') +
+    text(36, 18, 34) +
+    box(74, 15, 40, 11, 'tint') +
+    text(79, 18, 30, 'main') +
+    text(36, 30, 24) +
+    box(56, 44, 76, 42, 'edge') +
+    box(59, 47, 70, 17, 'tint') +
+    dot(69, 55.5, 5) +
+    text(80, 54, 38, 'main') +
+    dot(69, 75, 5, 'text') +
+    text(80, 73, 30),
+  rate: each([28, 54, 80, 106, 132], (x, i) =>
+    path(
+      `M${x} 36l3.500 7.500 8 1-6 5.500 1.600 8-7.100-4-7.100 4 1.600-8-6-5.500 8-1z`,
+      i < 3 ? 'main' : 'plate',
+    ),
+  ),
+  'color-picker':
+    box(34, 10, 92, 76, 'edge') +
+    box(41, 17, 78, 34, 'tint') +
+    path('M41 51l78-34v31a3 3 0 0 1-3 3z', 'main') +
+    dot(92, 30, 5, 'edge') +
+    box(41, 58, 58, 6, 'plate') +
+    box(41, 58, 34, 6, 'main') +
+    dot(75, 61, 5, 'edge-main') +
+    box(105, 57, 14, 21, 'main') +
+    text(41, 73, 44),
+  watermark:
+    windowFrame +
+    each(
+      [
+        [38, 38],
+        [78, 38],
+        [118, 38],
+        [38, 70],
+        [78, 70],
+        [118, 70],
+      ] as const,
+      ([x, y]) => path(`M${x - 7} ${y}l18-12`, 'flow'),
+    ) +
+    text(34, 22, 54, 'strong') +
+    text(34, 48, 84) +
+    text(34, 58, 62),
+  sender:
+    box(20, 24, 120, 48, 'edge-main') +
+    path('M29 33v9', 'stroke-main') +
+    text(34, 36, 56) +
+    dot(33, 60, 6, 'plate') +
+    dot(49, 60, 6, 'plate') +
+    dot(126, 58, 9) +
+    path('M126 62v-8M122.500 57.500l3.500-3.500 3.500 3.500', 'stroke-on'),
+  suggestion:
+    box(24, 10, 82, 46, 'edge') +
+    box(27, 13, 76, 13, 'tint') +
+    text(33, 18, 42, 'main') +
+    text(33, 32, 54) +
+    text(33, 44, 34) +
+    box(24, 62, 112, 22, 'edge') +
+    path('M33 78l5-10', 'stroke-main') +
+    text(44, 71, 24) +
+    dot(125, 73, 6),
+  folder:
+    windowFrame +
+    path('M70 12v72') +
+    path('M31 22h7l3 3h9v9H31z', 'main') +
+    text(54, 27, 11) +
+    path('M37 40v32M37 49h5M37 65h5') +
+    text(46, 47, 18) +
+    text(46, 63, 14) +
+    text(79, 22, 30, 'strong') +
+    text(79, 36, 46) +
+    text(84, 47, 34, 'main') +
+    text(84, 58, 40) +
+    text(79, 69, 24),
+  'system-notification':
+    box(16, 12, 104, 66, 'edge') +
+    box(16, 12, 104, 11, 'plate') +
+    dot(23, 17.5, 2, 'text') +
+    dot(30, 17.5, 2, 'text') +
+    box(66, 38, 80, 36, 'edge-main') +
+    box(73, 46, 18, 18, 'main') +
+    path('M78 58h8M79 58v-3a3 3 0 0 1 6 0v3', 'stroke-on') +
+    text(98, 47, 36, 'strong') +
+    text(98, 57, 40),
+
+  // More charts
+  funnel:
+    path('M30 14h100l-14 20H44z', 'main') +
+    path('M46 37h68l-12 20H58z', 'tint') +
+    path('M60 60h40l-9 20H69z', 'main'),
+  waterfall:
+    axes +
+    path('M52 50h6M72 34h6M92 42h6M112 26h6') +
+    box(36, 50, 16, 30, 'main', 1) +
+    box(56, 34, 16, 16, 'tint', 1) +
+    box(76, 34, 16, 8, 'text', 1) +
+    box(96, 26, 16, 16, 'tint', 1) +
+    box(116, 26, 16, 54, 'main', 1),
+  bullet: each(
+    [16, 41, 66],
+    (y, i) =>
+      box(24, y, 112, 15, 'plate', 1) +
+      box(24, y, [78, 64, 90][i]!, 15, 'tint', 1) +
+      box(24, y + 5, [60, 74, 48][i]!, 5, 'main', 1) +
+      box([88, 66, 104][i]!, y + 1, 3, 13, 'strong', 0),
+  ),
+  'bidirectional-bar':
+    each([14, 32, 50, 68], (y, i) => {
+      const left = [44, 30, 52, 22][i]!;
+      return (
+        box(79 - left, y, left, 12, 'main', 1) + box(81, y, [30, 48, 38, 26][i]!, 12, 'tint', 1)
+      );
+    }) + path('M80 8v80'),
+  treemap:
+    box(24, 12, 52, 72, 'main') +
+    text(31, 20, 24, 'on') +
+    box(79, 12, 57, 38, 'tint') +
+    text(86, 20, 24, 'main') +
+    box(79, 53, 32, 31) +
+    box(114, 53, 22, 14, 'tint') +
+    box(114, 70, 22, 14),
+  sunburst:
+    path('M80 8a40 40 0 0 1 40 40H80z', 'tint') +
+    path('M80 88a40 40 0 0 1-40-40h40z', 'tint') +
+    path('M120 48a40 40 0 0 1-40 40V48z', 'plate') +
+    path('M80 22a26 26 0 0 1 0 52z', 'main') +
+    path('M80 74a26 26 0 0 1 0-52z', 'text') +
+    path('M80 8v80M40 48h80', 'edge') +
+    dot(80, 48, 12, 'edge'),
+  'circle-packing':
+    dot(80, 48, 40, 'plate') +
+    dot(66, 40, 21, 'tint') +
+    dot(59, 37, 9) +
+    dot(76, 45, 7) +
+    dot(101, 58, 14, 'tint') +
+    dot(101, 58, 7) +
+    dot(99, 30, 8, 'text') +
+    dot(72, 74, 8, 'text'),
+  sankey:
+    path('M30 27C80 27 80 27 130 27', 'flow-wide') +
+    path('M30 39C80 39 80 62 130 62', 'flow') +
+    path('M30 70C80 70 80 71 130 71', 'flow-wide') +
+    box(24, 18, 7, 26, 'main', 1) +
+    box(24, 60, 7, 20, 'main', 1) +
+    box(129, 18, 7, 18, 'main', 1) +
+    box(129, 57, 7, 23, 'main', 1),
+  venn:
+    dot(62, 48, 32, 'tint') +
+    dot(98, 48, 32, 'plate') +
+    path('M80 21.500a32 32 0 0 1 0 53 32 32 0 0 1 0-53z', 'main') +
+    text(40, 46, 18, 'main') +
+    text(103, 46, 18),
+  'word-cloud':
+    box(46, 40, 68, 13, 'main', 4) +
+    box(32, 26, 40, 9, 'text', 4) +
+    box(78, 24, 48, 10, 'tint', 4) +
+    box(56, 13, 34, 7, 'text', 3) +
+    box(24, 44, 17, 6, 'tint', 3) +
+    box(119, 42, 19, 7, 'text', 3) +
+    box(34, 59, 50, 9, 'tint', 4) +
+    box(90, 58, 34, 8, 'strong', 4) +
+    box(58, 74, 44, 7, 'text', 3),
 };

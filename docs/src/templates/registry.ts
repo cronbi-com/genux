@@ -83,6 +83,28 @@ import MindMap, * as MindMapPage from './components/MindMap';
 import NetworkGraph, * as NetworkGraphPage from './components/NetworkGraph';
 import Dendrogram, * as DendrogramPage from './components/Dendrogram';
 import Fishbone, * as FishbonePage from './components/Fishbone';
+import Tree, * as TreePage from './components/Tree';
+import TreeSelect, * as TreeSelectPage from './components/TreeSelect';
+import Divider, * as DividerPage from './components/Divider';
+import Transfer, * as TransferPage from './components/Transfer';
+import Mentions, * as MentionsPage from './components/Mentions';
+import Rate, * as RatePage from './components/Rate';
+import ColorPicker, * as ColorPickerPage from './components/ColorPicker';
+import Watermark, * as WatermarkPage from './components/Watermark';
+import Sender, * as SenderPage from './components/Sender';
+import Suggestion, * as SuggestionPage from './components/Suggestion';
+import Folder, * as FolderPage from './components/Folder';
+import SystemNotification, * as SystemNotificationPage from './components/SystemNotification';
+import Funnel, * as FunnelPage from './components/Funnel';
+import Waterfall, * as WaterfallPage from './components/Waterfall';
+import Bullet, * as BulletPage from './components/Bullet';
+import BidirectionalBar, * as BidirectionalBarPage from './components/BidirectionalBar';
+import Treemap, * as TreemapPage from './components/Treemap';
+import Sunburst, * as SunburstPage from './components/Sunburst';
+import CirclePacking, * as CirclePackingPage from './components/CirclePacking';
+import Sankey, * as SankeyPage from './components/Sankey';
+import Venn, * as VennPage from './components/Venn';
+import WordCloud, * as WordCloudPage from './components/WordCloud';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -586,6 +608,138 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: FishbonePage.title,
     description: FishbonePage.description,
     sourcePath: 'docs/src/templates/components/Fishbone.tsx',
+  },
+  tree: {
+    Template: Tree,
+    title: TreePage.title,
+    description: TreePage.description,
+    sourcePath: 'docs/src/templates/components/Tree.tsx',
+  },
+  'tree-select': {
+    Template: TreeSelect,
+    title: TreeSelectPage.title,
+    description: TreeSelectPage.description,
+    sourcePath: 'docs/src/templates/components/TreeSelect.tsx',
+  },
+  divider: {
+    Template: Divider,
+    title: DividerPage.title,
+    description: DividerPage.description,
+    sourcePath: 'docs/src/templates/components/Divider.tsx',
+  },
+  transfer: {
+    Template: Transfer,
+    title: TransferPage.title,
+    description: TransferPage.description,
+    sourcePath: 'docs/src/templates/components/Transfer.tsx',
+  },
+  mentions: {
+    Template: Mentions,
+    title: MentionsPage.title,
+    description: MentionsPage.description,
+    sourcePath: 'docs/src/templates/components/Mentions.tsx',
+  },
+  rate: {
+    Template: Rate,
+    title: RatePage.title,
+    description: RatePage.description,
+    sourcePath: 'docs/src/templates/components/Rate.tsx',
+  },
+  'color-picker': {
+    Template: ColorPicker,
+    title: ColorPickerPage.title,
+    description: ColorPickerPage.description,
+    sourcePath: 'docs/src/templates/components/ColorPicker.tsx',
+  },
+  watermark: {
+    Template: Watermark,
+    title: WatermarkPage.title,
+    description: WatermarkPage.description,
+    sourcePath: 'docs/src/templates/components/Watermark.tsx',
+  },
+  sender: {
+    Template: Sender,
+    title: SenderPage.title,
+    description: SenderPage.description,
+    sourcePath: 'docs/src/templates/components/Sender.tsx',
+  },
+  suggestion: {
+    Template: Suggestion,
+    title: SuggestionPage.title,
+    description: SuggestionPage.description,
+    sourcePath: 'docs/src/templates/components/Suggestion.tsx',
+  },
+  folder: {
+    Template: Folder,
+    title: FolderPage.title,
+    description: FolderPage.description,
+    sourcePath: 'docs/src/templates/components/Folder.tsx',
+  },
+  'system-notification': {
+    Template: SystemNotification,
+    title: SystemNotificationPage.title,
+    description: SystemNotificationPage.description,
+    sourcePath: 'docs/src/templates/components/SystemNotification.tsx',
+  },
+  funnel: {
+    Template: Funnel,
+    title: FunnelPage.title,
+    description: FunnelPage.description,
+    sourcePath: 'docs/src/templates/components/Funnel.tsx',
+  },
+  waterfall: {
+    Template: Waterfall,
+    title: WaterfallPage.title,
+    description: WaterfallPage.description,
+    sourcePath: 'docs/src/templates/components/Waterfall.tsx',
+  },
+  bullet: {
+    Template: Bullet,
+    title: BulletPage.title,
+    description: BulletPage.description,
+    sourcePath: 'docs/src/templates/components/Bullet.tsx',
+  },
+  'bidirectional-bar': {
+    Template: BidirectionalBar,
+    title: BidirectionalBarPage.title,
+    description: BidirectionalBarPage.description,
+    sourcePath: 'docs/src/templates/components/BidirectionalBar.tsx',
+  },
+  treemap: {
+    Template: Treemap,
+    title: TreemapPage.title,
+    description: TreemapPage.description,
+    sourcePath: 'docs/src/templates/components/Treemap.tsx',
+  },
+  sunburst: {
+    Template: Sunburst,
+    title: SunburstPage.title,
+    description: SunburstPage.description,
+    sourcePath: 'docs/src/templates/components/Sunburst.tsx',
+  },
+  'circle-packing': {
+    Template: CirclePacking,
+    title: CirclePackingPage.title,
+    description: CirclePackingPage.description,
+    sourcePath: 'docs/src/templates/components/CirclePacking.tsx',
+  },
+  sankey: {
+    Template: Sankey,
+    title: SankeyPage.title,
+    description: SankeyPage.description,
+    sourcePath: 'docs/src/templates/components/Sankey.tsx',
+  },
+  venn: {
+    Template: Venn,
+    title: VennPage.title,
+    description: VennPage.description,
+    sourcePath: 'docs/src/templates/components/Venn.tsx',
+  },
+  'word-cloud': {
+    Template: WordCloud,
+    title: WordCloudPage.title,
+    description: WordCloudPage.description,
+    sourcePath: 'docs/src/templates/components/WordCloud.tsx',
   },
 };
 

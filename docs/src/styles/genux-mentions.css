@@ -1,0 +1,85 @@
+.genux-demo .genux-mentions,
+.genux-demo .genux-mentions-example {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-body, 400);
+}
+.genux-demo .genux-mentions-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  max-width: 520px;
+  margin-inline: auto;
+}
+.genux-demo .genux-mentions {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+.genux-demo .genux-mentions > label {
+  font-weight: var(--font-weight-label, 400);
+}
+.genux-demo .genux-mentions > p,
+.genux-demo .genux-mentions-example > p {
+  margin: 0;
+  color: var(--muted);
+}
+.genux-demo .genux-mentions > p[role='alert'] {
+  color: var(--error);
+}
+.genux-demo .genux-mentions .ant-mentions {
+  min-width: 0;
+  width: 100%;
+  border-radius: var(--radius);
+  font-size: inherit;
+}
+.genux-demo .genux-mentions .ant-mentions > textarea {
+  min-width: 0;
+  font-size: inherit;
+  line-height: inherit;
+  font-family: inherit;
+  color: var(--ink);
+  resize: vertical;
+}
+/* The suggestion list is a menu of people; each row keeps a usable target. */
+.genux-demo .genux-mentions-popup .ant-mentions-dropdown-menu-item {
+  min-height: var(--target-min, 48px);
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-size: var(--font-size-body, var(--text));
+}
+.genux-demo .genux-mentions-option {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-width: 0;
+  padding-block: var(--space-xs);
+}
+.genux-demo .genux-mentions-detail {
+  color: var(--muted);
+}
+.genux-demo .genux-mentions-popup .ant-mentions-dropdown-menu-item-disabled .genux-mentions-option {
+  color: var(--muted);
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-mentions-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

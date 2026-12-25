@@ -54,4 +54,17 @@
 @import '../../../docs/src/styles/genux-prompts.css';
 @import '../../../docs/src/styles/genux-think.css';
 @import '../../../docs/src/styles/genux-graph.css';
+@import '../../../docs/src/styles/genux-tree.css';
+@import '../../../docs/src/styles/genux-tree-select.css';
+@import '../../../docs/src/styles/genux-divider.css';
+@import '../../../docs/src/styles/genux-transfer.css';
+@import '../../../docs/src/styles/genux-mentions.css';
+@import '../../../docs/src/styles/genux-rate.css';
+@import '../../../docs/src/styles/genux-color-picker.css';
+@import '../../../docs/src/styles/genux-watermark.css';
+@import '../../../docs/src/styles/genux-composer.css';
+@import '../../../docs/src/styles/genux-folder.css';
+@import '../../../docs/src/styles/genux-chart-share.css';
+@import '../../../docs/src/styles/genux-chart-nest.css';
+@import '../../../docs/src/styles/genux-chart-relation.css';
 @import '../../../docs/src/styles/adaptive-components.scss';

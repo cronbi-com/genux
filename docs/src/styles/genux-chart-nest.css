@@ -1,0 +1,134 @@
+.genux-demo .genux-nest,
+.genux-demo .genux-nest-example {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-body, 400);
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-nest-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  max-width: 720px;
+  margin-inline: auto;
+}
+.genux-demo .genux-nest {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+/* The plot scrolls inside its own box; the page never scrolls sideways for a wide chart. */
+.genux-demo .genux-nest-plot {
+  min-width: 0;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: var(--space-sm);
+}
+.genux-demo .genux-nest-plot svg {
+  display: block;
+  width: 100%;
+  min-width: 100%;
+  height: 300px;
+}
+.genux-demo .genux-nest-reading {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.genux-demo .genux-nest-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+/* A deeper part is indented in the control list, so the level is visible without colour. */
+.genux-demo .genux-nest-controls label[data-depth='1'] {
+  margin-inline-start: var(--space-md);
+}
+.genux-demo .genux-nest-controls label[data-depth='2'] {
+  margin-inline-start: var(--space-lg);
+}
+
+/* Treemap: a branch keeps an outline so its boundary is visible over its children. */
+.genux-demo .genux-treemap-cell {
+  stroke: var(--panel);
+  stroke-width: 0.4;
+}
+.genux-demo .genux-treemap-branch {
+  fill: var(--muted);
+  opacity: 0.35;
+}
+.genux-demo .genux-treemap-leaf {
+  fill: var(--accent);
+  opacity: 0.7;
+}
+.genux-demo .genux-treemap-active {
+  opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+
+/* Sunburst: one ring per level, with the active segment outlined as well as filled. */
+.genux-demo .genux-sunburst-segment {
+  stroke: var(--panel);
+  stroke-width: 0.4;
+}
+.genux-demo .genux-sunburst-branch {
+  fill: var(--muted);
+  opacity: 0.45;
+}
+.genux-demo .genux-sunburst-leaf {
+  fill: var(--accent);
+  opacity: 0.75;
+}
+.genux-demo .genux-sunburst-active {
+  opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+
+/* Circle packing: only the area carries the amount; the ring placement is presentation. */
+.genux-demo .genux-circle-packing-node {
+  stroke: var(--panel);
+  stroke-width: 0.4;
+}
+.genux-demo .genux-circle-packing-branch {
+  fill: var(--muted);
+  opacity: 0.3;
+}
+.genux-demo .genux-circle-packing-leaf {
+  fill: var(--accent);
+  opacity: 0.7;
+}
+.genux-demo .genux-circle-packing-active {
+  opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genux-demo .genux-nest-plot * {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-nest-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

@@ -104,6 +104,28 @@ const CATALOG_SLUGS = Object.freeze([
   'network-graph',
   'dendrogram',
   'fishbone',
+  'tree',
+  'tree-select',
+  'divider',
+  'transfer',
+  'mentions',
+  'rate',
+  'color-picker',
+  'watermark',
+  'sender',
+  'suggestion',
+  'folder',
+  'system-notification',
+  'funnel',
+  'waterfall',
+  'bullet',
+  'bidirectional-bar',
+  'treemap',
+  'sunburst',
+  'circle-packing',
+  'sankey',
+  'venn',
+  'word-cloud',
 ]);
 
 const pick = (source, keys) => Object.fromEntries(keys.map(key => [key, source?.[key]]));
@@ -679,7 +701,7 @@ test('server hints fall back to the SSR baseline and every GenUX component and c
   assert.deepStrictEqual(
     Object.keys(DOC_SLUG_COVERAGE).sort(),
     [...CATALOG_SLUGS].sort(),
-    'all 82 documented catalog slugs keep coverage',
+    'all 104 documented catalog slugs keep coverage',
   );
   assert.doesNotThrow(
     () => assertAdaptiveCoverage(names, CATALOG_SLUGS),
