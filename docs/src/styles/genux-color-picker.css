@@ -1,0 +1,97 @@
+.genux-demo .genux-color-picker,
+.genux-demo .genux-color-picker-example {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-body, 400);
+}
+.genux-demo .genux-color-picker-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  max-width: 480px;
+  margin-inline: auto;
+}
+.genux-demo .genux-color-picker {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+.genux-demo .genux-color-picker > span:first-child {
+  font-weight: var(--font-weight-label, 400);
+}
+.genux-demo .genux-color-picker > p,
+.genux-demo .genux-color-picker-example > p {
+  margin: 0;
+  color: var(--muted);
+}
+/* The swatch trigger and the typed value sit on one row and wrap together. */
+.genux-demo .genux-color-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.genux-demo .genux-color-picker-row .ant-color-picker-trigger {
+  min-width: var(--target-min, 48px);
+  min-height: var(--target-min, 48px);
+  border-radius: var(--radius);
+  border-color: var(--line);
+  font-size: inherit;
+}
+.genux-demo .genux-color-picker-hex {
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+  flex: 1 1 160px;
+}
+.genux-demo .genux-color-picker-hex > span {
+  color: var(--muted);
+}
+.genux-demo .genux-color-picker-hex input {
+  min-width: 0;
+  width: 100%;
+  min-height: var(--genux-component-height, 56px);
+  padding-inline: var(--space-sm);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: max(14px, var(--font-size-code, var(--text)));
+  text-transform: uppercase;
+}
+.genux-demo .genux-color-picker-hex input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+.genux-demo .genux-color-picker-sample {
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--space-md);
+}
+/* Preset swatches keep their own targets inside the panel. */
+.genux-demo .genux-color-picker-popup .ant-color-picker-presets-color {
+  min-width: var(--slot-size, 32px);
+  min-height: var(--slot-size, 32px);
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-color-picker-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

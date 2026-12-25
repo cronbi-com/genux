@@ -534,6 +534,12 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  'color-picker': docOnly(
+    contract('field', 'stack-to-row', 'docs/src/react/GenUXColorPicker.tsx', {
+      activation: 'native-control',
+      caret: 'owns-caret',
+    }),
+  ),
   rate: docOnly(
     contract('choice', 'wrap-flow', 'docs/src/react/GenUXRate.tsx', {
       activation: 'native-control',

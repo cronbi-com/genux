@@ -103,6 +103,7 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   transfer: () => import('../react/TransferDemo'),
   mentions: () => import('../react/MentionsDemo'),
   rate: () => import('../react/RateDemo'),
+  'color-picker': () => import('../react/ColorPickerDemo'),
 };
 
 export const previewRegistry: Readonly<Record<string, PreviewEntry>> = Object.fromEntries(

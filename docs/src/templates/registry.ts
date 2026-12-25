@@ -89,6 +89,7 @@ import Divider, * as DividerPage from './components/Divider';
 import Transfer, * as TransferPage from './components/Transfer';
 import Mentions, * as MentionsPage from './components/Mentions';
 import Rate, * as RatePage from './components/Rate';
+import ColorPicker, * as ColorPickerPage from './components/ColorPicker';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -628,6 +629,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: RatePage.title,
     description: RatePage.description,
     sourcePath: 'docs/src/templates/components/Rate.tsx',
+  },
+  'color-picker': {
+    Template: ColorPicker,
+    title: ColorPickerPage.title,
+    description: ColorPickerPage.description,
+    sourcePath: 'docs/src/templates/components/ColorPicker.tsx',
   },
 };
 

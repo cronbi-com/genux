@@ -251,3 +251,32 @@ test('Rate keeps the score and its meaning in text and clamps a value outside th
   assert.equal(text(h.document.querySelector('output')), '3', 'the score updates immediately');
   assert.equal(status(0), '3 of 5 · Acceptable', 'the score and its meaning stay in text');
 });
+
+test('ColorPicker commits only a complete hex value and announces a preset by its name', async t => {
+  const h = await mount(
+    t,
+    `import GenUXColorPicker from '../src/react/GenUXColorPicker';
+    const presets=[{label:'Brand',colors:['#2F6FEB','#1F9D55'],names:['Studio blue','Release green']}];
+    export default function Demo(){const[color,setColor]=useState('#2F6FEB');
+    return <GenUXProvider appearance="docs"><GenUXColorPicker allowClear label="Collection colour" value={color} onChange={setColor} presets={presets}/>
+    <output>{String(color)}</output></GenUXProvider>}`,
+  );
+  const output = () => text(h.document.querySelector('output'));
+  const hex = h.document.querySelector('.genux-color-picker-hex input');
+  const status = h.document.querySelector('.genux-color-picker [role="status"]');
+  assert.equal(hex.value, '#2F6FEB', 'the committed colour is readable as text');
+  assert.equal(text(status), 'Chosen colour: Studio blue (#2F6FEB)');
+
+  // A partial value stays in the field and never commits a guessed colour.
+  await h.type(hex, '#1F9');
+  assert.equal(output(), '#2F6FEB', 'an incomplete hex keeps the committed colour');
+  assert.equal(hex.getAttribute('aria-invalid'), 'true');
+  await h.type(hex, '#1f9d55');
+  assert.equal(output(), '#1F9D55', 'a complete hex commits in upper case');
+  assert.equal(text(status), 'Chosen colour: Release green (#1F9D55)');
+  assert.equal(hex.hasAttribute('aria-invalid'), false);
+
+  // An unnamed colour falls back to the value itself rather than an empty announcement.
+  await h.type(hex, '#123456');
+  assert.equal(text(status), 'Chosen colour: #123456');
+});

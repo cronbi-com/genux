@@ -108,6 +108,7 @@ import dividerDocs from './divider.json';
 import transferDocs from './transfer.json';
 import mentionsDocs from './mentions.json';
 import rateDocs from './rate.json';
+import colorPickerDocs from './color-picker.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
@@ -137,6 +138,7 @@ const messages: Readonly<Record<string, string>> = {
   ...transferDocs,
   ...mentionsDocs,
   ...rateDocs,
+  ...colorPickerDocs,
   ...exampleOptions,
   ...fabDocs,
   ...fabApi,
