@@ -551,6 +551,18 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-fishbone.ts'],
   },
+  sender: {
+    adapters: ['GenUXSender.tsx', 'GenUXXProvider.tsx'],
+    styles: ['genux-composer.css'],
+    tests: ['composer-additions'],
+    catalogFiles: ['catalog-sender.ts'],
+  },
+  suggestion: {
+    adapters: ['GenUXSuggestion.tsx', 'GenUXSender.tsx', 'GenUXXProvider.tsx'],
+    styles: ['genux-composer.css'],
+    tests: ['composer-additions'],
+    catalogFiles: ['catalog-suggestion.ts'],
+  },
   watermark: {
     adapters: ['GenUXWatermark.tsx'],
     styles: ['genux-watermark.css'],

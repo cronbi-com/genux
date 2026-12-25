@@ -91,6 +91,8 @@ import Mentions, * as MentionsPage from './components/Mentions';
 import Rate, * as RatePage from './components/Rate';
 import ColorPicker, * as ColorPickerPage from './components/ColorPicker';
 import Watermark, * as WatermarkPage from './components/Watermark';
+import Sender, * as SenderPage from './components/Sender';
+import Suggestion, * as SuggestionPage from './components/Suggestion';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -642,6 +644,18 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: WatermarkPage.title,
     description: WatermarkPage.description,
     sourcePath: 'docs/src/templates/components/Watermark.tsx',
+  },
+  sender: {
+    Template: Sender,
+    title: SenderPage.title,
+    description: SenderPage.description,
+    sourcePath: 'docs/src/templates/components/Sender.tsx',
+  },
+  suggestion: {
+    Template: Suggestion,
+    title: SuggestionPage.title,
+    description: SuggestionPage.description,
+    sourcePath: 'docs/src/templates/components/Suggestion.tsx',
   },
 };
 

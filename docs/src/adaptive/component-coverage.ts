@@ -534,6 +534,19 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  sender: docOnly(
+    contract('ai', 'fluid-fill', 'docs/src/react/GenUXSender.tsx', {
+      activation: 'native-control',
+      caret: 'owns-caret',
+    }),
+  ),
+  suggestion: docOnly(
+    contract('ai', 'fluid-fill', 'docs/src/react/GenUXSuggestion.tsx', {
+      activation: 'native-control',
+      caret: 'owns-caret',
+      composite: 'combobox',
+    }),
+  ),
   watermark: docOnly(
     contract('feedback', 'fluid-fill', 'docs/src/react/GenUXWatermark.tsx', {
       activation: 'none',

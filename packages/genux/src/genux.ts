@@ -42,3 +42,7 @@ export * from '../../../docs/src/react/GenUXPrompts';
 export { default as GenUXPrompts } from '../../../docs/src/react/GenUXPrompts';
 export * from '../../../docs/src/react/GenUXThink';
 export { default as GenUXThink } from '../../../docs/src/react/GenUXThink';
+export * from '../../../docs/src/react/GenUXSender';
+export { default as GenUXSender } from '../../../docs/src/react/GenUXSender';
+export * from '../../../docs/src/react/GenUXSuggestion';
+export { default as GenUXSuggestion } from '../../../docs/src/react/GenUXSuggestion';

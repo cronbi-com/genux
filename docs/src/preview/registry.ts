@@ -105,6 +105,8 @@ const loaders: Readonly<Record<string, () => Promise<DemoModule>>> = {
   rate: () => import('../react/RateDemo'),
   'color-picker': () => import('../react/ColorPickerDemo'),
   watermark: () => import('../react/WatermarkDemo'),
+  sender: () => import('../react/SenderDemo'),
+  suggestion: () => import('../react/SuggestionDemo'),
 };
 
 export const previewRegistry: Readonly<Record<string, PreviewEntry>> = Object.fromEntries(

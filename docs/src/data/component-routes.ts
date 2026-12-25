@@ -139,6 +139,8 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   rate: route('RateDemo', 'default', 'genux-rate'),
   'color-picker': route('ColorPickerDemo', 'default', 'genux-color-picker'),
   watermark: route('WatermarkDemo', 'default', 'genux-watermark'),
+  sender: route('SenderDemo', 'default', 'genux-composer'),
+  suggestion: route('SuggestionDemo', 'default', 'genux-composer'),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */
