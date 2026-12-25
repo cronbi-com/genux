@@ -1,0 +1,66 @@
+.genux-demo .genux-divider-shell {
+  display: contents;
+}
+.genux-demo .genux-divider-example {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 560px;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-body, 400);
+}
+.genux-demo .genux-divider-example p {
+  margin: 0;
+}
+.genux-demo .genux-divider.ant-divider {
+  border-color: var(--line);
+  color: var(--ink);
+  font-size: inherit;
+  line-height: inherit;
+}
+.genux-demo .genux-divider.ant-divider .ant-divider-inner-text {
+  color: var(--muted);
+  font-weight: var(--font-weight-label, 400);
+  font-size: inherit;
+}
+/* A vertical rail separates inline items and keeps its own minimum height. */
+.genux-demo .genux-divider.ant-divider-vertical {
+  height: auto;
+  align-self: stretch;
+  min-height: var(--space-lg);
+  border-inline-start-color: var(--line);
+  margin-inline: var(--space-sm);
+}
+.genux-demo .genux-divider-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  min-width: 0;
+}
+.genux-demo .genux-divider-row a {
+  min-height: var(--target-min, 48px);
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-divider-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

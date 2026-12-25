@@ -1,0 +1,147 @@
+.genux-demo .genux-relation,
+.genux-demo .genux-relation-example {
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-body, 400);
+  overflow-wrap: anywhere;
+}
+.genux-demo .genux-relation-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  max-width: 720px;
+  margin-inline: auto;
+}
+.genux-demo .genux-relation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+}
+/* The plot scrolls inside its own box; the page never scrolls sideways for a wide diagram. */
+.genux-demo .genux-relation-plot {
+  min-width: 0;
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: var(--space-sm);
+}
+.genux-demo .genux-relation-plot svg {
+  display: block;
+  width: 100%;
+  min-width: 100%;
+  height: 280px;
+}
+.genux-demo .genux-relation-reading {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.genux-demo .genux-relation-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  min-width: 0;
+}
+
+/* Sankey: a node is a solid bar, a flow a translucent ribbon outlined when it is read. */
+.genux-demo .genux-sankey-node {
+  fill: var(--ink);
+  opacity: 0.8;
+}
+.genux-demo .genux-sankey-flow {
+  fill: var(--accent);
+  opacity: 0.35;
+}
+.genux-demo .genux-sankey-flow.genux-sankey-active {
+  opacity: 0.85;
+  stroke: var(--ink);
+  stroke-width: 0.4;
+}
+
+/* Venn: the sets differ by outline style as well as by fill, so an overlap survives colour loss. */
+.genux-demo .genux-venn-set {
+  fill: var(--accent);
+  fill-opacity: 0.25;
+  stroke: var(--ink);
+  stroke-width: 0.6;
+}
+.genux-demo .genux-venn-set-1 {
+  fill: var(--muted);
+  stroke-dasharray: 3 2;
+}
+.genux-demo .genux-venn-set-2 {
+  fill: var(--ink);
+  fill-opacity: 0.15;
+  stroke-dasharray: 1 2;
+}
+.genux-demo .genux-venn-active {
+  fill-opacity: 0.45;
+  stroke-width: 1;
+}
+.genux-demo .genux-venn-swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--accent);
+}
+.genux-demo .genux-venn-swatch-1 {
+  background: var(--muted);
+  border-style: dashed;
+}
+.genux-demo .genux-venn-swatch-2 {
+  background: transparent;
+  border-style: dotted;
+}
+
+/* Word cloud: real text in the document flow, never below the project floor. */
+.genux-demo .genux-word-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-sm) var(--space-md);
+  margin: 0;
+  padding: var(--space-md);
+  list-style: none;
+  min-width: 0;
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.genux-demo .genux-word {
+  line-height: 1.2;
+  color: var(--ink);
+  font-weight: var(--font-weight-body, 400);
+}
+.genux-demo .genux-word-active {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: var(--font-weight-strong, 600);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .genux-demo .genux-relation-plot *,
+  .genux-demo .genux-word-cloud * {
+    transition: none;
+    animation: none;
+  }
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-relation-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}

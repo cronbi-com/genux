@@ -1,0 +1,80 @@
+.genux-demo .genux-rate,
+.genux-demo .genux-rate-example {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  font-size: var(--font-size-body, var(--text));
+  line-height: var(--line-height);
+  font-weight: var(--font-weight-body, 400);
+}
+.genux-demo .genux-rate-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  max-width: 480px;
+  margin-inline: auto;
+}
+.genux-demo .genux-rate {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+}
+.genux-demo .genux-rate > span:first-child {
+  font-weight: var(--font-weight-label, 400);
+}
+.genux-demo .genux-rate > span[role='status'],
+.genux-demo .genux-rate-example p {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.genux-demo .genux-rate .ant-rate {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  min-width: 0;
+  font-size: inherit;
+  color: var(--accent);
+}
+/* Each star keeps its own target; the scale wraps instead of shrinking the targets. */
+.genux-demo .genux-rate .ant-rate-star {
+  display: grid;
+  place-items: center;
+  min-width: var(--slot-size, 32px);
+  min-height: var(--slot-size, 32px);
+  margin: 0;
+}
+.genux-demo .genux-rate .ant-rate-star > div {
+  display: grid;
+  place-items: center;
+  min-width: var(--slot-size, 32px);
+  min-height: var(--slot-size, 32px);
+}
+.genux-demo .genux-rate .ant-rate-star .anticon {
+  font-size: max(20px, var(--font-size-body, var(--text)));
+}
+.genux-demo .genux-rate .ant-rate-disabled .ant-rate-star {
+  cursor: default;
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-demo .genux-rate .ant-rate-star > div {
+    transition: none;
+  }
+}
+
+/* Only the standalone preview has a fixed settings tab beside the sample. */
+@media (max-width: 840px) {
+  body[data-preview-body]:has([data-tweaker-page-trigger])
+    [data-profile='small']
+    .genux-rate-example {
+    width: min(
+      100%,
+      calc(
+        100vw - var(--preview-grid-margin) - var(--genux-tweaker-trigger-size, 48px) -
+          var(--space-sm)
+      )
+    );
+    margin-inline: 0;
+  }
+}
