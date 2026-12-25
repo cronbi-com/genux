@@ -607,11 +607,15 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'sender' && <SenderDemo documentation client:load />}
             {component.slug === 'suggestion' && <SuggestionDemo documentation client:load />}
             {component.slug === 'folder' && <FolderDemo documentation client:load />}
-            {component.slug === 'system-notification' && <SystemNotificationDemo documentation client:load />}
+            {component.slug === 'system-notification' && (
+              <SystemNotificationDemo documentation client:load />
+            )}
             {component.slug === 'funnel' && <FunnelDemo documentation client:load />}
             {component.slug === 'waterfall' && <WaterfallDemo documentation client:load />}
             {component.slug === 'bullet' && <BulletDemo documentation client:load />}
-            {component.slug === 'bidirectional-bar' && <BidirectionalBarDemo documentation client:load />}
+            {component.slug === 'bidirectional-bar' && (
+              <BidirectionalBarDemo documentation client:load />
+            )}
             {component.slug === 'treemap' && <TreemapDemo documentation client:load />}
             {component.slug === 'sunburst' && <SunburstDemo documentation client:load />}
             {component.slug === 'circle-packing' && <CirclePackingDemo documentation client:load />}

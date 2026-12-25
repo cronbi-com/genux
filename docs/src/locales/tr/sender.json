@@ -14,6 +14,8 @@
   "Press Enter to send, or Shift and Enter for a new line.": "Göndermek için Enter'a, yeni satır için Shift ve Enter'a basın.",
   "Press Shift and Enter to send; Enter starts a new line.": "Göndermek için Shift ve Enter'a basın; Enter yeni satır açar.",
   "Write a message. An empty message is never sent.": "Bir ileti yazın. Boş ileti hiçbir zaman gönderilmez.",
+  "Send message": "İletiyi gönder",
+  "Cancel sending": "Göndermeyi iptal et",
   "Sending key": "Gönderme tuşu",
   "Enter sends": "Enter gönderir",
   "Shift and Enter send": "Shift ve Enter gönderir",

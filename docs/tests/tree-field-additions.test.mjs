@@ -162,14 +162,23 @@ test('Transfer names its move actions, reports only the chosen keys and translat
     ['Add to chosen', 'Return to available'],
     'the move actions are named, not bare arrows',
   );
-  const row = name =>
-    [...h.document.querySelectorAll('.ant-transfer-list-content-item')].find(item =>
-      text(item).includes(name),
-    );
+  const box = name =>
+    [...h.document.querySelectorAll('.genux-transfer-rows label')]
+      .find(item => text(item).includes(name))
+      ?.querySelector('input[type="checkbox"]');
+  // GenUX owns the list body, so every check box is named by the item it checks.
+  assert.equal(
+    [...h.document.querySelectorAll('.genux-transfer-rows input[type="checkbox"]')].every(
+      input => text(input.closest('label')).length > 0,
+    ),
+    true,
+    'no check box ships without a name',
+  );
   // An unavailable row cannot be checked, so the move action stays inactive.
-  await h.click(row('Billing').querySelector('input[type="checkbox"]'));
+  assert.equal(box('Billing').disabled, true);
+  await h.click(box('Billing'));
   assert.equal(buttons[0].disabled, true, 'nothing is checked, so the move stays unavailable');
-  await h.click(row('Reviews').querySelector('input[type="checkbox"]'));
+  await h.click(box('Reviews'));
   assert.equal(buttons[0].disabled, false);
   await h.click(buttons[0]);
   assert.equal(output(), 'reviews', 'only the chosen keys reach the host');

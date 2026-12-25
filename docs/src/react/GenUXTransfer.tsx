@@ -95,8 +95,89 @@ export default function GenUXTransfer({
           selectCurrent: t('Select this page'),
           selectInvert: t('Invert the selection'),
         }}
+        // Native Transfer renders its own list rows, and neither the row check boxes nor the
+        // select-all box can be named through its API. GenUX owns the body instead, so every
+        // check box carries the name of the item it checks.
+        showSelectAll={false}
         classNames={{ root: 'genux-transfer-control' }}
-      />
+      >
+        {({
+          filteredItems,
+          selectedKeys,
+          onItemSelect,
+          onItemSelectAll,
+          showRemove,
+          onItemRemove,
+          disabled: listDisabled,
+        }) => {
+          const available = filteredItems.filter(item => !item.disabled);
+          const allChecked =
+            available.length > 0 && available.every(item => selectedKeys.includes(item.key));
+          return (
+            <div className="genux-transfer-body">
+              {!showRemove && available.length > 0 && (
+                <label className="genux-transfer-all">
+                  <input
+                    type="checkbox"
+                    checked={allChecked}
+                    disabled={blocked || listDisabled}
+                    onChange={() =>
+                      onItemSelectAll(
+                        available.map(item => item.key),
+                        !allChecked,
+                      )
+                    }
+                  />
+                  <span>{t('Select every item')}</span>
+                </label>
+              )}
+              <ul className="genux-transfer-rows">
+                {filteredItems.map(item => {
+                  const unavailable = blocked || listDisabled || item.disabled;
+                  return (
+                    <li key={String(item.key)}>
+                      {showRemove ? (
+                        <>
+                          <span className="genux-transfer-item">
+                            <span>{item.title}</span>
+                            {item.description && (
+                              <span className="genux-transfer-detail">{item.description}</span>
+                            )}
+                          </span>
+                          <button
+                            type="button"
+                            disabled={unavailable}
+                            aria-label={t('Return {item}', { item: String(item.title) })}
+                            onClick={() => onItemRemove?.([item.key])}
+                          >
+                            {t('Remove')}
+                          </button>
+                        </>
+                      ) : (
+                        <label>
+                          <input
+                            type="checkbox"
+                            checked={selectedKeys.includes(item.key)}
+                            disabled={unavailable}
+                            onChange={event => onItemSelect(item.key, event.target.checked)}
+                          />
+                          <span className="genux-transfer-item">
+                            <span>{item.title}</span>
+                            {item.description && (
+                              <span className="genux-transfer-detail">{item.description}</span>
+                            )}
+                          </span>
+                        </label>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+              {filteredItems.length === 0 && <p role="status">{t('No item matches')}</p>}
+            </div>
+          );
+        }}
+      </Transfer>
       <p id={id} role="status" aria-live="polite" aria-atomic="true">
         {blocked
           ? t('Moving items is unavailable. The current lists stay readable.')

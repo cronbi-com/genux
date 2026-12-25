@@ -95,6 +95,15 @@ export default function GenUXSender({
         placeholder={placeholder}
         autoSize={{ minRows: 2, maxRows }}
         components={{ input: NamedInput }}
+        // Native Sender renders its send and cancel actions as unnamed icon buttons, so the slot
+        // is rebuilt here with the same native components and a readable name on each.
+        suffix={(_node, { components }) =>
+          sending ? (
+            <components.LoadingButton aria-label={t('Cancel sending')} />
+          ) : (
+            <components.SendButton aria-label={t('Send message')} />
+          )
+        }
         footer={footer ? () => footer : undefined}
         classNames={{ root: 'genux-sender-control' }}
       />

@@ -42,6 +42,63 @@
   color: var(--ink);
   font-size: inherit;
 }
+/* GenUX owns the list body, so each row is a label around a named check box. */
+.genux-demo .genux-transfer-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-xs);
+  min-width: 0;
+  padding: var(--space-sm);
+}
+.genux-demo .genux-transfer-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.genux-demo .genux-transfer-rows li,
+.genux-demo .genux-transfer-all {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  min-height: var(--target-min, 48px);
+  border-radius: var(--radius);
+  padding-inline: var(--space-xs);
+}
+.genux-demo .genux-transfer-rows label,
+.genux-demo .genux-transfer-all {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: 0;
+  width: 100%;
+  min-height: var(--target-min, 48px);
+}
+.genux-demo .genux-transfer-rows input[type='checkbox'],
+.genux-demo .genux-transfer-all input[type='checkbox'] {
+  width: var(--slot-size, 32px);
+  height: var(--slot-size, 32px);
+  flex: 0 0 auto;
+  accent-color: var(--accent);
+}
+.genux-demo .genux-transfer-rows button {
+  margin-inline-start: auto;
+  min-height: var(--slot-size, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-size: inherit;
+  font-family: inherit;
+  padding-inline: var(--space-sm);
+}
+.genux-demo .genux-transfer-body > p {
+  margin: 0;
+  color: var(--muted);
+}
 .genux-demo .genux-transfer .ant-transfer-list-content-item {
   min-height: var(--target-min, 48px);
   display: flex;
