@@ -1209,9 +1209,24 @@ body .ant-modal-root .ant-modal-mask.ant-fade-leave-active {
 }
 .genux-select-popup.kit-date-popup .ant-picker-cell-inner {
   min-width: 2rem;
-  min-height: 2rem;
-  line-height: 2rem;
   font-size: var(--text);
+}
+.genux-select-popup.kit-date-popup .ant-picker-header button {
+  min-width: var(--target-min);
+}
+/* Only the calendar inside is painted; the popup root is as wide as the field. */
+.genux-select-popup.kit-date-popup {
+  background: transparent;
+  box-shadow: none;
+}
+/* A day calendar takes the field width. Zero width keeps its content from widening the root. */
+.genux-select-popup.kit-date-popup-fill .ant-picker-panel-container {
+  width: 0;
+  min-width: max(100%, min(20rem, 100vw - 2 * var(--space-md)));
+}
+.genux-select-popup.kit-date-popup-fill
+  :is(.ant-picker-panel, .ant-picker-panel > div, .ant-picker-content) {
+  width: 100%;
 }
 
 .genux-demo .kit-readonly-value {

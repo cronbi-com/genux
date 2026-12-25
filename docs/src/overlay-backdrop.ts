@@ -23,6 +23,7 @@ const TRIGGER_ID_ATTRS = ['aria-controls', 'aria-describedby', 'aria-owns'] as c
 const TRIGGER_FALLBACK =
   '.ant-dropdown-open, .ant-popover-open, .ant-select-open, .ant-picker-focused, [aria-haspopup][aria-expanded=true]:not(.ant-menu-submenu-inline > *)';
 const PICKER_CONTROL = '.genux-date-time-control';
+const PICKER_PANEL = '.ant-picker-panel-container';
 const TRIGGER_PAINT_ROOT =
   '.ant-select, .ant-picker, .ant-input-affix-wrapper, .ant-input-number, .ant-btn, .ant-dropdown-trigger, .ant-dropdown-open, .ant-popover-open';
 const DIALOG_CONTENT = '.ant-modal-content, .ant-drawer-content, .ant-drawer-section'; // AntD 6 Drawer paints its dialog as .ant-drawer-section
@@ -235,7 +236,8 @@ function paint(): void {
   const viewport: Box = { x: 0, y: 0, w: window.innerWidth, h: window.innerHeight };
   const popups: Popup[] = [];
   document.querySelectorAll(POPUP_SELECTOR).forEach(el => {
-    const box = visibleBox(el, viewport);
+    // A picker root is as wide as its field; only the calendar inside is painted.
+    const box = visibleBox(el.querySelector(PICKER_PANEL) ?? el, viewport);
     if (box) popups.push({ el, box, triggers: [] });
   });
   if (!popups.length) return close();

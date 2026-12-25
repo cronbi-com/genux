@@ -59,7 +59,7 @@ function SpaceExamples() {
   const fileActions = [
     { icon: 'download', label: t('Download'), result: t('Download chosen') },
     { icon: 'folder', label: t('Move to folder'), result: t('Move chosen') },
-    { icon: 'trash', label: t('Delete'), result: t('Delete chosen') },
+    { icon: 'trash', label: t('Delete'), result: t('Delete chosen'), danger: true },
   ];
   const letterStates = {
     draft: t('Not saved yet.'),
@@ -240,6 +240,7 @@ function SpaceExamples() {
                     text={action.label}
                     icon={action.icon}
                     fill="outline"
+                    palette={action.danger ? 'coral' : undefined}
                     onClick={() => setFileAction(action.result)}
                   />
                 ))}

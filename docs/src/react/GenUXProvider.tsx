@@ -245,6 +245,9 @@ function createGenUXTheme(
         ...noFocusBorder,
       },
       DatePicker: {
+        // Calendar days are not buttons: without these they inherit the 48px control height.
+        cellWidth: 40,
+        cellHeight: 32,
         ...inputBackgrounds,
         inputFontSize: fontSize,
         inputFontSizeSM: fontSize,

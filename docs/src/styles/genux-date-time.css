@@ -122,6 +122,11 @@
   inline-size: auto;
 }
 
+/* The table sizes itself here, so its day columns need the shared cell width stated. */
+.genux-date-time-popup .ant-picker-date-panel .ant-picker-content :is(th, td) {
+  min-inline-size: 40px;
+}
+
 @media (max-width: 40rem) {
   .genux-date-time-popup .ant-picker-panel-layout {
     flex-direction: column;
