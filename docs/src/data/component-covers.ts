@@ -1,0 +1,715 @@
+/** Small drawings for the components overview, one per catalog slug on a 160 by 96 canvas. The class
+    names carry the paint roles of components-overview.css, so every drawing follows the theme. */
+const box = (x: number, y: number, w: number, h: number, role = 'plate', r = 3) =>
+  `<rect class="${role}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const dot = (x: number, y: number, r: number, role = 'main') =>
+  `<circle class="${role}" cx="${x}" cy="${y}" r="${r}"/>`;
+const path = (d: string, role = 'stroke') => `<path class="${role}" d="${d}"/>`;
+/** A line of text. */
+const text = (x: number, y: number, w: number, role = 'text') => box(x, y, w, 4, role, 2);
+const each = <T>(values: readonly T[], draw: (value: T, index: number) => string) =>
+  values.map(draw).join('');
+const check = (x: number, y: number, role = 'stroke-on') => path(`M${x - 4} ${y}l3 3 5-6`, role);
+const chevron = (x: number, y: number) => path(`M${x - 3} ${y - 2}l3 4 3-4`);
+/** An open field with a caret mark on the right. */
+const field = (y: number, w = 104) =>
+  box(80 - w / 2, y, w, 20, 'edge') + text(88 - w / 2, y + 8, w / 2.5);
+const axes = path('M28 14v66h106');
+const node = (x: number, y: number, w = 30, role = 'edge') =>
+  box(x, y, w, 16, role) + text(x + 6, y + 6, w - 12, role === 'main' ? 'on' : 'text');
+const picture = (x: number, y: number, w: number, h: number) =>
+  box(x, y, w, h, 'tint') +
+  dot(x + w * 0.72, y + h * 0.3, h * 0.11) +
+  path(
+    `M${x + 4} ${y + h - 4}l${w * 0.3} ${-h * 0.45} ${w * 0.22} ${h * 0.25} ${w * 0.14} ${-h * 0.14} ${w * 0.34 - 8} ${h * 0.34}z`,
+    'main',
+  );
+const windowFrame = box(24, 12, 112, 72, 'edge');
+
+export const componentCovers: Readonly<Record<string, string>> = {
+  // Actions
+  button:
+    box(52, 14, 56, 18, 'main') +
+    text(66, 21, 28, 'on') +
+    box(52, 39, 56, 18, 'edge') +
+    text(66, 46, 28) +
+    box(52, 64, 56, 18, 'edge-main') +
+    text(66, 71, 28, 'main'),
+  fab:
+    windowFrame +
+    text(34, 24, 50) +
+    text(34, 34, 36) +
+    dot(116, 64, 13) +
+    path('M116 58v12M110 64h12', 'stroke-on'),
+
+  // Data entry
+  input: field(24) + box(28, 54, 104, 20, 'edge-main') + path('M37 59v10', 'stroke-main'),
+  autocomplete:
+    field(14) +
+    box(28, 38, 104, 44, 'edge') +
+    box(31, 41, 98, 12, 'tint') +
+    text(36, 45, 50, 'main') +
+    text(36, 59, 62) +
+    text(36, 71, 40),
+  cascader:
+    box(20, 20, 60, 56, 'edge') +
+    box(80, 20, 60, 56, 'edge') +
+    box(23, 25, 54, 12, 'tint') +
+    text(28, 29, 28, 'main') +
+    text(28, 45, 32) +
+    text(28, 60, 24) +
+    path('M69 28l3 3-3 3') +
+    text(88, 29, 34) +
+    text(88, 45, 26) +
+    text(88, 60, 38),
+  select:
+    field(14) +
+    chevron(122, 24) +
+    box(28, 38, 104, 44, 'edge') +
+    text(36, 45, 44) +
+    box(31, 53, 98, 14, 'tint') +
+    text(36, 58, 54, 'main') +
+    text(36, 73, 34),
+  checkbox: each(
+    [18, 41, 64],
+    (y, i) =>
+      (i < 2 ? box(44, y, 14, 14, 'main') + check(51, y + 7) : box(44, y, 14, 14, 'edge')) +
+      text(66, y + 5, [50, 38, 46][i]!),
+  ),
+  radio: each(
+    [25, 48, 71],
+    (y, i) =>
+      (i === 0 ? dot(51, y, 7) + dot(51, y, 3, 'on') : dot(51, y, 7, 'edge')) +
+      text(66, y - 2, [50, 38, 46][i]!),
+  ),
+  switch:
+    box(56, 22, 48, 22, 'main', 11) +
+    dot(93, 33, 8, 'on') +
+    box(56, 54, 48, 22, 'plate', 11) +
+    dot(67, 65, 8, 'edge'),
+  slider:
+    box(28, 34, 104, 5, 'plate') +
+    box(28, 34, 66, 5, 'main') +
+    dot(94, 36.5, 8, 'edge-main') +
+    box(28, 62, 104, 5, 'plate') +
+    box(52, 62, 44, 5, 'main') +
+    dot(52, 64.5, 8, 'edge-main') +
+    dot(96, 64.5, 8, 'edge-main'),
+  form:
+    text(32, 10, 28) +
+    box(32, 18, 96, 14, 'edge') +
+    text(32, 40, 36) +
+    box(32, 48, 96, 14, 'edge') +
+    box(32, 71, 40, 15, 'main') +
+    text(42, 77, 20, 'on'),
+  'date-time':
+    box(36, 12, 88, 74, 'edge') +
+    box(36, 12, 88, 14, 'plate') +
+    text(64, 17, 32) +
+    each([0, 1, 2, 3], row =>
+      each([0, 1, 2, 3, 4, 5], col =>
+        row === 1 && col === 3
+          ? box(82, 45, 12, 12, 'main') + dot(88, 51, 2, 'on')
+          : dot(46 + col * 14, 37 + row * 14, 2, 'text'),
+      ),
+    ),
+  upload:
+    box(30, 14, 100, 68, 'dash') +
+    path('M80 54V30M70 39l10-10 10 10', 'stroke-main') +
+    path('M62 52v10h36V52', 'stroke-main') +
+    text(60, 71, 40),
+
+  // Content
+  accordion:
+    box(28, 12, 104, 16, 'plate') +
+    text(46, 18, 44) +
+    chevron(37, 20) +
+    text(46, 36, 72) +
+    text(46, 45, 54) +
+    box(28, 56, 104, 14, 'edge') +
+    path('M35 60l4 3-4 3') +
+    text(46, 61, 38) +
+    box(28, 72, 104, 14, 'edge') +
+    path('M35 76l4 3-4 3') +
+    text(46, 77, 50),
+  pill:
+    box(28, 22, 46, 20, 'main', 10) +
+    text(38, 30, 26, 'on') +
+    box(82, 22, 50, 20, 'tint', 10) +
+    text(92, 30, 30, 'main') +
+    box(28, 54, 58, 20, 'edge', 10) +
+    text(38, 62, 28) +
+    path('M73 61l6 6M79 61l-6 6') +
+    box(94, 54, 38, 20, 'plate', 10) +
+    text(103, 62, 20),
+  card:
+    box(42, 10, 76, 76, 'edge') +
+    picture(42, 10, 76, 36) +
+    text(50, 54, 42, 'strong') +
+    text(50, 64, 58) +
+    text(50, 73, 36),
+  typography:
+    box(30, 14, 100, 68, 'plate') +
+    `<text class="letters" x="38" y="64">Aa</text>` +
+    text(92, 34, 30) +
+    text(92, 45, 30) +
+    text(92, 56, 20),
+  avatar:
+    dot(50, 48, 20, 'tint') +
+    dot(50, 42, 7) +
+    path('M37 60a13 11 0 0 1 26 0z', 'main') +
+    dot(94, 48, 20) +
+    text(84, 46, 20, 'on') +
+    dot(126, 48, 14, 'plate') +
+    text(119, 46, 14),
+
+  // Layers
+  drawer:
+    windowFrame +
+    box(24, 12, 112, 72, 'plate') +
+    box(84, 12, 52, 72, 'edge') +
+    text(92, 22, 28, 'strong') +
+    text(92, 36, 34) +
+    text(92, 46, 26) +
+    box(92, 66, 26, 11, 'main'),
+
+  // Navigation
+  dropdown:
+    box(44, 12, 72, 18, 'main') +
+    text(54, 19, 34, 'on') +
+    path('M102 19l3 4 3-4', 'stroke-on') +
+    box(44, 35, 72, 50, 'edge') +
+    text(54, 44, 40) +
+    box(47, 53, 66, 14, 'tint') +
+    text(54, 58, 46, 'main') +
+    text(54, 73, 30),
+  pagination:
+    path('M27 43l-5 5 5 5') +
+    each(
+      [38, 60, 82, 104],
+      (x, i) =>
+        box(x, 39, 18, 18, i === 1 ? 'main' : 'edge') + text(x + 6, 46, 6, i === 1 ? 'on' : 'text'),
+    ) +
+    path('M133 43l5 5-5 5'),
+  steps:
+    path('M44 40h26', 'stroke-main') +
+    path('M90 40h26') +
+    dot(34, 40, 10, 'tint') +
+    check(34, 40, 'stroke-main') +
+    dot(80, 40, 10) +
+    dot(80, 40, 3, 'on') +
+    dot(126, 40, 10, 'edge') +
+    text(22, 60, 24) +
+    text(66, 60, 28, 'strong') +
+    text(114, 60, 24),
+  breadcrumb:
+    text(22, 46, 28) +
+    path('M58 43l4 5-4 5') +
+    text(70, 46, 28) +
+    path('M106 43l4 5-4 5') +
+    text(118, 46, 22, 'main'),
+  'rich-menu':
+    box(34, 12, 92, 74, 'edge') +
+    each(
+      [20, 43, 66],
+      (y, i) =>
+        box(41, y, 14, 14, i === 1 ? 'main' : 'plate') +
+        text(62, y + 1, [36, 44, 30][i]!, 'strong') +
+        text(62, y + 9, 52),
+    ),
+  menu:
+    box(44, 10, 72, 76, 'edge') +
+    text(62, 19, 34) +
+    box(44, 30, 72, 16, 'tint') +
+    box(44, 30, 3, 16, 'main', 0) +
+    text(62, 36, 40, 'main') +
+    text(62, 53, 28) +
+    text(62, 69, 36) +
+    dot(54, 21, 3, 'text') +
+    dot(54, 38, 3) +
+    dot(54, 55, 3, 'text') +
+    dot(54, 71, 3, 'text'),
+  tabs:
+    text(32, 22, 24, 'main') +
+    text(68, 22, 24) +
+    text(104, 22, 24) +
+    path('M24 33h112') +
+    box(28, 31, 32, 3, 'main', 0) +
+    box(28, 44, 104, 36, 'plate') +
+    text(38, 54, 60) +
+    text(38, 65, 42),
+  affix:
+    windowFrame +
+    box(24, 12, 112, 18, 'main') +
+    text(34, 19, 36, 'on') +
+    text(34, 42, 80) +
+    text(34, 53, 64) +
+    text(34, 64, 74) +
+    path('M125 40v34M121 44l4-4 4 4'),
+  anchor:
+    path('M36 14v68') +
+    box(35, 34, 3, 16, 'main', 0) +
+    text(48, 20, 44) +
+    text(48, 40, 56, 'main') +
+    text(58, 57, 38) +
+    text(48, 74, 48),
+
+  // Layout
+  splitter:
+    windowFrame +
+    box(24, 12, 44, 72, 'tint') +
+    path('M68 12v72', 'stroke-main') +
+    box(62, 38, 12, 20, 'main') +
+    path('M66 43v10M70 43v10', 'stroke-on') +
+    text(84, 28, 40) +
+    text(84, 40, 30),
+  masonry:
+    box(30, 12, 30, 40, 'tint') +
+    box(30, 56, 30, 28) +
+    box(65, 12, 30, 24) +
+    box(65, 40, 30, 44, 'main') +
+    box(100, 12, 30, 48) +
+    box(100, 64, 30, 20, 'tint'),
+  layout:
+    box(24, 12, 112, 16, 'main') +
+    box(24, 32, 28, 36, 'tint') +
+    box(56, 32, 80, 36) +
+    box(24, 72, 112, 12, 'text'),
+  grid: each([12, 38, 64], (y, row) => {
+    const count = [1, 2, 4][row]!;
+    const width = (112 - (count - 1) * 5) / count;
+    return each(Array.from({ length: count }), (_, i) =>
+      box(24 + i * (width + 5), y, width, 20, (i + row) % 2 ? 'main' : 'tint'),
+    );
+  }),
+  flex:
+    box(22, 26, 116, 44, 'dash') +
+    box(30, 34, 22, 28, 'main') +
+    box(60, 34, 40, 28, 'tint') +
+    box(108, 34, 22, 28, 'main'),
+  space:
+    box(24, 34, 26, 28, 'main') +
+    box(67, 34, 26, 28, 'main') +
+    box(110, 34, 26, 28, 'main') +
+    path('M53 48h11M56 45l-3 3 3 3M61 45l3 3-3 3M96 48h11M99 45l-3 3 3 3M104 45l3 3-3 3'),
+
+  // Data workspace
+  'data-table':
+    box(24, 12, 112, 72, 'edge') +
+    box(24, 12, 112, 16, 'plate') +
+    each(
+      [18, 37, 54, 71],
+      (y, i) =>
+        text(32, y, 20, i ? 'text' : 'strong') +
+        text(70, y, 24, i ? 'text' : 'strong') +
+        (i ? box(108, y - 3, 20, 10, 'tint') : text(108, y, 18, 'strong')),
+    ) +
+    path('M24 46h112M24 63h112'),
+  'collection-views':
+    box(26, 12, 20, 14, 'main') +
+    box(50, 12, 20, 14, 'edge') +
+    box(74, 12, 20, 14, 'edge') +
+    each([26, 64, 102], x =>
+      each(
+        [34, 62],
+        y => box(x, y, 32, 22, 'edge') + text(x + 5, y + 6, 20, 'strong') + text(x + 5, y + 13, 14),
+      ),
+    ),
+  'record-details':
+    box(34, 10, 92, 76, 'edge') +
+    dot(50, 27, 9, 'tint') +
+    text(66, 21, 40, 'strong') +
+    text(66, 30, 26) +
+    path('M34 44h92') +
+    each([51, 63, 75], y => text(42, y, 24) + text(78, y, 38, 'strong')),
+  'record-forms':
+    box(30, 10, 100, 76, 'edge') +
+    text(38, 18, 34, 'strong') +
+    box(38, 28, 38, 14) +
+    box(84, 28, 38, 14) +
+    box(38, 48, 84, 14) +
+    box(92, 69, 30, 11, 'main') +
+    box(56, 69, 30, 11, 'edge'),
+  'record-workspace':
+    windowFrame +
+    path('M66 12v72') +
+    each([20, 36, 52, 68], (y, i) =>
+      i === 1 ? box(27, 32, 36, 13, 'tint') + text(32, 36, 24, 'main') : text(32, y, 26),
+    ) +
+    text(76, 22, 34, 'strong') +
+    box(76, 34, 50, 14) +
+    box(76, 53, 50, 14) +
+    box(100, 72, 26, 8, 'main'),
+
+  // Feedback
+  toast: box(36, 34, 88, 28, 'edge') + dot(52, 48, 8) + check(52, 48) + text(68, 46, 44),
+  alert:
+    box(24, 26, 112, 44, 'tint') +
+    dot(42, 42, 8) +
+    path('M42 38v5M42 46v.5', 'stroke-on') +
+    text(58, 38, 46, 'strong') +
+    text(58, 50, 66) +
+    text(58, 59, 40),
+  notification:
+    box(44, 16, 92, 48, 'edge') +
+    dot(60, 32, 8, 'tint') +
+    path('M56 35h8M57 35v-4a3 3 0 0 1 6 0v4', 'stroke-main') +
+    text(76, 28, 36, 'strong') +
+    text(76, 39, 48) +
+    text(76, 48, 34) +
+    path('M124 24l5 5M129 24l-5 5') +
+    box(52, 70, 76, 5, 'plate'),
+  modal:
+    box(18, 8, 124, 80, 'plate') +
+    box(38, 20, 84, 56, 'edge') +
+    text(46, 29, 34, 'strong') +
+    text(46, 41, 66) +
+    text(46, 50, 48) +
+    box(90, 60, 24, 10, 'main') +
+    box(62, 60, 24, 10, 'edge'),
+  popconfirm:
+    box(34, 12, 92, 46, 'edge') +
+    path('M74 57.500l6 7 6-7', 'edge') +
+    dot(46, 25, 5) +
+    text(56, 23, 52, 'strong') +
+    box(94, 40, 24, 11, 'main') +
+    box(66, 40, 24, 11, 'edge') +
+    box(58, 68, 44, 16, 'plate') +
+    text(68, 74, 24),
+  'empty-state':
+    path('M52 50l10-24h36l10 24v18H52z', 'edge') +
+    path('M52 50h17l4 8h14l4-8h17v18H52z', 'tint') +
+    text(58, 78, 44),
+
+  // AI interfaces and conversation
+  bubble:
+    dot(30, 28, 8, 'plate') +
+    box(44, 16, 62, 26) +
+    text(52, 24, 44) +
+    text(52, 32, 28) +
+    box(62, 52, 54, 26, 'main') +
+    text(70, 60, 38, 'on') +
+    text(70, 68, 24, 'on') +
+    dot(130, 66, 8, 'tint'),
+  sources:
+    text(28, 16, 44, 'strong') +
+    each(
+      [30, 49, 68],
+      (y, i) =>
+        box(28, y, 104, 15, 'edge') +
+        dot(38, y + 7.5, 4, i ? 'text' : 'main') +
+        text(48, y + 5.5, [58, 44, 66][i]!),
+    ),
+  'thought-chain':
+    path('M44 22v52') +
+    each(
+      [22, 48, 74],
+      (y, i) =>
+        (i < 2 ? dot(44, y, 8) + check(44, y) : dot(44, y, 8, 'edge-main')) +
+        text(62, y - 5, [44, 36, 48][i]!, 'strong') +
+        text(62, y + 3, 58),
+    ),
+  'x-provider':
+    box(24, 10, 112, 76, 'dash') +
+    box(36, 22, 40, 24) +
+    text(43, 32, 24) +
+    box(84, 22, 40, 24, 'main') +
+    text(92, 32, 24, 'on') +
+    box(36, 54, 88, 20, 'edge') +
+    text(44, 62, 34) +
+    dot(114, 64, 5),
+  welcome:
+    box(24, 22, 112, 52, 'tint') +
+    dot(48, 48, 14) +
+    path('M42 50a7 6 0 0 0 12 0M43 44v1M53 44v1', 'stroke-on') +
+    text(72, 38, 44, 'strong') +
+    text(72, 49, 54) +
+    text(72, 58, 38),
+  prompts:
+    text(28, 14, 48, 'strong') +
+    each(
+      [
+        [28, 28],
+        [83, 28],
+        [28, 58],
+        [83, 58],
+      ] as const,
+      ([x, y], i) =>
+        box(x, y, 49, 24, i ? 'edge' : 'tint') +
+        dot(x + 9, y + 12, 4, i ? 'text' : 'main') +
+        text(x + 18, y + 10, 24),
+    ),
+  think:
+    dot(38, 24, 9, 'tint') +
+    dot(38, 24, 3) +
+    text(54, 22, 44, 'strong') +
+    chevron(110, 24) +
+    path('M38 40v42') +
+    text(54, 44, 74) +
+    text(54, 56, 60) +
+    text(54, 68, 68),
+
+  // Data display
+  timeline:
+    path('M50 18v60') +
+    each(
+      [18, 48, 78],
+      (y, i) =>
+        dot(50, y, 5, i ? 'edge-main' : 'main') +
+        text(66, y - 5, [42, 54, 36][i]!, 'strong') +
+        text(66, y + 3, 28),
+    ),
+  calendar:
+    box(32, 14, 96, 72, 'edge') +
+    box(32, 14, 96, 14, 'main') +
+    path('M52 9v9M108 9v9') +
+    each([0, 1, 2], row =>
+      each([0, 1, 2, 3, 4], col =>
+        box(38 + col * 17.5, 34 + row * 17, 13, 12, row === 1 && col === 2 ? 'main' : 'plate', 2),
+      ),
+    ),
+  'qr-code':
+    box(46, 14, 68, 68, 'edge') +
+    each(
+      [
+        [53, 21],
+        [89, 21],
+        [53, 57],
+      ] as const,
+      ([x, y]) =>
+        box(x, y, 18, 18, 'main', 2) +
+        box(x + 4, y + 4, 10, 10, 'on', 1) +
+        box(x + 6.5, y + 6.5, 5, 5, 'main', 1),
+    ) +
+    each(
+      [
+        [76, 22],
+        [81, 30],
+        [76, 38],
+        [54, 45],
+        [64, 48],
+        [74, 47],
+        [84, 45],
+        [94, 48],
+        [102, 44],
+        [76, 57],
+        [83, 64],
+        [76, 71],
+        [91, 58],
+        [100, 62],
+        [92, 70],
+        [102, 72],
+      ] as const,
+      ([x, y]) => box(x, y, 5, 5, 'strong', 0),
+    ),
+  descriptions:
+    box(24, 16, 112, 64, 'edge') +
+    box(24, 16, 34, 64, 'plate') +
+    path('M24 37h112M24 59h112') +
+    each([25, 46, 68], (y, i) => text(31, y, 20) + text(68, y, [48, 36, 56][i]!, 'strong')),
+  statistic:
+    text(30, 22, 36) +
+    `<text class="figure" x="29" y="58">8,846</text>` +
+    path('M106 58l10-14 7 6 11-18M127 32h7v7', 'stroke-main') +
+    text(30, 70, 50),
+  image: picture(36, 14, 88, 68),
+  media: box(30, 10, 100, 64, 'edge') + picture(35, 15, 90, 54) + text(54, 81, 52),
+  'content-patterns':
+    dot(38, 24, 9, 'tint') +
+    text(54, 18, 42, 'strong') +
+    text(54, 27, 28) +
+    text(29, 44, 102) +
+    text(29, 54, 84) +
+    box(29, 68, 32, 13, 'main') +
+    box(67, 68, 32, 13, 'edge'),
+  carousel:
+    box(14, 24, 20, 40, 'plate') +
+    picture(40, 16, 80, 56) +
+    box(126, 24, 20, 40, 'plate') +
+    dot(70, 83, 2.5, 'text') +
+    dot(80, 83, 2.5) +
+    dot(90, 83, 2.5, 'text'),
+  chart:
+    axes +
+    each(
+      [
+        [38, 30],
+        [56, 46],
+        [74, 24],
+        [92, 54],
+        [110, 38],
+      ] as const,
+      ([x, h], i) => box(x, 80 - h, 12, h, i === 3 ? 'main' : 'tint', 1),
+    ),
+  line:
+    axes +
+    path('M36 66l20-18 20 8 22-28 26-8', 'stroke-main') +
+    each(
+      [
+        [36, 66],
+        [56, 48],
+        [76, 56],
+        [98, 28],
+        [124, 20],
+      ] as const,
+      ([x, y]) => dot(x, y, 3),
+    ),
+  area:
+    path('M29 66l22-20 22 8 24-26 34-8v59H29z', 'tint') +
+    axes +
+    path('M29 66l22-20 22 8 24-26 34-8', 'stroke-main'),
+  bar:
+    axes +
+    each([20, 35, 50, 65], (y, i) =>
+      box(29, y, [84, 60, 98, 42][i]!, 9, i % 2 ? 'tint' : 'main', 1),
+    ),
+  'dual-axes':
+    path('M28 14v66h104V14') +
+    each(
+      [
+        [38, 28],
+        [58, 42],
+        [78, 34],
+        [98, 52],
+      ] as const,
+      ([x, h]) => box(x, 80 - h, 14, h, 'tint', 1),
+    ) +
+    path('M38 40l24-14 22 10 32-18', 'stroke-main'),
+  tiny:
+    text(26, 24, 26) +
+    path('M64 32l12-10 10 5 14-14 12 8 14-9', 'stroke-main') +
+    text(26, 48, 20) +
+    each([12, 8, 16, 10, 18, 14], (h, i) => box(66 + i * 10, 58 - h, 6, h, 'main', 1)) +
+    text(26, 73, 30) +
+    box(66, 72, 60, 6) +
+    box(66, 72, 38, 6, 'main'),
+  scatter:
+    axes +
+    each(
+      [
+        [42, 64],
+        [54, 54],
+        [60, 66],
+        [72, 44],
+        [84, 50],
+        [92, 34],
+        [104, 40],
+        [112, 24],
+        [124, 30],
+      ] as const,
+      ([x, y], i) => dot(x, y, 4, i % 3 === 1 ? 'edge-main' : 'main'),
+    ),
+  histogram:
+    axes +
+    each([10, 22, 40, 56, 48, 28, 14], (h, i) =>
+      box(32 + i * 14, 80 - h, 13, h, h > 45 ? 'main' : 'tint', 0),
+    ),
+  stock:
+    axes +
+    each(
+      [
+        [40, 40, 22],
+        [56, 30, 26],
+        [72, 36, 18],
+        [88, 24, 24],
+        [104, 30, 16],
+        [120, 18, 22],
+      ] as const,
+      ([x, y, h], i) =>
+        path(`M${x} ${y - 7}v${h + 14}`) + box(x - 4, y, 8, h, i % 2 ? 'main' : 'edge-main', 0),
+    ),
+  box:
+    axes +
+    each(
+      [
+        [50, 30, 26],
+        [80, 22, 34],
+        [110, 38, 22],
+      ] as const,
+      ([x, y, h], i) =>
+        path(`M${x} ${y - 9}v${h + 18}M${x - 5} ${y - 9}h10M${x - 5} ${y + h + 9}h10`) +
+        box(x - 9, y, 18, h, i === 1 ? 'main' : 'tint', 1) +
+        path(`M${x - 9} ${y + h / 2}h18`, i === 1 ? 'stroke-on' : 'stroke-main'),
+    ),
+  violin:
+    axes +
+    each(
+      [50, 80, 110],
+      (x, i) =>
+        path(
+          `M${x} 18c2 12 ${[12, 6, 10][i]} 16 ${[11, 13, 8][i]} 30s-9 14-${[11, 13, 8][i]} 26c-2-12-${[12, 14, 9][i]}-12-${[11, 13, 8][i]}-26S${x - 2} 30 ${x} 18z`,
+          i === 1 ? 'main' : 'tint',
+        ) + dot(x, 48, 2.5, i === 1 ? 'on' : 'main'),
+    ),
+  listy: each(
+    [12, 32, 52, 72],
+    (y, i) =>
+      box(28, y, 104, 16, i === 1 ? 'tint' : 'edge') +
+      text(36, y + 6, [50, 62, 40, 56][i]!, i === 1 ? 'main' : 'text') +
+      dot(122, y + 8, 3, i === 1 ? 'main' : 'plate'),
+  ),
+  badge:
+    box(34, 32, 34, 34, 'plate', 6) +
+    dot(68, 32, 10) +
+    text(63, 30, 10, 'on') +
+    box(94, 32, 34, 34, 'plate', 6) +
+    dot(128, 32, 5),
+
+  // Diagrams
+  'flow-graph':
+    path('M46 48h14M92 40l18-14M92 56l18 14') +
+    node(16, 40) +
+    node(61, 40, 32, 'main') +
+    node(112, 16, 32) +
+    node(112, 64, 32),
+  'flow-direction-graph':
+    path('M44 34C70 34 78 28 106 28', 'flow-wide') +
+    path('M44 48C70 48 80 68 106 68', 'flow') +
+    box(16, 24, 28, 34, 'main') +
+    text(23, 39, 14, 'on') +
+    node(108, 20, 34) +
+    node(108, 60, 34),
+  'organization-chart':
+    path('M80 28v12M36 56V40h88v16M80 40v16') +
+    node(62, 12, 36, 'main') +
+    node(20, 56, 32) +
+    node(64, 56, 32) +
+    node(108, 56, 32),
+  'indented-tree':
+    path('M36 26v44M36 41h12M36 70h12') +
+    node(28, 10, 46, 'main') +
+    node(48, 33, 50) +
+    node(48, 62, 42),
+  'mind-map':
+    path(
+      'M66 48C52 48 54 22 44 22M66 48C52 48 54 74 44 74M94 48c14 0 12-26 22-26M94 48c14 0 12 26 22 26',
+    ) +
+    node(62, 40, 36, 'main') +
+    node(14, 14) +
+    node(14, 66) +
+    node(116, 14) +
+    node(116, 66),
+  'network-graph':
+    path('M80 46L44 24M80 46l38-26M80 46L50 74M80 46l42 26M44 24L50 74M118 20l4 52') +
+    dot(80, 46, 12) +
+    each(
+      [
+        [44, 24],
+        [118, 20],
+        [50, 74],
+        [122, 72],
+      ] as const,
+      ([x, y]) => dot(x, y, 8, 'edge-main'),
+    ),
+  dendrogram:
+    path(
+      'M30 48h20M50 26v44M50 26h26M50 70h26M76 16v20M76 16h26M76 36h26M76 60v20M76 60h26M76 80h26',
+    ) +
+    dot(28, 48, 6) +
+    each([16, 36, 60, 80], y => dot(104, y, 4, 'edge-main') + text(114, y - 2, 22)),
+  fishbone:
+    path('M18 48h98', 'stroke-main') +
+    path('M40 20l16 28M74 20l16 28M40 76l16-28M74 76l16-28M34 34h14M68 34h14M34 62h14M68 62h14') +
+    box(116, 38, 28, 20, 'main') +
+    text(123, 46, 14, 'on'),
+};

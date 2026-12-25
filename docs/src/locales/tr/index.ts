@@ -102,6 +102,7 @@ import mindMapDocs from './mind-map.json';
 import networkGraphDocs from './network-graph.json';
 import dendrogramDocs from './dendrogram.json';
 import fishboneDocs from './fishbone.json';
+import componentsOverview from './components-overview.json';
 
 const messages: Readonly<Record<string, string>> = {
   // First so existing phrase translations keep precedence over the new dictionaries.
@@ -125,6 +126,7 @@ const messages: Readonly<Record<string, string>> = {
   ...networkGraphDocs,
   ...dendrogramDocs,
   ...fishboneDocs,
+  ...componentsOverview,
   ...exampleOptions,
   ...fabDocs,
   ...fabApi,

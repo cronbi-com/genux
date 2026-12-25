@@ -13,7 +13,7 @@
     {
       "id": "components",
       "path": "/components/",
-      "label": "Component catalog",
+      "label": "Components overview",
       "group": "Start",
       "description": "Browse components by purpose, with live examples, APIs and source references."
     },

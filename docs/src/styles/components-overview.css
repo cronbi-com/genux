@@ -1,0 +1,166 @@
+/* Components overview: search, categories with their count and one drawn card per component. */
+.overview-search {
+  display: grid;
+  gap: var(--space-xs);
+  margin-block-start: var(--space-xl);
+}
+.overview-search[hidden] {
+  display: none;
+}
+.overview-search > label {
+  font-weight: var(--font-weight-label, 600);
+}
+.overview-search > p {
+  margin: 0;
+  color: var(--muted);
+}
+.overview-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.overview-heading > h2 {
+  margin: 0;
+}
+.overview-count {
+  min-inline-size: 2em;
+  padding-inline: var(--space-xs);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+}
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-md);
+  margin: var(--space-lg) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.overview-grid > li {
+  display: grid;
+  margin: 0;
+}
+.overview-grid > li[hidden] {
+  display: none;
+}
+.overview-card {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  text-decoration: none;
+  transition-property: box-shadow;
+  transition-duration: var(--transition-duration);
+  transition-timing-function: var(--motion-easing);
+  transition-delay: var(--motion-delay);
+}
+.overview-card-title {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-min);
+  padding: var(--space-xs) var(--space-md);
+  border-block-end: 1px solid var(--line);
+  font-weight: var(--font-weight-label, 600);
+  overflow-wrap: anywhere;
+}
+@media (any-hover: hover) {
+  .overview-card:hover {
+    box-shadow: var(--shadow-raised);
+  }
+}
+@media (min-width: 40rem) {
+  .overview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-lg);
+  }
+}
+@media (min-width: 80rem) {
+  .overview-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overview-card {
+    transition-duration: 0ms;
+  }
+}
+
+/* Paint roles of the drawings in component-covers.ts. */
+.overview-cover {
+  --cover-main: var(--docs-brand-primary);
+  --cover-rule: color-mix(in srgb, var(--ink) 28%, var(--panel));
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  padding: var(--space-md);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.overview-cover .main {
+  fill: var(--cover-main);
+}
+.overview-cover .tint {
+  fill: color-mix(in srgb, var(--cover-main) 24%, var(--panel));
+}
+.overview-cover .plate {
+  fill: color-mix(in srgb, var(--ink) 9%, var(--panel));
+}
+.overview-cover .text {
+  fill: var(--cover-rule);
+}
+.overview-cover .strong {
+  fill: color-mix(in srgb, var(--ink) 65%, var(--panel));
+}
+.overview-cover .on {
+  fill: var(--docs-brand-on-primary);
+}
+.overview-cover .edge {
+  fill: var(--panel);
+  stroke: var(--cover-rule);
+}
+.overview-cover .edge-main {
+  fill: var(--panel);
+  stroke: var(--cover-main);
+}
+.overview-cover .dash {
+  stroke: var(--cover-rule);
+  stroke-dasharray: 4 4;
+}
+.overview-cover .stroke {
+  stroke: var(--cover-rule);
+}
+.overview-cover .stroke-main {
+  stroke: var(--cover-main);
+  stroke-width: 2;
+}
+.overview-cover .stroke-on {
+  stroke: var(--docs-brand-on-primary);
+  stroke-width: 2;
+}
+.overview-cover .flow {
+  stroke: color-mix(in srgb, var(--cover-main) 24%, var(--panel));
+  stroke-width: 7;
+  stroke-linecap: butt;
+}
+.overview-cover .flow-wide {
+  stroke: color-mix(in srgb, var(--cover-main) 40%, var(--panel));
+  stroke-width: 14;
+  stroke-linecap: butt;
+}
+.overview-cover .letters {
+  fill: var(--cover-main);
+  font-size: 40px;
+  font-weight: 500;
+}
+.overview-cover .figure {
+  fill: var(--ink);
+  font-size: 26px;
+  font-weight: 500;
+}
