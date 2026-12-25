@@ -48,6 +48,7 @@ import { fishboneComponents } from './catalog-fishbone';
 import { treeComponent } from './catalog-tree';
 import { treeSelectComponent } from './catalog-tree-select';
 import { dividerComponent } from './catalog-divider';
+import { transferComponent } from './catalog-transfer';
 
 export type ComponentDoc = {
   slug: string;
@@ -3772,4 +3773,5 @@ export default function PeerCards() {
   treeComponent,
   treeSelectComponent,
   dividerComponent,
+  transferComponent,
 ];

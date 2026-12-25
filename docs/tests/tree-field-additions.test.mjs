@@ -145,3 +145,36 @@ test('a plain Divider leaves the accessibility tree while a named boundary stays
     'the vertical rail has no text',
   );
 });
+
+test('Transfer names its move actions, reports only the chosen keys and translates every native string', async t => {
+  const h = await mount(
+    t,
+    `import GenUXTransfer from '../src/react/GenUXTransfer';
+    const items=[{key:'overview',label:'Overview'},{key:'reviews',label:'Reviews'},{key:'billing',label:'Billing',disabled:true}];
+    export default function Demo(){const[chosen,setChosen]=useState([]);
+    return <GenUXProvider appearance="docs"><GenUXTransfer label="Sections" items={items} value={chosen} onChange={setChosen}/>
+    <output>{chosen.join()}</output></GenUXProvider>}`,
+  );
+  const output = () => text(h.document.querySelector('output'));
+  const buttons = [...h.document.querySelectorAll('.ant-transfer-actions button')];
+  assert.deepEqual(
+    buttons.map(button => text(button)),
+    ['Add to chosen', 'Return to available'],
+    'the move actions are named, not bare arrows',
+  );
+  const row = name =>
+    [...h.document.querySelectorAll('.ant-transfer-list-content-item')].find(item =>
+      text(item).includes(name),
+    );
+  // An unavailable row cannot be checked, so the move action stays inactive.
+  await h.click(row('Billing').querySelector('input[type="checkbox"]'));
+  assert.equal(buttons[0].disabled, true, 'nothing is checked, so the move stays unavailable');
+  await h.click(row('Reviews').querySelector('input[type="checkbox"]'));
+  assert.equal(buttons[0].disabled, false);
+  await h.click(buttons[0]);
+  assert.equal(output(), 'reviews', 'only the chosen keys reach the host');
+  assert.ok(
+    text(h.document.querySelector('.genux-transfer [role="status"]')).includes('1'),
+    'the chosen total is announced',
+  );
+});

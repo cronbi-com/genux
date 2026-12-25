@@ -551,6 +551,12 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-fishbone.ts'],
   },
+  transfer: {
+    adapters: ['GenUXTransfer.tsx'],
+    styles: ['genux-transfer.css'],
+    tests: ['tree-field-additions'],
+    catalogFiles: ['catalog-transfer.ts'],
+  },
   divider: {
     adapters: ['GenUXDivider.tsx'],
     styles: ['genux-divider.css'],
