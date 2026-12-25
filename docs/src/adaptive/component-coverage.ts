@@ -534,6 +534,12 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  rate: docOnly(
+    contract('choice', 'wrap-flow', 'docs/src/react/GenUXRate.tsx', {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
   mentions: docOnly(
     contract('field', 'fluid-fill', 'docs/src/react/GenUXMentions.tsx', {
       activation: 'native-control',

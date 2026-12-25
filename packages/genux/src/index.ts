@@ -194,6 +194,8 @@ export * from '../../../docs/src/react/GenUXTransfer';
 export { default as GenUXTransfer } from '../../../docs/src/react/GenUXTransfer';
 export * from '../../../docs/src/react/GenUXMentions';
 export { default as GenUXMentions } from '../../../docs/src/react/GenUXMentions';
+export * from '../../../docs/src/react/GenUXRate';
+export { default as GenUXRate } from '../../../docs/src/react/GenUXRate';
 
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';

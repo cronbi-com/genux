@@ -50,6 +50,7 @@ import { treeSelectComponent } from './catalog-tree-select';
 import { dividerComponent } from './catalog-divider';
 import { transferComponent } from './catalog-transfer';
 import { mentionsComponent } from './catalog-mentions';
+import { rateComponent } from './catalog-rate';
 
 export type ComponentDoc = {
   slug: string;
@@ -3776,4 +3777,5 @@ export default function PeerCards() {
   dividerComponent,
   transferComponent,
   mentionsComponent,
+  rateComponent,
 ];

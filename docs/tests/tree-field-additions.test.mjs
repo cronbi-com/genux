@@ -221,3 +221,33 @@ test('Mentions keeps the typed text immediate and reports a person only on an ex
   assert.ok(value.includes('ayse'), 'the chosen tag is inserted into the text');
   assert.equal(tagged, 'Ayşe', 'an explicit choice reports the person once');
 });
+
+test('Rate keeps the score and its meaning in text and clamps a value outside the scale', async t => {
+  const h = await mount(
+    t,
+    `import GenUXRate from '../src/react/GenUXRate';
+    const meanings=['Unusable','Needs work','Acceptable','Good','Excellent'];
+    export default function Demo(){const[score,setScore]=useState(0);
+    return <GenUXProvider appearance="docs">
+      <GenUXRate label="Usefulness" value={score} onChange={setScore} descriptions={meanings}/>
+      <GenUXRate readOnly label="Average" value={99} onChange={()=>{}} descriptions={meanings}/>
+      <output>{String(score)}</output></GenUXProvider>}`,
+  );
+  const groups = [...h.document.querySelectorAll('[role="radiogroup"]')];
+  assert.equal(groups.length, 2, 'native Rate receives the forwarded group role');
+  const named = id => text(h.document.getElementById(id));
+  assert.equal(named(groups[0].getAttribute('aria-labelledby')), 'Usefulness');
+
+  const status = index =>
+    text(h.document.getElementById(groups[index].getAttribute('aria-describedby')));
+  assert.match(status(0), /Not rated yet/, 'an empty score says so instead of showing 0 stars only');
+  // A score beyond the scale is clamped, never rendered as an impossible value.
+  assert.equal(status(1), '5 of 5 · Excellent');
+
+  const stars = [...groups[0].querySelectorAll('[role="radio"]')];
+  assert.equal(stars.length, 5);
+  assert.equal(stars[2].getAttribute('aria-setsize'), '5');
+  await h.click(stars[2].querySelector('div') ?? stars[2]);
+  assert.equal(text(h.document.querySelector('output')), '3', 'the score updates immediately');
+  assert.equal(status(0), '3 of 5 · Acceptable', 'the score and its meaning stay in text');
+});
