@@ -183,6 +183,9 @@ export * from '../../../docs/src/react/GenUXAffix';
 export { default as GenUXAffix } from '../../../docs/src/react/GenUXAffix';
 export * from '../../../docs/src/react/GenUXAnchor';
 export { default as GenUXAnchor } from '../../../docs/src/react/GenUXAnchor';
+export * from '../../../docs/src/react/GenUXTreeData';
+export * from '../../../docs/src/react/GenUXTree';
+export { default as GenUXTree } from '../../../docs/src/react/GenUXTree';
 
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';

@@ -534,6 +534,12 @@ const docSlugCoverage = {
       activation: 'semantic-click',
     }),
   ),
+  tree: docOnly(
+    contract('navigation', 'scroll-region', 'docs/src/react/GenUXTree.tsx', {
+      activation: 'semantic-click',
+      composite: 'disclosure',
+    }),
+  ),
 } satisfies Record<string, DocSlugCoverage>;
 
 export const DOC_SLUG_COVERAGE: Readonly<Record<string, DocSlugCoverage>> =

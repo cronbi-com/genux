@@ -551,6 +551,13 @@ export const componentSources: Readonly<Record<string, ComponentSources>> = {
     tests: ['component-additions'],
     catalogFiles: ['catalog-fishbone.ts'],
   },
+  tree: {
+    adapters: ['GenUXTree.tsx'],
+    modelFiles: ['react/GenUXTreeData.ts'],
+    styles: ['genux-tree.css'],
+    tests: ['tree-field-additions'],
+    catalogFiles: ['catalog-tree.ts'],
+  },
 };
 
 /** Import binding the generated example uses for one stylesheet file name. */

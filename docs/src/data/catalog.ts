@@ -45,6 +45,7 @@ import { mindMapComponents } from './catalog-mind-map';
 import { networkGraphComponents } from './catalog-network-graph';
 import { dendrogramComponents } from './catalog-dendrogram';
 import { fishboneComponents } from './catalog-fishbone';
+import { treeComponent } from './catalog-tree';
 
 export type ComponentDoc = {
   slug: string;
@@ -3766,4 +3767,5 @@ export default function PeerCards() {
   ...networkGraphComponents,
   ...dendrogramComponents,
   ...fishboneComponents,
+  treeComponent,
 ];

@@ -83,6 +83,7 @@ import MindMap, * as MindMapPage from './components/MindMap';
 import NetworkGraph, * as NetworkGraphPage from './components/NetworkGraph';
 import Dendrogram, * as DendrogramPage from './components/Dendrogram';
 import Fishbone, * as FishbonePage from './components/Fishbone';
+import Tree, * as TreePage from './components/Tree';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -586,6 +587,12 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: FishbonePage.title,
     description: FishbonePage.description,
     sourcePath: 'docs/src/templates/components/Fishbone.tsx',
+  },
+  tree: {
+    Template: Tree,
+    title: TreePage.title,
+    description: TreePage.description,
+    sourcePath: 'docs/src/templates/components/Tree.tsx',
   },
 };
 

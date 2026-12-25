@@ -131,6 +131,7 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   'network-graph': route('NetworkGraphDemo', 'default', 'genux-graph'),
   dendrogram: route('DendrogramDemo', 'default', 'genux-graph'),
   fishbone: route('FishboneDemo', 'default', 'genux-graph'),
+  tree: route('TreeDemo', 'default', 'genux-tree'),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */
