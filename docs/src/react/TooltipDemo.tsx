@@ -1,4 +1,5 @@
 import GenUXTooltip from './GenUXTooltip';
+import GenUXButton from './GenUXButton';
 import { useI18n } from './useI18n';
 import GenUXProvider from './GenUXProvider';
 import { useState } from 'react';
@@ -10,9 +11,11 @@ function Sample({ alt }: { alt: boolean }) {
   return (
     <div className="genux-status-example">
       <GenUXTooltip title={t('Mark this draft for review')} placement={alt ? 'bottom' : 'top'}>
-        <button type="button" aria-pressed={saved} onClick={() => setSaved(!saved)}>
-          {saved ? t('Marked for review') : t('Mark for review')}
-        </button>
+        <GenUXButton
+          text={saved ? t('Marked for review') : t('Mark for review')}
+          aria-pressed={saved}
+          onClick={() => setSaved(!saved)}
+        />
       </GenUXTooltip>
     </div>
   );
