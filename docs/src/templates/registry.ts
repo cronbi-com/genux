@@ -126,6 +126,40 @@ import CirclePacking, * as CirclePackingPage from './components/CirclePacking';
 import Sankey, * as SankeyPage from './components/Sankey';
 import Venn, * as VennPage from './components/Venn';
 import WordCloud, * as WordCloudPage from './components/WordCloud';
+import Price, * as PricePage from './components/Price';
+import MaskedValue, * as MaskedValuePage from './components/MaskedValue';
+import RankBadge, * as RankBadgePage from './components/RankBadge';
+import SocialProof, * as SocialProofPage from './components/SocialProof';
+import TrustBadge, * as TrustBadgePage from './components/TrustBadge';
+import SlaIndicator, * as SlaIndicatorPage from './components/SlaIndicator';
+import SmsMeter, * as SmsMeterPage from './components/SmsMeter';
+import IncotermTimeline, * as IncotermTimelinePage from './components/IncotermTimeline';
+import SocialLogin, * as SocialLoginPage from './components/SocialLogin';
+import CommerceCard, * as CommerceCardPage from './components/CommerceCard';
+import Reviews, * as ReviewsPage from './components/Reviews';
+import SearchPreview, * as SearchPreviewPage from './components/SearchPreview';
+import SharePreview, * as SharePreviewPage from './components/SharePreview';
+import NotificationPreview, * as NotificationPreviewPage from './components/NotificationPreview';
+import LayoutPicker, * as LayoutPickerPage from './components/LayoutPicker';
+import IconPicker, * as IconPickerPage from './components/IconPicker';
+import CommandSearch, * as CommandSearchPage from './components/CommandSearch';
+import AccountSwitcher, * as AccountSwitcherPage from './components/AccountSwitcher';
+import RegionSelector, * as RegionSelectorPage from './components/RegionSelector';
+import ConsentBanner, * as ConsentBannerPage from './components/ConsentBanner';
+import ReadConsent, * as ReadConsentPage from './components/ReadConsent';
+import ConnectionBar, * as ConnectionBarPage from './components/ConnectionBar';
+import BottomBar, * as BottomBarPage from './components/BottomBar';
+import DrillMenu, * as DrillMenuPage from './components/DrillMenu';
+import MegaMenu, * as MegaMenuPage from './components/MegaMenu';
+import PriceTiers, * as PriceTiersPage from './components/PriceTiers';
+import OrderPanel, * as OrderPanelPage from './components/OrderPanel';
+import CartGroup, * as CartGroupPage from './components/CartGroup';
+import FilterPanel, * as FilterPanelPage from './components/FilterPanel';
+import QuestionList, * as QuestionListPage from './components/QuestionList';
+import VariableList, * as VariableListPage from './components/VariableList';
+import VariantWizard, * as VariantWizardPage from './components/VariantWizard';
+import ScanInput, * as ScanInputPage from './components/ScanInput';
+import CsvImport, * as CsvImportPage from './components/CsvImport';
 import Guides, * as GuidesPage from './hubs/Guides';
 import Foundations, * as FoundationsPage from './hubs/Foundations';
 import Tools, * as ToolsPage from './hubs/Tools';
@@ -881,6 +915,210 @@ export const componentTemplates: Readonly<Record<string, PageOwner<TemplateProps
     title: VennPage.title,
     description: VennPage.description,
     sourcePath: 'docs/src/templates/components/Venn.tsx',
+  },
+  price: {
+    Template: Price,
+    title: PricePage.title,
+    description: PricePage.description,
+    sourcePath: 'docs/src/templates/components/Price.tsx',
+  },
+  'masked-value': {
+    Template: MaskedValue,
+    title: MaskedValuePage.title,
+    description: MaskedValuePage.description,
+    sourcePath: 'docs/src/templates/components/MaskedValue.tsx',
+  },
+  'rank-badge': {
+    Template: RankBadge,
+    title: RankBadgePage.title,
+    description: RankBadgePage.description,
+    sourcePath: 'docs/src/templates/components/RankBadge.tsx',
+  },
+  'social-proof': {
+    Template: SocialProof,
+    title: SocialProofPage.title,
+    description: SocialProofPage.description,
+    sourcePath: 'docs/src/templates/components/SocialProof.tsx',
+  },
+  'trust-badge': {
+    Template: TrustBadge,
+    title: TrustBadgePage.title,
+    description: TrustBadgePage.description,
+    sourcePath: 'docs/src/templates/components/TrustBadge.tsx',
+  },
+  'sla-indicator': {
+    Template: SlaIndicator,
+    title: SlaIndicatorPage.title,
+    description: SlaIndicatorPage.description,
+    sourcePath: 'docs/src/templates/components/SlaIndicator.tsx',
+  },
+  'sms-meter': {
+    Template: SmsMeter,
+    title: SmsMeterPage.title,
+    description: SmsMeterPage.description,
+    sourcePath: 'docs/src/templates/components/SmsMeter.tsx',
+  },
+  'incoterm-timeline': {
+    Template: IncotermTimeline,
+    title: IncotermTimelinePage.title,
+    description: IncotermTimelinePage.description,
+    sourcePath: 'docs/src/templates/components/IncotermTimeline.tsx',
+  },
+  'social-login': {
+    Template: SocialLogin,
+    title: SocialLoginPage.title,
+    description: SocialLoginPage.description,
+    sourcePath: 'docs/src/templates/components/SocialLogin.tsx',
+  },
+  'commerce-card': {
+    Template: CommerceCard,
+    title: CommerceCardPage.title,
+    description: CommerceCardPage.description,
+    sourcePath: 'docs/src/templates/components/CommerceCard.tsx',
+  },
+  reviews: {
+    Template: Reviews,
+    title: ReviewsPage.title,
+    description: ReviewsPage.description,
+    sourcePath: 'docs/src/templates/components/Reviews.tsx',
+  },
+  'search-preview': {
+    Template: SearchPreview,
+    title: SearchPreviewPage.title,
+    description: SearchPreviewPage.description,
+    sourcePath: 'docs/src/templates/components/SearchPreview.tsx',
+  },
+  'share-preview': {
+    Template: SharePreview,
+    title: SharePreviewPage.title,
+    description: SharePreviewPage.description,
+    sourcePath: 'docs/src/templates/components/SharePreview.tsx',
+  },
+  'notification-preview': {
+    Template: NotificationPreview,
+    title: NotificationPreviewPage.title,
+    description: NotificationPreviewPage.description,
+    sourcePath: 'docs/src/templates/components/NotificationPreview.tsx',
+  },
+  'layout-picker': {
+    Template: LayoutPicker,
+    title: LayoutPickerPage.title,
+    description: LayoutPickerPage.description,
+    sourcePath: 'docs/src/templates/components/LayoutPicker.tsx',
+  },
+  'icon-picker': {
+    Template: IconPicker,
+    title: IconPickerPage.title,
+    description: IconPickerPage.description,
+    sourcePath: 'docs/src/templates/components/IconPicker.tsx',
+  },
+  'command-search': {
+    Template: CommandSearch,
+    title: CommandSearchPage.title,
+    description: CommandSearchPage.description,
+    sourcePath: 'docs/src/templates/components/CommandSearch.tsx',
+  },
+  'account-switcher': {
+    Template: AccountSwitcher,
+    title: AccountSwitcherPage.title,
+    description: AccountSwitcherPage.description,
+    sourcePath: 'docs/src/templates/components/AccountSwitcher.tsx',
+  },
+  'region-selector': {
+    Template: RegionSelector,
+    title: RegionSelectorPage.title,
+    description: RegionSelectorPage.description,
+    sourcePath: 'docs/src/templates/components/RegionSelector.tsx',
+  },
+  'consent-banner': {
+    Template: ConsentBanner,
+    title: ConsentBannerPage.title,
+    description: ConsentBannerPage.description,
+    sourcePath: 'docs/src/templates/components/ConsentBanner.tsx',
+  },
+  'read-consent': {
+    Template: ReadConsent,
+    title: ReadConsentPage.title,
+    description: ReadConsentPage.description,
+    sourcePath: 'docs/src/templates/components/ReadConsent.tsx',
+  },
+  'connection-bar': {
+    Template: ConnectionBar,
+    title: ConnectionBarPage.title,
+    description: ConnectionBarPage.description,
+    sourcePath: 'docs/src/templates/components/ConnectionBar.tsx',
+  },
+  'bottom-bar': {
+    Template: BottomBar,
+    title: BottomBarPage.title,
+    description: BottomBarPage.description,
+    sourcePath: 'docs/src/templates/components/BottomBar.tsx',
+  },
+  'drill-menu': {
+    Template: DrillMenu,
+    title: DrillMenuPage.title,
+    description: DrillMenuPage.description,
+    sourcePath: 'docs/src/templates/components/DrillMenu.tsx',
+  },
+  'mega-menu': {
+    Template: MegaMenu,
+    title: MegaMenuPage.title,
+    description: MegaMenuPage.description,
+    sourcePath: 'docs/src/templates/components/MegaMenu.tsx',
+  },
+  'price-tiers': {
+    Template: PriceTiers,
+    title: PriceTiersPage.title,
+    description: PriceTiersPage.description,
+    sourcePath: 'docs/src/templates/components/PriceTiers.tsx',
+  },
+  'order-panel': {
+    Template: OrderPanel,
+    title: OrderPanelPage.title,
+    description: OrderPanelPage.description,
+    sourcePath: 'docs/src/templates/components/OrderPanel.tsx',
+  },
+  'cart-group': {
+    Template: CartGroup,
+    title: CartGroupPage.title,
+    description: CartGroupPage.description,
+    sourcePath: 'docs/src/templates/components/CartGroup.tsx',
+  },
+  'filter-panel': {
+    Template: FilterPanel,
+    title: FilterPanelPage.title,
+    description: FilterPanelPage.description,
+    sourcePath: 'docs/src/templates/components/FilterPanel.tsx',
+  },
+  'question-list': {
+    Template: QuestionList,
+    title: QuestionListPage.title,
+    description: QuestionListPage.description,
+    sourcePath: 'docs/src/templates/components/QuestionList.tsx',
+  },
+  'variable-list': {
+    Template: VariableList,
+    title: VariableListPage.title,
+    description: VariableListPage.description,
+    sourcePath: 'docs/src/templates/components/VariableList.tsx',
+  },
+  'variant-wizard': {
+    Template: VariantWizard,
+    title: VariantWizardPage.title,
+    description: VariantWizardPage.description,
+    sourcePath: 'docs/src/templates/components/VariantWizard.tsx',
+  },
+  'scan-input': {
+    Template: ScanInput,
+    title: ScanInputPage.title,
+    description: ScanInputPage.description,
+    sourcePath: 'docs/src/templates/components/ScanInput.tsx',
+  },
+  'csv-import': {
+    Template: CsvImport,
+    title: CsvImportPage.title,
+    description: CsvImportPage.description,
+    sourcePath: 'docs/src/templates/components/CsvImport.tsx',
   },
   'word-cloud': {
     Template: WordCloud,

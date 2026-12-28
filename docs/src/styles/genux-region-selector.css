@@ -1,0 +1,38 @@
+.genux-region-fields,
+.genux-region-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-region-field {
+  gap: var(--space-xs);
+}
+.genux-region-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+/* On a phone the window stands on the bottom edge; its fields scroll and Save stays in view. */
+@media (max-width: 600px) {
+  .genux-region-selector .ant-modal {
+    top: auto;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+  }
+  .genux-region-selector .ant-modal-body {
+    max-height: 56vh;
+    overflow-y: auto;
+  }
+  .genux-region-selector .ant-modal-container {
+    padding-block-end: max(var(--space-md), env(safe-area-inset-bottom));
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+}

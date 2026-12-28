@@ -1,0 +1,53 @@
+.genux-variant-wizard,
+.genux-variant-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-variant-field {
+  gap: var(--space-xs);
+  max-width: 480px;
+}
+.genux-variant-wizard :is(h3, p) {
+  margin: 0;
+}
+.genux-variant-wizard h3 {
+  font-size: var(--text-large);
+}
+.genux-variant-wizard h3:focus {
+  outline: none;
+}
+.genux-variant-wizard > p {
+  color: var(--muted);
+}
+.genux-variant-wizard > p[data-problem] {
+  color: var(--error);
+}
+.genux-variant-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr));
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.genux-variant-list > li {
+  padding: var(--space-xs) var(--space-sm);
+  overflow-wrap: anywhere;
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+}
+.genux-variant-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+/* The list gap owns the spacing; page prose margins do not add to it. */
+.genux-variant-list > li {
+  margin: 0;
+}

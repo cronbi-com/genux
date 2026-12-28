@@ -1,0 +1,38 @@
+.genux-command-search [role='listbox'] {
+  max-height: min(50vh, 420px);
+  overflow-y: auto;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-command-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  margin: var(--space-sm) 0;
+  color: var(--muted);
+}
+.genux-command-group {
+  display: block;
+  padding: var(--space-sm) var(--space-sm) 4px;
+  color: var(--muted);
+}
+.genux-command-option {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-sm);
+  min-height: 44px;
+  padding: 4px var(--space-sm);
+  cursor: pointer;
+  border-inline-start: var(--focus-marker) solid transparent;
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+}
+.genux-command-option[aria-selected='true'] {
+  background: var(--soft);
+  border-inline-start-color: var(--focus-color);
+}
+.genux-command-hint {
+  margin-inline-start: auto;
+  color: var(--muted);
+}

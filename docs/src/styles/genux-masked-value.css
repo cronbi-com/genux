@@ -1,0 +1,29 @@
+.genux-masked-value {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.genux-masked-value-closed {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  border-inline-start: var(--focus-marker) solid transparent;
+  cursor: help;
+}
+:root[data-input-modality='keyboard'] .genux-masked-value-closed:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  border-inline-start-color: var(--focus-color);
+}
+.genux-masked-value[data-trend='gain'] .genux-typography {
+  color: var(--success);
+}
+.genux-masked-value[data-trend='loss'] .genux-typography {
+  color: var(--error);
+}

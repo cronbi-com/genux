@@ -45,14 +45,38 @@ export * from '../../../docs/src/react/GenUXCascader';
 export { default as GenUXCascader } from '../../../docs/src/react/GenUXCascader';
 export * from '../../../docs/src/react/GenUXDateTime';
 export { default as GenUXDateTime } from '../../../docs/src/react/GenUXDateTime';
-// Selection controls are the Ant Design components; GenUXProvider tokens and the shared styles own
-// their paint, focus and 32/40/48 sizing. The GenUXSelectionVariants catalog demo stays docs-only.
-export { Checkbox as GenUXCheckbox, Radio as GenUXRadio, Switch as GenUXSwitch } from 'antd';
+// The GenUXSelectionVariants catalog demo stays docs-only.
+export * from '../../../docs/src/react/GenUXControls';
+export * from '../../../docs/src/react/GenUXRadioCards';
+export { default as GenUXRadioCards } from '../../../docs/src/react/GenUXRadioCards';
+export * from '../../../docs/src/react/GenUXAccordion';
+export { default as GenUXAccordion } from '../../../docs/src/react/GenUXAccordion';
+export {
+  GenUXCard,
+  type GenUXCardProps,
+  type CardAppearanceProps,
+  type CardRadius,
+} from '../../../docs/src/react/cards/GenUXCard';
+export {
+  EditableGrid as GenUXEditableGrid,
+  type EditableGridProps as GenUXEditableGridProps,
+  type GridDrafts,
+  type GridErrors,
+  type GridCapability,
+} from '../../../docs/src/react/workspace/kit/EditableGrid';
+export { RecordForm as GenUXRecordForm } from '../../../docs/src/react/workspace/kit/RecordForm';
 export type {
-  CheckboxProps as GenUXCheckboxProps,
-  RadioProps as GenUXRadioProps,
-  SwitchProps as GenUXSwitchProps,
-} from 'antd';
+  RecordFormProps as GenUXRecordFormProps,
+  RecordIdentity,
+  FieldDefinition,
+  FieldScalar,
+  FieldKind,
+  FieldOption,
+  FieldErrors,
+  FieldAvailability,
+  Capability,
+  OperationState,
+} from '../../../docs/src/react/workspace/kit/contracts';
 export * from '../../../docs/src/react/GenUXSlider';
 export { default as GenUXSlider } from '../../../docs/src/react/GenUXSlider';
 export * from '../../../docs/src/react/GenUXUpload';
@@ -225,6 +249,76 @@ export { default as GenUXWordCloud } from '../../../docs/src/react/GenUXWordClou
 
 export * from '../../../docs/src/react/GenUXFeedback';
 export * from '../../../docs/src/react/GenUXOverlay';
+
+// Commerce, messaging and operations compositions built from the parts above.
+export * from '../../../docs/src/react/GenUXPrice';
+export { default as GenUXPrice } from '../../../docs/src/react/GenUXPrice';
+export * from '../../../docs/src/react/GenUXMaskedValue';
+export { default as GenUXMaskedValue } from '../../../docs/src/react/GenUXMaskedValue';
+export * from '../../../docs/src/react/GenUXRankBadge';
+export { default as GenUXRankBadge } from '../../../docs/src/react/GenUXRankBadge';
+export * from '../../../docs/src/react/GenUXSocialProof';
+export { default as GenUXSocialProof } from '../../../docs/src/react/GenUXSocialProof';
+export * from '../../../docs/src/react/GenUXTrustBadge';
+export { default as GenUXTrustBadge } from '../../../docs/src/react/GenUXTrustBadge';
+export * from '../../../docs/src/react/GenUXSlaIndicator';
+export { default as GenUXSlaIndicator } from '../../../docs/src/react/GenUXSlaIndicator';
+export * from '../../../docs/src/react/GenUXSmsMeter';
+export { default as GenUXSmsMeter } from '../../../docs/src/react/GenUXSmsMeter';
+export * from '../../../docs/src/react/GenUXIncotermTimeline';
+export { default as GenUXIncotermTimeline } from '../../../docs/src/react/GenUXIncotermTimeline';
+export * from '../../../docs/src/react/GenUXSocialLogin';
+export { default as GenUXSocialLogin } from '../../../docs/src/react/GenUXSocialLogin';
+export * from '../../../docs/src/react/GenUXCommerceCard';
+export { default as GenUXCommerceCard } from '../../../docs/src/react/GenUXCommerceCard';
+export * from '../../../docs/src/react/GenUXReviews';
+export { default as GenUXReviews } from '../../../docs/src/react/GenUXReviews';
+export * from '../../../docs/src/react/GenUXSearchPreview';
+export { default as GenUXSearchPreview } from '../../../docs/src/react/GenUXSearchPreview';
+export * from '../../../docs/src/react/GenUXSharePreview';
+export { default as GenUXSharePreview } from '../../../docs/src/react/GenUXSharePreview';
+export * from '../../../docs/src/react/GenUXNotificationPreview';
+export { default as GenUXNotificationPreview } from '../../../docs/src/react/GenUXNotificationPreview';
+export * from '../../../docs/src/react/GenUXLayoutPicker';
+export { default as GenUXLayoutPicker } from '../../../docs/src/react/GenUXLayoutPicker';
+export * from '../../../docs/src/react/GenUXIconPicker';
+export { default as GenUXIconPicker } from '../../../docs/src/react/GenUXIconPicker';
+export * from '../../../docs/src/react/GenUXCommandSearch';
+export { default as GenUXCommandSearch } from '../../../docs/src/react/GenUXCommandSearch';
+export * from '../../../docs/src/react/GenUXAccountSwitcher';
+export { default as GenUXAccountSwitcher } from '../../../docs/src/react/GenUXAccountSwitcher';
+export * from '../../../docs/src/react/GenUXRegionSelector';
+export { default as GenUXRegionSelector } from '../../../docs/src/react/GenUXRegionSelector';
+export * from '../../../docs/src/react/GenUXConsentBanner';
+export { default as GenUXConsentBanner } from '../../../docs/src/react/GenUXConsentBanner';
+export * from '../../../docs/src/react/GenUXReadConsent';
+export { default as GenUXReadConsent } from '../../../docs/src/react/GenUXReadConsent';
+export * from '../../../docs/src/react/GenUXConnectionBar';
+export { default as GenUXConnectionBar } from '../../../docs/src/react/GenUXConnectionBar';
+export * from '../../../docs/src/react/GenUXBottomBar';
+export { default as GenUXBottomBar } from '../../../docs/src/react/GenUXBottomBar';
+export * from '../../../docs/src/react/GenUXDrillMenu';
+export { default as GenUXDrillMenu } from '../../../docs/src/react/GenUXDrillMenu';
+export * from '../../../docs/src/react/GenUXMegaMenu';
+export { default as GenUXMegaMenu } from '../../../docs/src/react/GenUXMegaMenu';
+export * from '../../../docs/src/react/GenUXPriceTiers';
+export { default as GenUXPriceTiers } from '../../../docs/src/react/GenUXPriceTiers';
+export * from '../../../docs/src/react/GenUXOrderPanel';
+export { default as GenUXOrderPanel } from '../../../docs/src/react/GenUXOrderPanel';
+export * from '../../../docs/src/react/GenUXCartGroup';
+export { default as GenUXCartGroup } from '../../../docs/src/react/GenUXCartGroup';
+export * from '../../../docs/src/react/GenUXFilterPanel';
+export { default as GenUXFilterPanel } from '../../../docs/src/react/GenUXFilterPanel';
+export * from '../../../docs/src/react/GenUXQuestionList';
+export { default as GenUXQuestionList } from '../../../docs/src/react/GenUXQuestionList';
+export * from '../../../docs/src/react/GenUXVariableList';
+export { default as GenUXVariableList } from '../../../docs/src/react/GenUXVariableList';
+export * from '../../../docs/src/react/GenUXVariantWizard';
+export { default as GenUXVariantWizard } from '../../../docs/src/react/GenUXVariantWizard';
+export * from '../../../docs/src/react/GenUXScanInput';
+export { default as GenUXScanInput } from '../../../docs/src/react/GenUXScanInput';
+export * from '../../../docs/src/react/GenUXCsvImport';
+export { default as GenUXCsvImport } from '../../../docs/src/react/GenUXCsvImport';
 
 // React adaptive bindings; the pure core types live in the ./adaptive entry.
 export {

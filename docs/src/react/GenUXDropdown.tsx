@@ -6,6 +6,7 @@ import {
   useState,
   useSyncExternalStore,
   type KeyboardEvent,
+  type ReactNode,
 } from 'react';
 import { Button, Dropdown, type DropdownProps, type GetRef, type MenuProps } from 'antd';
 import GenUXIcon from './GenUXIcon';
@@ -16,6 +17,9 @@ export type GenUXDropdownProps = {
   onAction: (key: string) => void;
   classNames?: DropdownProps['classNames'];
   styles?: DropdownProps['styles'];
+  /** Decorative content before the label, such as an avatar. */
+  leading?: ReactNode;
+  disabled?: boolean;
 };
 
 function withPopupClasses(items: NonNullable<MenuProps['items']>): NonNullable<MenuProps['items']> {
@@ -56,6 +60,8 @@ export default function GenUXDropdown({
   onAction,
   classNames,
   styles,
+  leading,
+  disabled,
 }: GenUXDropdownProps) {
   const id = useId();
   const trigger = useRef<GetRef<typeof Button>>(null);
@@ -166,6 +172,7 @@ export default function GenUXDropdown({
       : { ...classNames, root: `genux-dropdown-popup ${classNames?.root ?? ''}`.trim() };
   return (
     <Dropdown
+      disabled={disabled}
       trigger={['click']}
       open={open}
       onOpenChange={value => {
@@ -234,6 +241,7 @@ export default function GenUXDropdown({
     >
       <Button
         ref={trigger}
+        disabled={disabled}
         type="text"
         className="genux-dropdown-trigger genux-control"
         aria-haspopup="menu"
@@ -249,6 +257,7 @@ export default function GenUXDropdown({
           }
         }}
       >
+        {leading}
         <span>{label}</span>
         <GenUXIcon name="arrowRight" className="genux-icon genux-dropdown-chevron" />
       </Button>

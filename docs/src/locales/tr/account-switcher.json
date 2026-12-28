@@ -1,0 +1,22 @@
+{
+  "Account switcher": "Mağaza değiştirici",
+  "Switch between the stores or accounts of one person.": "Bir kişinin mağazaları veya hesapları arasında geçin.",
+  "Show it in the header when a person works for more than one store.": "Kişi birden çok mağazada çalışıyorsa üst çubukta gösterin.",
+  "Confirm unsaved work in the host before the switch.": "Geçişten önce kaydedilmemiş işi uygulamada sorun.",
+  "Switch with a pending state": "Bekleyen geçiş",
+  "The menu is locked until the host has switched.": "Uygulama geçişi bitirene kadar menü kilitlidir.",
+  "North branch": "Kuzey şubesi",
+  "Store owner": "Mağaza sahibi",
+  "Market branch with a long store name": "Uzun mağaza adı olan çarşı şubesi",
+  "One store": "Tek mağaza",
+  "A single store is plain information, not a menu.": "Tek mağaza menü değil, düz bilgidir.",
+  "Choose a store": "Mağaza seçin",
+  "Current store": "Etkin mağaza",
+  "Switching the store": "Mağaza değiştiriliyor",
+  "The stores the person may open.": "Kişinin açabileceği mağazalar.",
+  "The active store.": "Etkin mağaza.",
+  "Locks the menu while a switch is running.": "Geçiş sürerken menüyü kilitler.",
+  "Reports the chosen store; the host then changes the value.": "Seçilen mağazayı bildirir; değeri uygulama değiştirir.",
+  "The active store is marked with a check and with text.": "Etkin mağaza hem işaretle hem metinle belirtilir.",
+  "A long name is shortened on the button and written in full in the menu.": "Uzun ad düğmede kısalır, menüde tam yazılır."
+}

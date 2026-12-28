@@ -81,6 +81,40 @@ const demos = {
   sankey: ['SankeyDemo', 'default'],
   venn: ['VennDemo', 'default'],
   'word-cloud': ['WordCloudDemo', 'default'],
+  price: ['PriceDemo', 'default'],
+  'masked-value': ['MaskedValueDemo', 'default'],
+  'rank-badge': ['RankBadgeDemo', 'default'],
+  'social-proof': ['SocialProofDemo', 'default'],
+  'trust-badge': ['TrustBadgeDemo', 'default'],
+  'sla-indicator': ['SlaIndicatorDemo', 'default'],
+  'sms-meter': ['SmsMeterDemo', 'default'],
+  'incoterm-timeline': ['IncotermTimelineDemo', 'default'],
+  'social-login': ['SocialLoginDemo', 'default'],
+  'commerce-card': ['CommerceCardDemo', 'default'],
+  reviews: ['ReviewsDemo', 'default'],
+  'search-preview': ['SearchPreviewDemo', 'default'],
+  'share-preview': ['SharePreviewDemo', 'default'],
+  'notification-preview': ['NotificationPreviewDemo', 'default'],
+  'layout-picker': ['LayoutPickerDemo', 'default'],
+  'icon-picker': ['IconPickerDemo', 'default'],
+  'command-search': ['CommandSearchDemo', 'default'],
+  'account-switcher': ['AccountSwitcherDemo', 'default'],
+  'region-selector': ['RegionSelectorDemo', 'default'],
+  'consent-banner': ['ConsentBannerDemo', 'default'],
+  'read-consent': ['ReadConsentDemo', 'default'],
+  'connection-bar': ['ConnectionBarDemo', 'default'],
+  'bottom-bar': ['BottomBarDemo', 'default'],
+  'drill-menu': ['DrillMenuDemo', 'default'],
+  'mega-menu': ['MegaMenuDemo', 'default'],
+  'price-tiers': ['PriceTiersDemo', 'default'],
+  'order-panel': ['OrderPanelDemo', 'default'],
+  'cart-group': ['CartGroupDemo', 'default'],
+  'filter-panel': ['FilterPanelDemo', 'default'],
+  'question-list': ['QuestionListDemo', 'default'],
+  'variable-list': ['VariableListDemo', 'default'],
+  'variant-wizard': ['VariantWizardDemo', 'default'],
+  'scan-input': ['ScanInputDemo', 'default'],
+  'csv-import': ['CsvImportDemo', 'default'],
 };
 const foundations = [
   '/',
@@ -1373,6 +1407,7 @@ test('Slider master CSS is owned by Slider, Color and inspector routes with nati
       sources.join('\n').includes('--slider-visible-thumb-size'),
       route === '/components/slider/' ||
         route === '/color-system/' ||
+        route === '/components/filter-panel/' ||
         route === '/components/record-workspace/',
       route,
     );
@@ -1786,7 +1821,7 @@ test('Splitter and Breadcrumb assets stay with their owning routes and retain na
     const slug = route.match(/^\/components\/([^/]+)\/$/)?.[1];
     assert.equal(
       css.includes('.genux-dropdown-trigger'),
-      slug === 'dropdown',
+      slug === 'dropdown' || slug === 'account-switcher',
       route + ': Dropdown master asset',
     );
     assert.equal(
@@ -1902,6 +1937,7 @@ test('Pagination SSR retains boundary pairs and owns its catalog while workspace
 });
 
 test('Steps SSR keeps a mobile-first sequence and owns only its native skin and catalog assets', async () => {
+  const owners = ['steps', 'incoterm-timeline', 'variant-wizard', 'csv-import'];
   for (const [route, { document }] of pages) {
     const sheets = (
       await Promise.all(
@@ -1912,7 +1948,7 @@ test('Steps SSR keeps a mobile-first sequence and owns only its native skin and 
     ).join('\n');
     assert.equal(
       sheets.includes('.genux-steps-sr-status'),
-      route === '/components/steps/',
+      owners.some(slug => route === `/components/${slug}/`),
       route + ': Steps master ownership',
     );
     assert.equal(

@@ -1094,4 +1094,226 @@ export const componentCovers: Readonly<Record<string, string>> = {
     dot(80, 48, 38, 'edge') +
     path('M46.500 50c11-8 22-8 33.500 0s22.500 8 33.500 0a33.500 33.500 0 0 1-67 0z', 'main') +
     text(68, 32, 24, 'strong'),
+  price: text(48, 30, 30) + box(48, 42, 64, 14, 'main') + text(48, 64, 44),
+  'masked-value':
+    box(30, 34, 62, 28, 'edge') +
+    each([42, 52, 62, 72, 82], x => dot(x, 48, 3, 'strong')) +
+    box(100, 34, 32, 28, 'main') +
+    text(107, 46, 18, 'on'),
+  'rank-badge':
+    path('M54 68c-12-8-14-24-8-42M106 68c12-8 14-24 8-42', 'stroke-main') +
+    box(64, 34, 32, 26, 'main') +
+    text(72, 45, 16, 'on') +
+    text(58, 72, 44),
+  'social-proof':
+    box(30, 34, 100, 28, 'tint', 14) +
+    dot(46, 48, 6) +
+    text(60, 46, 54, 'strong') +
+    dot(72, 74, 2) +
+    dot(80, 74, 2, 'text') +
+    dot(88, 74, 2, 'text'),
+  'trust-badge':
+    path('M50 24l18 7v14c0 14-8 22-18 27-10-5-18-13-18-27V31z', 'main') +
+    path('M42 47l6 6 10-12', 'stroke-on') +
+    text(80, 38, 48, 'strong') +
+    text(80, 52, 34),
+  'sla-indicator':
+    dot(80, 40, 24, 'edge') +
+    path('M80 26v14l9 6', 'stroke-main') +
+    box(36, 74, 88, 6, 'plate') +
+    box(36, 74, 58, 6, 'main'),
+  'sms-meter':
+    box(36, 14, 88, 44, 'edge') +
+    text(44, 24, 62) +
+    text(44, 36, 48) +
+    box(36, 68, 40, 12, 'main') +
+    text(84, 72, 36),
+  'incoterm-timeline':
+    path('M30 30h100') +
+    each([30, 63, 97, 130], (x, i) => dot(x, 30, 7, i < 3 ? 'main' : 'edge')) +
+    box(30, 54, 67, 6, 'main') +
+    box(97, 54, 33, 6, 'plate') +
+    box(30, 72, 33, 6, 'main') +
+    box(63, 72, 67, 6, 'plate'),
+  'social-login': each(
+    [16, 40, 64],
+    (y, i) =>
+      box(34, y, 92, 17, i === 0 ? 'edge-main' : 'edge') +
+      dot(46, y + 8.5, 4, i === 0 ? 'main' : 'strong') +
+      text(60, y + 6.5, 50),
+  ),
+  'commerce-card':
+    box(24, 26, 112, 44, 'edge') +
+    box(32, 34, 28, 28, 'main') +
+    text(68, 34, 24) +
+    text(68, 44, 56, 'strong') +
+    text(68, 54, 36),
+  reviews:
+    text(24, 24, 20, 'strong') +
+    each([22, 32, 42], (y, i) => box(60, y, 76, 5, 'edge') + box(60, y, 60 - i * 20, 5, 'main')) +
+    dot(30, 66, 6) +
+    text(42, 60, 40, 'strong') +
+    text(42, 70, 90),
+  'search-preview':
+    box(24, 22, 112, 52, 'edge') +
+    text(34, 32, 44) +
+    text(34, 42, 80, 'main') +
+    text(34, 54, 92) +
+    text(34, 62, 70),
+  'share-preview':
+    box(36, 12, 88, 72, 'edge') +
+    picture(36, 12, 88, 44) +
+    text(44, 62, 30) +
+    text(44, 72, 64, 'strong'),
+  'notification-preview':
+    each([24, 52, 80], (x, i) => text(x, 18, 20, i ? 'text' : 'main')) +
+    box(24, 30, 112, 50, 'edge') +
+    text(34, 42, 60, 'strong') +
+    text(34, 54, 88) +
+    text(34, 64, 70),
+  'layout-picker':
+    box(24, 22, 52, 52, 'edge') +
+    box(30, 28, 40, 18, 'main') +
+    box(30, 50, 18, 18) +
+    box(52, 50, 18, 18) +
+    box(84, 22, 52, 52, 'edge') +
+    box(90, 28, 18, 40) +
+    box(112, 28, 18, 18) +
+    box(112, 50, 18, 18),
+  'icon-picker':
+    field(18) +
+    each([0, 1, 2, 3, 4, 5, 6, 7, 8, 9], i =>
+      box(28 + (i % 5) * 22, 46 + Math.floor(i / 5) * 20, 16, 14, i === 6 ? 'main' : 'edge'),
+    ),
+  'command-search':
+    windowFrame +
+    field(20, 92) +
+    text(34, 46, 24) +
+    box(32, 54, 96, 10, 'main') +
+    text(38, 57, 44, 'on') +
+    text(38, 72, 56),
+  'account-switcher':
+    box(24, 16, 88, 20, 'edge') +
+    dot(36, 26, 5) +
+    text(46, 24, 40, 'strong') +
+    chevron(102, 26) +
+    box(24, 42, 88, 36, 'edge') +
+    dot(36, 52, 4, 'text') +
+    text(46, 50, 44) +
+    dot(36, 67, 4, 'text') +
+    text(46, 65, 36),
+  'region-selector':
+    windowFrame +
+    each([20, 38], y => box(34, y, 92, 12, 'edge') + text(40, y + 4, 40)) +
+    box(34, 56, 92, 12, 'edge') +
+    text(40, 60, 24) +
+    box(98, 72, 28, 8, 'main'),
+  'consent-banner':
+    box(20, 44, 120, 38, 'edge') +
+    text(28, 50, 60, 'strong') +
+    text(28, 58, 90) +
+    box(28, 68, 32, 9, 'main') +
+    box(64, 68, 32, 9, 'main') +
+    box(100, 68, 32, 9, 'edge'),
+  'read-consent':
+    windowFrame +
+    each([22, 32, 42, 52], (y, i) => text(34, y, i === 3 ? 50 : 84)) +
+    box(126, 22, 4, 30, 'edge') +
+    box(126, 38, 4, 14, 'main') +
+    box(84, 66, 44, 11, 'main'),
+  'connection-bar':
+    windowFrame +
+    each([22, 32, 42], y => text(34, y, 80)) +
+    box(28, 58, 104, 20, 'edge') +
+    dot(38, 68, 4) +
+    text(47, 66, 36, 'strong') +
+    box(100, 62, 26, 12, 'main'),
+  'bottom-bar':
+    box(52, 8, 56, 80, 'edge') +
+    each([20, 30, 40], y => text(60, y, 36)) +
+    box(52, 68, 56, 20, 'main') +
+    each([62, 74, 86, 98], (x, i) => dot(x, 76, 3, i ? 'text' : 'on')),
+  'drill-menu':
+    box(48, 8, 64, 80, 'edge') +
+    text(56, 16, 34, 'strong') +
+    each([32, 46, 60, 74], y => text(56, y, 32) + path(`M100 ${y - 1}l3 3-3 3`)),
+  'mega-menu':
+    each([24, 56, 88], (x, i) => text(x, 14, 22, i ? 'text' : 'main')) +
+    box(24, 26, 112, 56, 'edge') +
+    each([34, 46, 58, 70], (y, i) => text(30, y, 24, i ? 'text' : 'strong')) +
+    each([66, 90, 114], x => box(x, 34, 16, 16) + text(x, 56, 16)),
+  'price-tiers': each(
+    [24, 62, 100],
+    (x, i) =>
+      box(x, 26, 34, 44, i === 1 ? 'main' : 'edge') +
+      text(x + 6, 36, 20, i === 1 ? 'on' : 'text') +
+      text(x + 6, 50 + i * 4, 22 - i * 4, i === 1 ? 'on' : 'strong'),
+  ),
+  'order-panel':
+    box(40, 8, 80, 80, 'edge') +
+    text(50, 18, 36, 'strong') +
+    box(50, 30, 60, 10) +
+    box(50, 46, 28, 10) +
+    text(84, 49, 22) +
+    box(50, 66, 60, 13, 'main') +
+    text(66, 70, 28, 'on'),
+  'cart-group':
+    box(20, 12, 120, 72, 'edge') +
+    box(28, 20, 8, 8, 'main') +
+    text(42, 22, 44, 'strong') +
+    each(
+      [38, 62],
+      y =>
+        box(28, y + 3, 8, 8) +
+        box(42, y, 16, 14, 'main') +
+        text(64, y + 1, 34) +
+        text(64, y + 9, 22) +
+        text(116, y + 5, 16, 'strong'),
+    ),
+  'filter-panel':
+    box(20, 8, 52, 80, 'edge') +
+    text(26, 16, 26, 'strong') +
+    each([28, 38, 48], (y, i) => box(26, y, 6, 6, i ? 'plate' : 'main') + text(36, y + 1, 26)) +
+    text(26, 62, 20, 'strong') +
+    box(26, 74, 40, 3) +
+    dot(36, 75, 4) +
+    dot(56, 75, 4) +
+    each([84, 112], x => box(x, 14, 22, 28, 'edge') + box(x, 50, 22, 28, 'edge')),
+  'question-list':
+    each(
+      [14, 34],
+      y => box(24, y, 112, 16, 'edge') + text(32, y + 6, 62, 'strong') + chevron(126, y + 8),
+    ) +
+    box(24, 54, 112, 26, 'edge') +
+    text(32, 60, 48) +
+    box(98, 66, 32, 10, 'main'),
+  'variable-list': each(
+    [14, 36, 58],
+    (y, i) =>
+      box(24, y, 112, 18, 'edge') +
+      text(32, y + 7, 40, 'strong') +
+      box(100, y + 4, 28, 10, i ? 'plate' : 'main'),
+  ),
+  'variant-wizard':
+    each([32, 64, 96, 128], (x, i) => dot(x, 18, 5, i < 3 ? 'main' : 'plate')) +
+    each(
+      [0, 1, 2, 3, 4, 5],
+      i =>
+        box(28 + (i % 3) * 36, 36 + Math.floor(i / 3) * 22, 32, 16, 'edge') +
+        text(33 + (i % 3) * 36, 42 + Math.floor(i / 3) * 22, 20),
+    ),
+  'scan-input':
+    field(18) +
+    each([32, 37, 44, 49, 58, 63, 70, 79, 84, 93, 98, 107, 114, 121], (x, i) =>
+      box(x, 44, i % 3 ? 2 : 4, 30, i % 5 ? 'strong' : 'main', 0),
+    ),
+  'csv-import': each(
+    [18, 38, 58],
+    (y, i) =>
+      box(24, y, 40, 14, 'edge') +
+      text(30, y + 5, 26) +
+      path(`M68 ${y + 7}h20`, i === 1 ? 'stroke-main' : 'stroke') +
+      box(92, y, 44, 14, i === 1 ? 'main' : 'edge') +
+      text(98, y + 5, 26, i === 1 ? 'on' : 'text'),
+  ),
 };

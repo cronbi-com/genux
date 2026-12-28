@@ -1,0 +1,31 @@
+.genux-sla-indicator {
+  --sla-ink: var(--success);
+  display: grid;
+  gap: var(--space-xs);
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-sla-indicator[data-state='due-soon'] {
+  --sla-ink: var(--warning);
+}
+.genux-sla-indicator[data-state='overdue'] {
+  --sla-ink: var(--error);
+}
+.genux-sla-reading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  color: var(--sla-ink);
+  font-size: var(--text-large);
+}
+.genux-sla-indicator > p {
+  margin: 0;
+  color: var(--muted);
+}
+.genux-sla-example {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-lg);
+  width: 100%;
+}

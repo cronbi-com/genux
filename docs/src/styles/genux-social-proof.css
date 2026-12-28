@@ -1,0 +1,39 @@
+.genux-social-proof {
+  display: inline-block;
+  max-width: 100%;
+  border-inline-start: var(--focus-marker) solid transparent;
+}
+.genux-social-proof .genux-pill {
+  margin: 0;
+}
+.genux-social-proof-stack {
+  display: inline-grid;
+  min-width: 0;
+}
+.genux-social-proof-stack > span {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  opacity: 0;
+  visibility: hidden;
+  transition-property: opacity, visibility;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+}
+.genux-social-proof-stack > span[data-active='true'] {
+  opacity: 1;
+  visibility: visible;
+}
+.genux-social-proof-stack .genux-icon {
+  flex: none;
+}
+:root[data-input-modality='keyboard'] .genux-social-proof:focus-visible {
+  outline: none;
+  border-inline-start-color: var(--focus-color);
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-social-proof-stack > span {
+    transition: none;
+  }
+}

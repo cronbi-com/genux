@@ -1,0 +1,20 @@
+{
+  "Region selector": "Bölge seçici",
+  "Choose country, language and currency in one window.": "Ülke, dil ve para birimini tek pencerede seçin.",
+  "Offer it from the header of a store that sells abroad.": "Yurt dışına satan mağazanın üst çubuğunda sunun.",
+  "Keep the choice in the host; the component stores nothing.": "Seçimi uygulamada saklayın; bileşen bir şey saklamaz.",
+  "Save one draft": "Tek taslağı kaydetme",
+  "The host suggests a language and a currency for a new country. Cancel keeps the saved choice.": "Uygulama yeni ülke için dil ve para birimi önerir. Vazgeçince kayıtlı seçim kalır.",
+  "Türkiye": "Türkiye",
+  "Germany": "Almanya",
+  "United States": "Amerika Birleşik Devletleri",
+  "Region and language": "Bölge ve dil",
+  "Country": "Ülke",
+  "The saved choice.": "Kayıtlı seçim.",
+  "Lists of { id, label }. Name each language in that language.": "{ id, label } listeleri. Her dili kendi dilinde yazın.",
+  "Language and currency to offer for a new country.": "Yeni ülke için önerilecek dil ve para birimi.",
+  "Runs once, from Save.": "Kaydet düğmesiyle bir kez çalışır.",
+  "Reports opening and closing.": "Açılıp kapanmayı bildirir.",
+  "Each field has a visible label and the country list can be searched.": "Her alanın görünen etiketi vardır; ülke listesinde arama yapılır.",
+  "On a phone the window sits at the bottom edge and Save stays in view.": "Telefonda pencere alt kenara oturur, Kaydet görünür kalır."
+}

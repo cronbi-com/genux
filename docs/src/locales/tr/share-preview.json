@@ -1,0 +1,22 @@
+{
+  "Share preview": "Paylaşım önizlemesi",
+  "Show the card people see when a page is shared.": "Sayfa paylaşıldığında görülen kartı gösterin.",
+  "Check the cover, title and description before a page goes out.": "Sayfa yayınlanmadan kapağı, başlığı ve açıklamayı kontrol edin.",
+  "Use a cover of 1200 by 630 pixels to fill the frame.": "Çerçeveyi doldurmak için 1200x630 piksel kapak kullanın.",
+  "Cover, title and domain": "Kapak, başlık ve alan adı",
+  "The cover keeps its 1.91:1 frame on every width.": "Kapak her genişlikte 1,91:1 oranını korur.",
+  "Spring collection": "Bahar koleksiyonu",
+  "New arrivals for home and office.": "Ev ve ofis için yeni ürünler.",
+  "Missing cover and address": "Eksik kapak ve adres",
+  "The frame stays and the text says what is missing.": "Çerçeve kalır, metin neyin eksik olduğunu söyler.",
+  "Add a share title": "Paylaşım başlığı ekleyin",
+  "No valid address": "Geçerli adres yok",
+  "Cover image": "Kapak görseli",
+  "Add a cover image. The network may pick another one from the page.": "Kapak görseli ekleyin. Yoksa ağ, sayfadan başka bir görsel seçebilir.",
+  "Share title.": "Paylaşım başlığı.",
+  "Share description.": "Paylaşım açıklaması.",
+  "Cover address. An empty or broken one keeps the frame.": "Kapak adresi. Boş veya bozuksa çerçeve kalır.",
+  "Page address. Only its host name is printed.": "Sayfa adresi. Yalnız alan adı yazılır.",
+  "The cover has a text name and the card has a heading.": "Kapağın metin adı, kartın başlığı vardır.",
+  "A network may keep an older copy of a card. Its own debugging tool refreshes it.": "Ağ, kartın eski kopyasını saklayabilir. Kendi hata ayıklama aracı kartı yeniler."
+}

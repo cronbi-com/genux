@@ -1,0 +1,85 @@
+.genux-import {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.genux-import :is(h3, h4, p, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.genux-import h3 {
+  font-size: var(--text-large);
+}
+.genux-import h3:focus {
+  outline: none;
+}
+.genux-import h4 {
+  font-size: var(--text);
+}
+.genux-import > p,
+.genux-import-muted {
+  color: var(--muted);
+}
+.genux-import > p[data-problem] {
+  color: var(--error);
+}
+.genux-import-columns {
+  display: grid;
+  gap: var(--space-md);
+}
+.genux-import-columns > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-xs) var(--space-md);
+}
+.genux-import-columns > li > div:first-child {
+  display: grid;
+}
+@container (min-width: 520px) {
+  .genux-import-columns > li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.genux-import-problems > ul {
+  display: grid;
+  gap: 4px;
+  margin-block-start: var(--space-xs);
+}
+.genux-import-table {
+  overflow-x: auto;
+  border-inline-start: var(--focus-marker) solid transparent;
+}
+:root[data-input-modality='keyboard'] .genux-import-table:focus-visible {
+  outline: none;
+  border-inline-start-color: var(--focus-color);
+}
+.genux-import-table table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+}
+.genux-import-table :is(th, td) {
+  padding: var(--space-xs) var(--space-sm);
+  font-size: var(--text);
+  text-align: start;
+  overflow-wrap: normal;
+  border-block-end: 1px solid var(--line);
+}
+.genux-import-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+/* The list gap owns the spacing; page prose margins do not add to it. */
+.genux-import li {
+  margin: 0;
+}

@@ -1,0 +1,14 @@
+.genux-social-login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 400px;
+}
+.genux-social-login[data-mode='icons'] {
+  display: flex;
+  flex-wrap: wrap;
+}
+.genux-social-login svg {
+  flex: none;
+}

@@ -1,0 +1,22 @@
+{
+  "Show one price with its currency, old price, unit and tax note.": "Bir fiyatı para birimi, eski fiyatı, birimi ve vergi notuyla gösterin.",
+  "Show a product, tier or line price that people compare.": "Karşılaştırılan ürün, kademe veya satır fiyatını gösterin.",
+  "Pass the amount in the currency it is sold in; the component formats and never converts.": "Tutarı satıldığı para biriminde verin; bileşen yalnız biçimlendirir, kur çevirmez.",
+  "Price and unit": "Fiyat ve birim",
+  "The amount follows the page language, with its unit and tax note.": "Tutar sayfa diline göre, birimi ve vergi notuyla yazılır.",
+  "Reduced price": "İndirimli fiyat",
+  "The old price is struck through and announced as the old price.": "Eski fiyatın üstü çizilir ve eski fiyat olarak okunur.",
+  "Missing price": "Eksik fiyat",
+  "A missing amount shows a dash and never reads as zero.": "Eksik tutar çizgiyle gösterilir, sıfır gibi okunmaz.",
+  "piece": "adet",
+  "No price available": "Fiyat bilgisi yok",
+  "Old price": "Eski fiyat",
+  "The price. Anything that is not a finite number reads as missing.": "Fiyat. Geçerli bir sayı değilse eksik sayılır.",
+  "ISO 4217 code used for the format.": "Biçim için kullanılan ISO 4217 kodu.",
+  "Old price, shown only while it is higher than the amount.": "Eski fiyat; yalnız tutardan yüksekse gösterilir.",
+  "What one price covers, such as a piece.": "Fiyatın neyi kapsadığı, örneğin bir adet.",
+  "Text size of the amount.": "Tutarın yazı boyutu.",
+  "Short line under the price, such as the tax statement.": "Fiyatın altındaki kısa satır, örneğin vergi bilgisi.",
+  "The old price has a spoken label, so it is never confused with the current one.": "Eski fiyatın okunan bir etiketi vardır; güncel fiyatla karışmaz.",
+  "Exchange rates, discounts and tax are calculated by the host.": "Kur, indirim ve vergi hesabını uygulama yapar."
+}

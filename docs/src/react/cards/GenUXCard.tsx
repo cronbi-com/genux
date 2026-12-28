@@ -19,6 +19,8 @@ export interface CardAppearanceProps {
 
 export interface GenUXCardProps extends CardAppearanceProps {
   title: string;
+  /** Makes the title a real link. */
+  titleHref?: string;
   eyebrow?: string;
   description?: string;
   header?: ReactNode;
@@ -40,6 +42,7 @@ export interface GenUXCardProps extends CardAppearanceProps {
 /** Trusted presentation slots. Untrusted models are normalized before reaching this component. */
 export function GenUXCard({
   title,
+  titleHref,
   eyebrow,
   description,
   header,
@@ -115,7 +118,7 @@ export function GenUXCard({
         <header className="genux-card-heading">
           <div className="genux-card-name">
             {eyebrow && <p className="genux-card-eyebrow">{eyebrow}</p>}
-            <Heading id={titleId}>{title}</Heading>
+            <Heading id={titleId}>{titleHref ? <a href={titleHref}>{title}</a> : title}</Heading>
           </div>
           {header && <div className="genux-card-header-slot">{header}</div>}
         </header>

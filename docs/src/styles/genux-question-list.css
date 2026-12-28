@@ -1,0 +1,52 @@
+.genux-questions,
+.genux-questions form,
+.genux-questions ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-md);
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text);
+  overflow-wrap: anywhere;
+}
+.genux-questions form {
+  gap: var(--space-xs);
+}
+.genux-questions > *,
+.genux-questions form > :not(button) {
+  width: 100%;
+}
+.genux-questions > button {
+  width: auto;
+}
+.genux-questions :is(ul, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.genux-question {
+  display: grid;
+  gap: 4px;
+}
+.genux-question-meta,
+.genux-questions form > p {
+  color: var(--muted);
+}
+.genux-questions form > p[data-problem] {
+  color: var(--error);
+}
+.genux-question-by {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.genux-question-by .genux-pill {
+  margin: 0;
+}
+/* The list gap owns the spacing; page prose margins do not add to it. */
+.genux-questions li {
+  margin: 0;
+}

@@ -255,6 +255,7 @@ export default function GenUXUpload({
   return (
     <div className="genux-upload" ref={root} onKeyDown={openWithSpace}>
       <Upload.Dragger
+        aria-label={label}
         fileList={shown}
         multiple={multiple}
         maxCount={multiple ? undefined : 1}

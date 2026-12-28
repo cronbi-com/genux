@@ -1,0 +1,29 @@
+.genux-demo .genux-order-panel.genux-card-native.ant-card {
+  width: 100%;
+  max-width: 420px;
+}
+.genux-order-body,
+.genux-order-quantity {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+.genux-order-quantity {
+  gap: var(--space-xs);
+}
+.genux-order-quantity > p {
+  margin: 0;
+  color: var(--error);
+}
+.genux-order-quantity > p:empty {
+  display: none;
+}
+/* Beside a long page the box stays in view; one taller than the window scrolls inside. */
+@media (min-width: 1024px) {
+  .genux-order-panel.ant-card {
+    position: sticky;
+    top: var(--space-lg);
+    max-height: calc(100vh - 2 * var(--space-lg));
+    overflow-y: auto;
+  }
+}

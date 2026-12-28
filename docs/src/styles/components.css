@@ -1184,7 +1184,10 @@ body .ant-modal-root .ant-modal-mask.ant-fade-leave-active {
   .genux-select-popup *::before,
   .genux-select-popup *::after {
     transition-duration: 0s !important;
-    animation: none !important;
+    /* 0s instead of none: a layer waits for animationend and would stay transparent without it. */
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
   }
 }
 @media (any-pointer: coarse) {
