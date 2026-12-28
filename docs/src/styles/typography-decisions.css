@@ -1,0 +1,136 @@
+.typography-lab {
+  min-width: 0;
+}
+.typography-lab-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  min-width: 0;
+}
+.typography-lab p {
+  margin: 0;
+}
+.typography-lab h3 {
+  margin: var(--space-lg) 0 0;
+}
+.typography-controls,
+.typography-controls > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  min-width: 0;
+}
+.typography-controls {
+  gap: var(--space-lg);
+}
+.typography-controls .genux-segmented {
+  justify-self: start;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+.typography-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+/* The screen keeps its real CSS width; only the finished picture is scaled. */
+.typography-frame {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  padding: var(--space-md);
+  background: var(--field-bg);
+  border-radius: var(--radius);
+}
+.typography-frame-fit {
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+.typography-screen {
+  --type-gap: 24px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: calc(var(--type-gap) * 2);
+  padding: var(--type-gap);
+  overflow: auto;
+  color: var(--ink);
+  background: var(--panel);
+  transform-origin: 0 0;
+}
+:root[dir='rtl'] .typography-screen {
+  transform-origin: 100% 0;
+}
+.typography-screen[data-type-family='desktop'] {
+  --type-gap: 40px;
+}
+.typography-screen[data-type-family='tv'] {
+  --type-gap: 56px;
+}
+.typography-screen > div,
+.typography-screen > div > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: calc(var(--type-gap) / 2);
+  min-width: 0;
+}
+.typography-screen > .typography-screen-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--type-gap);
+}
+.typography-screen > :is(.typography-screen-intro, .typography-screen-cards) {
+  gap: calc(var(--type-gap) * 1.5);
+}
+.typography-screen:not([data-type-family='mobile']) > .typography-screen-intro {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+.typography-screen:not([data-type-family='mobile']) > .typography-screen-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.typography-screen p,
+.typography-sample {
+  color: var(--type-light);
+  overflow-wrap: break-word;
+}
+:root[data-theme='dark'] :is(.typography-screen p, .typography-sample) {
+  color: var(--type-dark);
+}
+.typography-screen [data-type-kind] {
+  justify-self: start;
+  padding: 0.5em 1em;
+  background: var(--field-bg);
+  border-radius: var(--radius);
+}
+.typography-screen [data-type-kind='field'] {
+  justify-self: stretch;
+}
+.typography-screen [data-type-kind='chip'] {
+  padding: 0.25em 0.75em;
+}
+
+.typography-sample {
+  display: block;
+}
+.typography-lab .typography-values :is(th, td) {
+  inline-size: auto;
+  min-width: 0;
+  vertical-align: middle;
+}
+.typography-lab .typography-values td:nth-child(2) {
+  inline-size: 50%;
+  min-width: 18rem;
+}
+.typography-lab .table-scroll :is(td:not(:nth-child(2)), .typography-sizes td) {
+  font-variant-numeric: tabular-nums;
+}
+.typography-lab .typography-sizes :is(th, td):not(:first-child) {
+  inline-size: auto;
+  min-width: 4rem;
+}
+.typography-lab .typography-sizes [data-current] {
+  background: var(--field-bg);
+}

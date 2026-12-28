@@ -24,6 +24,7 @@ export const foundationGroups: readonly FoundationGroup[] = [
       'adaptive',
       'tools',
       'color-system',
+      'typography',
       'theme-builder',
     ],
   },

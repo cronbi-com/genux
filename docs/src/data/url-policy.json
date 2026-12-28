@@ -67,6 +67,13 @@
       "description": "Explore palettes, semantic color roles and contrast."
     },
     {
+      "id": "typography",
+      "path": "/typography/",
+      "label": "Typography",
+      "group": "Foundations",
+      "description": "Approved text sizes for each product type and screen."
+    },
+    {
       "id": "theme-builder",
       "path": "/theme-builder/",
       "label": "Theme Builder",
