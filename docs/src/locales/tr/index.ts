@@ -67,6 +67,7 @@ import overlayStandard from './overlay-standard.json';
 import foundationsTokens from './foundations-tokens.json';
 import foundationsStandards from './foundations-standards.json';
 import foundationsGuides from './foundations-guides.json';
+import typographyDecisions from './typography-decisions.json';
 import foundationsTools from './foundations-tools.json';
 import foundationsGenUX from './foundations-genux.json';
 import foundationNavigation from './foundation-navigation.json';
@@ -241,6 +242,7 @@ const messages: Readonly<Record<string, string>> = {
   ...foundationsTokens,
   ...foundationsStandards,
   ...foundationsGuides,
+  ...typographyDecisions,
   ...foundationsTools,
   ...foundationsGenUX,
   ...foundationNavigation,

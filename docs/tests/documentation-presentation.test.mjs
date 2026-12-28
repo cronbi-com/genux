@@ -37,6 +37,7 @@ const foundationKinds = {
   '/': 'overview',
   '/getting-started/': 'guide',
   '/tokens/': 'tokens',
+  '/typography/': 'tokens',
   '/standards/': 'ux-standards',
   '/ai-ui/': 'genux',
   '/adaptive/': 'adaptive-lab',

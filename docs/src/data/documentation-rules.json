@@ -13,7 +13,7 @@
     "tokens": {
       "label": "Design tokens",
       "description": "Semantic token reference for colour, type, spacing, radius and motion.",
-      "routes": ["/tokens/"]
+      "routes": ["/tokens/", "/typography/"]
     },
     "ux-standards": {
       "label": "UX standards",

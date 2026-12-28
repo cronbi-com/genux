@@ -1,0 +1,170 @@
+---
+import DocsLayout from '../layouts/DocsLayout.astro';
+import DocumentationNav from '../components/DocumentationNav.astro';
+import TypographyDecisionsDemo from '../react/typography/TypographyDecisionsDemo';
+import { extractDemoStyles } from '../ssr/styles';
+import {
+  typographyFamilies,
+  typographyProducts,
+  type TypographyDecisions,
+} from '../data/typography-decisions';
+import tabsStyles from '../styles/genux-tabs.css?url';
+import typographyStyles from '../styles/typography-decisions.css?url';
+const ssrStyles = extractDemoStyles(TypographyDecisionsDemo, { documentation: true });
+const files = import.meta.glob<{ default: TypographyDecisions }>(
+  '../data/typography-decisions/*.json',
+  { eager: true },
+);
+const coverage = typographyProducts.map(product => {
+  const { screens } = files[`../data/typography-decisions/${product.id}.json`]!.default;
+  return {
+    ...product,
+    families: typographyFamilies.map(family => ({
+      total: family.screens.length,
+      approved: family.screens.filter(screen => screens[`${family.id}-${screen[2]}`]).length,
+    })),
+  };
+});
+const sections = [
+  { id: 'type-decisions', label: 'Decisions by screen' },
+  { id: 'typeface', label: 'Typeface' },
+  { id: 'type-rules', label: 'Rules behind the decisions' },
+  { id: 'type-coverage', label: 'Approved screens' },
+];
+const rules = [
+  'No readable text is smaller than 14 px.',
+  'The lightest weight is 300.',
+  'Text colors are black, white or neutral gray.',
+  'A lower heading level is never larger than the level above it.',
+  'Sizes are CSS pixels for one screen width. They are not scaled between two screens.',
+];
+---
+
+<DocsLayout
+  title="Typography decisions"
+  description="Approved text sizes, line heights and weights for every product type and screen, with JSON downloads."
+  slug="typography"
+>
+  <Fragment slot="head">
+    <Fragment set:html={ssrStyles} />
+    <link rel="stylesheet" href={tabsStyles} />
+    <link rel="stylesheet" href={typographyStyles} />
+  </Fragment>
+  <div class="page-grid">
+    <article>
+      <p class="eyebrow" data-i18n="FOUNDATIONS / TYPOGRAPHY">
+        FOUNDATIONS / TYPOGRAPHY
+      </p>
+      <h1 data-i18n="Typography">Typography</h1>
+      <p
+        class="lead"
+        data-i18n="Choose a product type and a screen to see its approved text sizes, then download them as JSON."
+      >
+        Choose a product type and a screen to see its approved text sizes, then download them as
+        JSON.
+      </p>
+      <p>
+        <a href="/components/typography/" data-i18n="Typography component">
+          Typography component
+        </a>
+        {' · '}
+        <a href="/tokens/" data-i18n="Design tokens">
+          Design tokens
+        </a>
+      </p>
+      <DocumentationNav items={sections} />
+      <section
+        id="type-decisions"
+        class="doc-section"
+        data-doc-section="type-decisions"
+        aria-labelledby="type-decisions-title"
+      >
+        <h2 id="type-decisions-title" data-i18n="Decisions by screen">
+          Decisions by screen
+        </h2>
+        <div class="live-preview">
+          <TypographyDecisionsDemo documentation client:load />
+        </div>
+        <p data-i18n="A screen or device group file can be imported again in the Typography Studio, except the analytics TV screens: the Studio does not accept their KPI line height. The product type file holds one report per device group.">
+          A screen or device group file can be imported again in the Typography Studio, except the
+          analytics TV screens: the Studio does not accept their KPI line height. The product type
+          file holds one report per device group.
+        </p>
+      </section>
+      <section
+        id="typeface"
+        class="doc-section"
+        data-doc-section="typeface"
+        aria-labelledby="typeface-title"
+      >
+        <h2 id="typeface-title" data-i18n="Typeface">
+          Typeface
+        </h2>
+        <p data-i18n="Outfit carries headings, body and interface text. Code uses the monospace face of the device.">
+          Outfit carries headings, body and interface text. Code uses the monospace face of the
+          device.
+        </p>
+      </section>
+      <section
+        id="type-rules"
+        class="doc-section"
+        data-doc-section="type-rules"
+        aria-labelledby="type-rules-title"
+      >
+        <h2 id="type-rules-title" data-i18n="Rules behind the decisions">
+          Rules behind the decisions
+        </h2>
+        <ul>
+          {rules.map(rule => (
+            <li data-i18n={rule}>{rule}</li>
+          ))}
+        </ul>
+        <p data-i18n="These decisions describe products built with GenUX. This documentation site and the current component defaults keep their own sizes.">
+          These decisions describe products built with GenUX. This documentation site and the
+          current component defaults keep their own sizes.
+        </p>
+      </section>
+      <section
+        id="type-coverage"
+        class="doc-section"
+        data-doc-section="type-coverage"
+        aria-labelledby="type-coverage-title"
+      >
+        <h2 id="type-coverage-title" data-i18n="Approved screens">
+          Approved screens
+        </h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="type-coverage-title">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="Product type">
+                  Product type
+                </th>
+                {typographyFamilies.map(family => (
+                  <th scope="col" data-i18n={family.label}>
+                    {family.label}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {coverage.map(product => (
+                <tr>
+                  <th scope="row" data-i18n={product.label}>
+                    {product.label}
+                  </th>
+                  {product.families.map(({ approved, total }) => (
+                    <td>
+                      {approved} / {total}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </article>
+    <DocumentationNav items={sections} variant="toc" />
+  </div>
+</DocsLayout>
