@@ -1,0 +1,85 @@
+.genux-icon-picker,
+.genux-icon-picker-panel,
+.genux-icon-picker-custom {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xs);
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-icon-picker p,
+.genux-icon-picker-panel p {
+  margin: 0;
+  color: var(--muted);
+}
+.genux-icon-picker-panel {
+  justify-items: stretch;
+  gap: var(--space-sm);
+  width: min(320px, 76vw);
+}
+.genux-icon-picker-custom {
+  justify-items: stretch;
+}
+.genux-icon-picker-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-width: min(100%, 220px);
+  min-height: var(--target-min);
+  padding: 0 var(--space-md);
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--field-bg);
+  border: 0;
+  border-inline-start: var(--focus-marker) solid transparent;
+  border-radius: var(--radius);
+}
+.genux-icon-picker-trigger > span {
+  flex: 1;
+  text-align: start;
+}
+.genux-icon-picker-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 4px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+.genux-icon-picker-grid > button {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 0;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-block-end: var(--focus-marker) solid transparent;
+  border-radius: var(--radius-sm);
+  transition-property: background-color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+}
+.genux-icon-picker-grid > button:hover {
+  background: var(--surface);
+}
+.genux-icon-picker-grid > button[aria-selected='true'] {
+  background: var(--soft);
+}
+:root[data-input-modality='keyboard'] .genux-icon-picker-trigger:focus-visible {
+  outline: none;
+  border-inline-start-color: var(--focus-color);
+}
+:root[data-input-modality='keyboard'] .genux-icon-picker-grid > button:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  border-block-end-color: var(--focus-color);
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-icon-picker-grid > button {
+    transition: none;
+  }
+}

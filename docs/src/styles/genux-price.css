@@ -1,0 +1,30 @@
+.genux-price {
+  display: inline-grid;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.genux-price-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--space-xs);
+  font-variant-numeric: tabular-nums;
+}
+.genux-price .genux-price-amount {
+  white-space: nowrap;
+  font-size: var(--text-large);
+  font-weight: var(--font-weight-label);
+}
+.genux-price[data-size='small'] .genux-price-amount {
+  font-size: var(--text);
+}
+.genux-price[data-size='large'] .genux-price-amount {
+  font-size: var(--text-section);
+}
+.genux-price-muted {
+  color: var(--muted);
+  font-size: var(--text);
+}

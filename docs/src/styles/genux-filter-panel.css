@@ -1,0 +1,55 @@
+.genux-filter-panel,
+.genux-filter-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-filter-panel {
+  max-width: 420px;
+}
+.genux-filter-panel p {
+  margin: 0;
+  color: var(--muted);
+}
+.genux-filter-panel p:empty {
+  display: none;
+}
+.genux-filter-panel .genux-filter-problem {
+  color: var(--error);
+}
+.genux-filter-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.genux-filter-chosen .genux-pill {
+  max-width: 100%;
+  margin: 0;
+}
+.genux-filter-option {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-xs);
+  overflow-wrap: anywhere;
+}
+.genux-filter-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.genux-filter-range {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+}
+.genux-filter-range > div {
+  display: grid;
+  gap: var(--space-xs);
+}
+.genux-filter-range .ant-input-number {
+  width: 100%;
+}

@@ -1,0 +1,18 @@
+{
+  "Bottom bar": "Alt çubuk",
+  "Main navigation at the lower edge of a phone.": "Telefonun alt kenarında ana gezinme.",
+  "Offer three to five main destinations on a phone.": "Telefonda üç ile beş ana hedef sunun.",
+  "Decide in the host on which screens it appears.": "Hangi ekranlarda görüneceğine uygulama karar versin.",
+  "Badges and the active page": "Rozetler ve etkin sayfa",
+  "Icon and text stay together; more than 99 prints 99+.": "İkon ve yazı birliktedir; 99 üstü 99+ yazılır.",
+  "Start page": "Ana sayfa",
+  "Real links": "Gerçek bağlantılar",
+  "An item with an address can open in a new tab.": "Adresi olan öğe yeni sekmede açılabilir.",
+  "Main navigation": "Ana gezinme",
+  "New": "Yeni",
+  "Three to five destinations.": "Üç ile beş hedef.",
+  "The page that is open.": "Açık olan sayfa.",
+  "Reports the chosen item, links included.": "Seçilen öğeyi, bağlantılar dahil, bildirir.",
+  "The active page is marked with aria-current, a background and a heavier text.": "Etkin sayfa aria-current, zemin ve kalın yazıyla belirtilir.",
+  "The bar adds the safe area of the phone and keeps room for itself at the end of the page.": "Çubuk telefonun güvenli alanını ekler ve sayfa sonunda kendine yer ayırır."
+}

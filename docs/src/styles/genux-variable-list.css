@@ -1,0 +1,78 @@
+.genux-variables {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 480px;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-variables :is(ul, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.genux-variables > p,
+.genux-variable-sample {
+  color: var(--muted);
+}
+.genux-variables li > button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-sm);
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-inline-start: var(--focus-marker) solid transparent;
+  border-radius: var(--radius-sm);
+  transition-property: background-color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+}
+.genux-variables li > button:hover {
+  background: var(--surface);
+}
+.genux-variables li > button[aria-disabled='true'] {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+:root[data-input-modality='keyboard'] .genux-variables li > button:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  border-inline-start-color: var(--focus-color);
+}
+.genux-variable-text {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.genux-variable-text > code {
+  padding: 0;
+  font-size: var(--text);
+  background: none;
+}
+.genux-variable-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+}
+.genux-variable-tags .genux-pill {
+  margin: 0;
+}
+/* The list gap owns the spacing; page prose margins do not add to it. */
+.genux-variables li {
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-variables li > button {
+    transition: none;
+  }
+}

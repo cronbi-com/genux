@@ -1,0 +1,42 @@
+.genux-demo .genux-notification-preview.genux-card-native.ant-card {
+  width: 100%;
+}
+.genux-notification-preview .genux-card-header-slot .ant-select {
+  min-width: 140px;
+}
+.genux-notification-preview .genux-alert {
+  flex-wrap: wrap;
+}
+.genux-notification-frame {
+  min-width: 0;
+  padding: var(--space-md);
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.genux-notification-frame[data-channel='email'] {
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+.genux-notification-frame[data-channel='sms'] {
+  width: fit-content;
+  max-width: min(100%, 320px);
+  border-radius: 16px 16px 16px 4px;
+}
+.genux-notification-frame:is([data-channel='push'], [data-channel='in-app']) {
+  max-width: 400px;
+}
+.genux-notification-frame[data-channel='in-app'] {
+  border-inline-start: 4px solid var(--primary);
+}
+.genux-notification-frame > :first-child {
+  margin-block-start: 0;
+}
+.genux-notification-frame > :last-child {
+  margin-block-end: 0;
+}
+/* The action moves under the message before the message gets too narrow to read. */
+.genux-notification-preview .ant-alert-section {
+  flex: 1 1 180px;
+}

@@ -147,6 +147,40 @@ import CirclePackingDemo from '../../react/CirclePackingDemo';
 import SankeyDemo from '../../react/SankeyDemo';
 import VennDemo from '../../react/VennDemo';
 import WordCloudDemo from '../../react/WordCloudDemo';
+import PriceDemo from '../../react/PriceDemo';
+import MaskedValueDemo from '../../react/MaskedValueDemo';
+import RankBadgeDemo from '../../react/RankBadgeDemo';
+import SocialProofDemo from '../../react/SocialProofDemo';
+import TrustBadgeDemo from '../../react/TrustBadgeDemo';
+import SlaIndicatorDemo from '../../react/SlaIndicatorDemo';
+import SmsMeterDemo from '../../react/SmsMeterDemo';
+import IncotermTimelineDemo from '../../react/IncotermTimelineDemo';
+import SocialLoginDemo from '../../react/SocialLoginDemo';
+import CommerceCardDemo from '../../react/CommerceCardDemo';
+import ReviewsDemo from '../../react/ReviewsDemo';
+import SearchPreviewDemo from '../../react/SearchPreviewDemo';
+import SharePreviewDemo from '../../react/SharePreviewDemo';
+import NotificationPreviewDemo from '../../react/NotificationPreviewDemo';
+import LayoutPickerDemo from '../../react/LayoutPickerDemo';
+import IconPickerDemo from '../../react/IconPickerDemo';
+import CommandSearchDemo from '../../react/CommandSearchDemo';
+import AccountSwitcherDemo from '../../react/AccountSwitcherDemo';
+import RegionSelectorDemo from '../../react/RegionSelectorDemo';
+import ConsentBannerDemo from '../../react/ConsentBannerDemo';
+import ReadConsentDemo from '../../react/ReadConsentDemo';
+import ConnectionBarDemo from '../../react/ConnectionBarDemo';
+import BottomBarDemo from '../../react/BottomBarDemo';
+import DrillMenuDemo from '../../react/DrillMenuDemo';
+import MegaMenuDemo from '../../react/MegaMenuDemo';
+import PriceTiersDemo from '../../react/PriceTiersDemo';
+import OrderPanelDemo from '../../react/OrderPanelDemo';
+import CartGroupDemo from '../../react/CartGroupDemo';
+import FilterPanelDemo from '../../react/FilterPanelDemo';
+import QuestionListDemo from '../../react/QuestionListDemo';
+import VariableListDemo from '../../react/VariableListDemo';
+import VariantWizardDemo from '../../react/VariantWizardDemo';
+import ScanInputDemo from '../../react/ScanInputDemo';
+import CsvImportDemo from '../../react/CsvImportDemo';
 import { extractDemoStyles } from '../../ssr/styles';
 import { sourceHref } from '../../published-sources';
 import workspaceStyles from '../../styles/workspace.css?url';
@@ -235,6 +269,40 @@ import folderStyles from '../../styles/genux-folder.css?url';
 import chartShareStyles from '../../styles/genux-chart-share.css?url';
 import chartNestStyles from '../../styles/genux-chart-nest.css?url';
 import chartRelationStyles from '../../styles/genux-chart-relation.css?url';
+import priceStyles from '../../styles/genux-price.css?url';
+import maskedValueStyles from '../../styles/genux-masked-value.css?url';
+import rankBadgeStyles from '../../styles/genux-rank-badge.css?url';
+import socialProofStyles from '../../styles/genux-social-proof.css?url';
+import trustBadgeStyles from '../../styles/genux-trust-badge.css?url';
+import slaIndicatorStyles from '../../styles/genux-sla-indicator.css?url';
+import smsMeterStyles from '../../styles/genux-sms-meter.css?url';
+import incotermTimelineStyles from '../../styles/genux-incoterm-timeline.css?url';
+import socialLoginStyles from '../../styles/genux-social-login.css?url';
+import commerceCardStyles from '../../styles/genux-commerce-card.css?url';
+import reviewsStyles from '../../styles/genux-reviews.css?url';
+import searchPreviewStyles from '../../styles/genux-search-result.css?url';
+import sharePreviewStyles from '../../styles/genux-share-card.css?url';
+import notificationPreviewStyles from '../../styles/genux-message-view.css?url';
+import layoutPickerStyles from '../../styles/genux-layout-picker.css?url';
+import iconPickerStyles from '../../styles/genux-icon-picker.css?url';
+import commandSearchStyles from '../../styles/genux-command-search.css?url';
+import accountSwitcherStyles from '../../styles/genux-account-switcher.css?url';
+import regionSelectorStyles from '../../styles/genux-region-selector.css?url';
+import consentBannerStyles from '../../styles/genux-consent-banner.css?url';
+import readConsentStyles from '../../styles/genux-read-consent.css?url';
+import connectionBarStyles from '../../styles/genux-connection-bar.css?url';
+import bottomBarStyles from '../../styles/genux-bottom-bar.css?url';
+import drillMenuStyles from '../../styles/genux-drill-menu.css?url';
+import megaMenuStyles from '../../styles/genux-mega-menu.css?url';
+import priceTiersStyles from '../../styles/genux-price-tiers.css?url';
+import orderPanelStyles from '../../styles/genux-order-panel.css?url';
+import cartGroupStyles from '../../styles/genux-cart-group.css?url';
+import filterPanelStyles from '../../styles/genux-filter-panel.css?url';
+import questionListStyles from '../../styles/genux-question-list.css?url';
+import variableListStyles from '../../styles/genux-variable-list.css?url';
+import variantWizardStyles from '../../styles/genux-variant-wizard.css?url';
+import scanInputStyles from '../../styles/genux-scan-input.css?url';
+import csvImportStyles from '../../styles/genux-csv-import.css?url';
 import previewDocumentStyles from '../../styles/preview-document.css?url';
 import previewWorkbenchStyles from '../../styles/preview-workbench.css?url';
 export function getStaticPaths() {
@@ -370,6 +438,40 @@ const demos = {
   sankey: SankeyDemo,
   venn: VennDemo,
   'word-cloud': WordCloudDemo,
+  price: PriceDemo,
+  'masked-value': MaskedValueDemo,
+  'rank-badge': RankBadgeDemo,
+  'social-proof': SocialProofDemo,
+  'trust-badge': TrustBadgeDemo,
+  'sla-indicator': SlaIndicatorDemo,
+  'sms-meter': SmsMeterDemo,
+  'incoterm-timeline': IncotermTimelineDemo,
+  'social-login': SocialLoginDemo,
+  'commerce-card': CommerceCardDemo,
+  reviews: ReviewsDemo,
+  'search-preview': SearchPreviewDemo,
+  'share-preview': SharePreviewDemo,
+  'notification-preview': NotificationPreviewDemo,
+  'layout-picker': LayoutPickerDemo,
+  'icon-picker': IconPickerDemo,
+  'command-search': CommandSearchDemo,
+  'account-switcher': AccountSwitcherDemo,
+  'region-selector': RegionSelectorDemo,
+  'consent-banner': ConsentBannerDemo,
+  'read-consent': ReadConsentDemo,
+  'connection-bar': ConnectionBarDemo,
+  'bottom-bar': BottomBarDemo,
+  'drill-menu': DrillMenuDemo,
+  'mega-menu': MegaMenuDemo,
+  'price-tiers': PriceTiersDemo,
+  'order-panel': OrderPanelDemo,
+  'cart-group': CartGroupDemo,
+  'filter-panel': FilterPanelDemo,
+  'question-list': QuestionListDemo,
+  'variable-list': VariableListDemo,
+  'variant-wizard': VariantWizardDemo,
+  'scan-input': ScanInputDemo,
+  'csv-import': CsvImportDemo,
 };
 // Hashed URLs of the route stylesheets; the component route contract decides which a route loads
 // and in which cascade order. The head links and the generated Astro example read the same list.
@@ -462,6 +564,40 @@ const stylesheetUrls: Record<string, string> = {
   'genux-chart-share.css': chartShareStyles,
   'genux-chart-nest.css': chartNestStyles,
   'genux-chart-relation.css': chartRelationStyles,
+  'genux-price.css': priceStyles,
+  'genux-masked-value.css': maskedValueStyles,
+  'genux-rank-badge.css': rankBadgeStyles,
+  'genux-social-proof.css': socialProofStyles,
+  'genux-trust-badge.css': trustBadgeStyles,
+  'genux-sla-indicator.css': slaIndicatorStyles,
+  'genux-sms-meter.css': smsMeterStyles,
+  'genux-incoterm-timeline.css': incotermTimelineStyles,
+  'genux-social-login.css': socialLoginStyles,
+  'genux-commerce-card.css': commerceCardStyles,
+  'genux-reviews.css': reviewsStyles,
+  'genux-search-result.css': searchPreviewStyles,
+  'genux-share-card.css': sharePreviewStyles,
+  'genux-message-view.css': notificationPreviewStyles,
+  'genux-layout-picker.css': layoutPickerStyles,
+  'genux-icon-picker.css': iconPickerStyles,
+  'genux-command-search.css': commandSearchStyles,
+  'genux-account-switcher.css': accountSwitcherStyles,
+  'genux-region-selector.css': regionSelectorStyles,
+  'genux-consent-banner.css': consentBannerStyles,
+  'genux-read-consent.css': readConsentStyles,
+  'genux-connection-bar.css': connectionBarStyles,
+  'genux-bottom-bar.css': bottomBarStyles,
+  'genux-drill-menu.css': drillMenuStyles,
+  'genux-mega-menu.css': megaMenuStyles,
+  'genux-price-tiers.css': priceTiersStyles,
+  'genux-order-panel.css': orderPanelStyles,
+  'genux-cart-group.css': cartGroupStyles,
+  'genux-filter-panel.css': filterPanelStyles,
+  'genux-question-list.css': questionListStyles,
+  'genux-variable-list.css': variableListStyles,
+  'genux-variant-wizard.css': variantWizardStyles,
+  'genux-scan-input.css': scanInputStyles,
+  'genux-csv-import.css': csvImportStyles,
 };
 const routeSheets = routeStylesheets(component.slug).map(file => {
   const href = stylesheetUrls[file];
@@ -693,6 +829,48 @@ const { previous: previousComponent, next: nextComponent } = catalogNeighbors(co
             {component.slug === 'sankey' && <SankeyDemo documentation client:load />}
             {component.slug === 'venn' && <VennDemo documentation client:load />}
             {component.slug === 'word-cloud' && <WordCloudDemo documentation client:load />}
+            {component.slug === 'price' && <PriceDemo documentation client:load />}
+            {component.slug === 'masked-value' && <MaskedValueDemo documentation client:load />}
+            {component.slug === 'rank-badge' && <RankBadgeDemo documentation client:load />}
+            {component.slug === 'social-proof' && <SocialProofDemo documentation client:load />}
+            {component.slug === 'trust-badge' && <TrustBadgeDemo documentation client:load />}
+            {component.slug === 'sla-indicator' && <SlaIndicatorDemo documentation client:load />}
+            {component.slug === 'sms-meter' && <SmsMeterDemo documentation client:load />}
+            {component.slug === 'incoterm-timeline' && (
+              <IncotermTimelineDemo documentation client:load />
+            )}
+            {component.slug === 'social-login' && <SocialLoginDemo documentation client:load />}
+            {component.slug === 'commerce-card' && <CommerceCardDemo documentation client:load />}
+            {component.slug === 'reviews' && <ReviewsDemo documentation client:load />}
+            {component.slug === 'search-preview' && <SearchPreviewDemo documentation client:load />}
+            {component.slug === 'share-preview' && <SharePreviewDemo documentation client:load />}
+            {component.slug === 'notification-preview' && (
+              <NotificationPreviewDemo documentation client:load />
+            )}
+            {component.slug === 'layout-picker' && <LayoutPickerDemo documentation client:load />}
+            {component.slug === 'icon-picker' && <IconPickerDemo documentation client:load />}
+            {component.slug === 'command-search' && <CommandSearchDemo documentation client:load />}
+            {component.slug === 'account-switcher' && (
+              <AccountSwitcherDemo documentation client:load />
+            )}
+            {component.slug === 'region-selector' && (
+              <RegionSelectorDemo documentation client:load />
+            )}
+            {component.slug === 'consent-banner' && <ConsentBannerDemo documentation client:load />}
+            {component.slug === 'read-consent' && <ReadConsentDemo documentation client:load />}
+            {component.slug === 'connection-bar' && <ConnectionBarDemo documentation client:load />}
+            {component.slug === 'bottom-bar' && <BottomBarDemo documentation client:load />}
+            {component.slug === 'drill-menu' && <DrillMenuDemo documentation client:load />}
+            {component.slug === 'mega-menu' && <MegaMenuDemo documentation client:load />}
+            {component.slug === 'price-tiers' && <PriceTiersDemo documentation client:load />}
+            {component.slug === 'order-panel' && <OrderPanelDemo documentation client:load />}
+            {component.slug === 'cart-group' && <CartGroupDemo documentation client:load />}
+            {component.slug === 'filter-panel' && <FilterPanelDemo documentation client:load />}
+            {component.slug === 'question-list' && <QuestionListDemo documentation client:load />}
+            {component.slug === 'variable-list' && <VariableListDemo documentation client:load />}
+            {component.slug === 'variant-wizard' && <VariantWizardDemo documentation client:load />}
+            {component.slug === 'scan-input' && <ScanInputDemo documentation client:load />}
+            {component.slug === 'csv-import' && <CsvImportDemo documentation client:load />}
           </div>
           <noscript>
             <p>

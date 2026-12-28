@@ -1,0 +1,31 @@
+.genux-account-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+  min-width: 0;
+  max-width: 100%;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-account-switcher .genux-dropdown-trigger {
+  max-width: min(100%, 320px);
+}
+.genux-account-switcher .genux-dropdown-trigger > span:not(.genux-avatar) {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.genux-account-text {
+  display: grid;
+  min-width: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.genux-account-text .genux-icon {
+  vertical-align: middle;
+}
+.genux-account-meta {
+  color: var(--muted);
+}

@@ -1,0 +1,23 @@
+{
+  "Masked value": "Maskeli değer",
+  "Keep a restricted value closed, say why, and let the host open it.": "Kısıtlı değeri kapalı tutun, nedenini söyleyin ve açmayı uygulamaya bırakın.",
+  "Show that a value exists while the reader may not see it.": "Okuyan göremese de bir değerin var olduğunu gösterin.",
+  "Leave the value out until permission is confirmed; never send it and hide it.": "Yetki doğrulanana kadar değeri göndermeyin; gönderip gizlemeyin.",
+  "Reveal on request": "İstekle açma",
+  "The host supplies the value only after the request.": "Uygulama değeri yalnız istekten sonra verir.",
+  "Closed without a request": "İstek olmadan kapalı",
+  "Without a reveal action only the reason is available.": "Gösterme eylemi yoksa yalnız neden okunur.",
+  "Gain and loss": "Kazanç ve kayıp",
+  "A sign and a color tell a gain from a loss.": "Kazanç ve kayıp, işaret ve renkle ayrılır.",
+  "Only finance managers can see the cost.": "Maliyeti yalnız finans yöneticileri görebilir.",
+  "Your role does not include margins.": "Rolünüz kâr oranlarını görmeyi kapsamıyor.",
+  "Hidden value": "Gizli değer",
+  "Reveal": "Göster",
+  "The open value. Leave it out while the reader may not see it.": "Açık değer. Okuyan göremiyorsa vermeyin.",
+  "Why the value is closed; opens on hover and on keyboard focus.": "Değerin neden kapalı olduğu; fareyle ve klavye odağıyla açılır.",
+  "ISO 4217 code for a number value.": "Sayısal değer için ISO 4217 kodu.",
+  "Paint a gain as success and a loss as error, with the sign.": "Kazancı başarı, kaybı hata rengiyle ve işaretiyle gösterir.",
+  "Shows the reveal button and asks the host for the value.": "Göster düğmesini çıkarır ve değeri uygulamadan ister.",
+  "The closed mark takes keyboard focus and reads the reason.": "Kapalı işaret klavye odağı alır ve nedeni okur.",
+  "The component never receives a hidden value, so the page source holds nothing to uncover. The server enforces the permission.": "Bileşen gizli değeri hiç almaz; sayfa kaynağında açığa çıkacak bir şey yoktur. Yetkiyi sunucu uygular."
+}

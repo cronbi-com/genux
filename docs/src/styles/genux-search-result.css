@@ -1,0 +1,24 @@
+.genux-demo .genux-search-preview.genux-card-native.ant-card {
+  width: 100%;
+}
+.genux-search-preview-result {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: 600px;
+  overflow-wrap: anywhere;
+}
+.genux-search-preview-result[data-device='mobile'] {
+  max-width: 360px;
+}
+.genux-search-preview-result .genux-search-preview-title {
+  color: var(--accent);
+  font-size: var(--text-large);
+}
+.genux-search-preview-result .genux-search-preview-url {
+  color: var(--muted);
+}
+.genux-search-preview-result [data-missing] {
+  color: var(--muted);
+  font-style: italic;
+}

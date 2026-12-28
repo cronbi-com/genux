@@ -1,5 +1,11 @@
 import { useI18n } from './useI18n';
-import { useMemo, useSyncExternalStore, type CSSProperties, type Ref } from 'react';
+import {
+  useMemo,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactElement,
+  type Ref,
+} from 'react';
 import { Button, ConfigProvider, type ButtonProps } from 'antd';
 import genux from '../data/genux.json';
 import GenUXIcon, { type GenUXIconName, type IconLibrary } from './GenUXIcon';
@@ -68,6 +74,8 @@ export type GenUXButtonProps = Omit<
   depth?: ButtonDepth;
   library?: IconLibrary;
   icon?: string;
+  /** A decorative mark outside the icon set, such as a sign-in provider's own logo. */
+  glyph?: ReactElement;
   position?: string;
   motion?: string;
   /** Canonical surfaces: solid | outline | tint | text | link. */
@@ -80,6 +88,13 @@ export type GenUXButtonProps = Omit<
 } & (
     | { iconOnly?: false; text?: string }
     | { iconOnly: true; icon: GenUXIconName; 'aria-label': string; text?: never }
+    | {
+        iconOnly: true;
+        icon?: never;
+        glyph: ReactElement;
+        'aria-label': string;
+        text?: never;
+      }
   );
 
 /** Action button renderer for approved states and the experimental playground. */
@@ -97,6 +112,7 @@ export default function GenUXButton({
   depth = '3d',
   library = 'phosphor',
   icon = 'none',
+  glyph,
   position = 'left',
   motion = 'static',
   fill = 'solid',
@@ -327,6 +343,7 @@ export default function GenUXButton({
       aria-disabled={interactionDisabled || status.blocked}
     >
       <span className="genux-button-content">
+        {glyph}
         {icon !== 'none' && <GenUXIcon name={icon} library={library} motion={motion} />}
         {!iconOnly && <span>{status.text ? t(status.text) : text || t('Continue')}</span>}
       </span>

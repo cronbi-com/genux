@@ -88,6 +88,40 @@ import { circlePackingComponent } from './catalog-circle-packing';
 import { sankeyComponent } from './catalog-sankey';
 import { vennComponent } from './catalog-venn';
 import { wordCloudComponent } from './catalog-word-cloud';
+import { priceComponent } from './catalog-price';
+import { maskedValueComponent } from './catalog-masked-value';
+import { rankBadgeComponent } from './catalog-rank-badge';
+import { socialProofComponent } from './catalog-social-proof';
+import { trustBadgeComponent } from './catalog-trust-badge';
+import { slaIndicatorComponent } from './catalog-sla-indicator';
+import { smsMeterComponent } from './catalog-sms-meter';
+import { incotermTimelineComponent } from './catalog-incoterm-timeline';
+import { socialLoginComponent } from './catalog-social-login';
+import { commerceCardComponent } from './catalog-commerce-card';
+import { reviewsComponent } from './catalog-reviews';
+import { searchPreviewComponent } from './catalog-search-preview';
+import { sharePreviewComponent } from './catalog-share-preview';
+import { notificationPreviewComponent } from './catalog-notification-preview';
+import { layoutPickerComponent } from './catalog-layout-picker';
+import { iconPickerComponent } from './catalog-icon-picker';
+import { commandSearchComponent } from './catalog-command-search';
+import { accountSwitcherComponent } from './catalog-account-switcher';
+import { regionSelectorComponent } from './catalog-region-selector';
+import { consentBannerComponent } from './catalog-consent-banner';
+import { readConsentComponent } from './catalog-read-consent';
+import { connectionBarComponent } from './catalog-connection-bar';
+import { bottomBarComponent } from './catalog-bottom-bar';
+import { drillMenuComponent } from './catalog-drill-menu';
+import { megaMenuComponent } from './catalog-mega-menu';
+import { priceTiersComponent } from './catalog-price-tiers';
+import { orderPanelComponent } from './catalog-order-panel';
+import { cartGroupComponent } from './catalog-cart-group';
+import { filterPanelComponent } from './catalog-filter-panel';
+import { questionListComponent } from './catalog-question-list';
+import { variableListComponent } from './catalog-variable-list';
+import { variantWizardComponent } from './catalog-variant-wizard';
+import { scanInputComponent } from './catalog-scan-input';
+import { csvImportComponent } from './catalog-csv-import';
 
 export type ComponentDoc = {
   slug: string;
@@ -3852,4 +3886,38 @@ export default function PeerCards() {
   sankeyComponent,
   vennComponent,
   wordCloudComponent,
+  priceComponent,
+  maskedValueComponent,
+  rankBadgeComponent,
+  socialProofComponent,
+  trustBadgeComponent,
+  slaIndicatorComponent,
+  smsMeterComponent,
+  incotermTimelineComponent,
+  socialLoginComponent,
+  commerceCardComponent,
+  reviewsComponent,
+  searchPreviewComponent,
+  sharePreviewComponent,
+  notificationPreviewComponent,
+  layoutPickerComponent,
+  iconPickerComponent,
+  commandSearchComponent,
+  accountSwitcherComponent,
+  regionSelectorComponent,
+  consentBannerComponent,
+  readConsentComponent,
+  connectionBarComponent,
+  bottomBarComponent,
+  drillMenuComponent,
+  megaMenuComponent,
+  priceTiersComponent,
+  orderPanelComponent,
+  cartGroupComponent,
+  filterPanelComponent,
+  questionListComponent,
+  variableListComponent,
+  variantWizardComponent,
+  scanInputComponent,
+  csvImportComponent,
 ];

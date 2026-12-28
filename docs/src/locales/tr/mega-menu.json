@@ -1,0 +1,17 @@
+{
+  "Mega menu": "Mega menü",
+  "Open every category in one wide panel.": "Tüm kategorileri tek geniş panelde açın.",
+  "Use it in the header of a large catalog on a wide screen.": "Geniş ekranda büyük kataloğun üst çubuğunda kullanın.",
+  "Use the drill menu on a phone; this menu is not drawn there.": "Telefonda kategori gezginini kullanın; bu menü orada çizilmez.",
+  "Categories, a panel and a link": "Kategoriler, panel ve bağlantı",
+  "It opens on hover and on a press; the panel stays while the pointer crosses to it.": "Üzerine gelince ve basınca açılır; imleç panele geçerken kapanmaz.",
+  "Services": "Hizmetler",
+  "Order tracking": "Sipariş takibi",
+  "Paper": "Kâğıt",
+  "Pens": "Kalemler",
+  "The bar. An item with neither an address nor a panel opens the categories.": "Çubuk. Adresi ve paneli olmayan öğe kategorileri açar.",
+  "The list on the left and the panel of each entry.": "Soldaki liste ve her girdinin paneli.",
+  "The open item. Leave it out to let the component keep it.": "Açık öğe. Vermezseniz bileşen kendisi tutar.",
+  "Tab walks from the button into its panel. Escape closes it and returns to the button.": "Tab düğmeden panele geçer. Escape kapatır ve düğmeye döner.",
+  "Put real links in the panels, so every page can open in a new tab.": "Panellere gerçek bağlantı koyun; her sayfa yeni sekmede açılabilsin."
+}

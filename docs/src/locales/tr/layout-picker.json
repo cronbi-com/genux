@@ -1,0 +1,20 @@
+{
+  "Layout picker": "Yerleşim seçici",
+  "Choose a ready layout from small drawings.": "Küçük çizimlerden hazır yerleşim seçin.",
+  "Let people start from a tested arrangement of boxes.": "Kullanıcı denenmiş bir kutu düzeninden başlasın.",
+  "Say it before a layout rearranges content that already exists.": "Yerleşim mevcut içeriği yeniden dizecekse önceden söyleyin.",
+  "Choose, then apply": "Seç, sonra uygula",
+  "A choice changes nothing until the button is pressed.": "Düğmeye basılmadan seçim hiçbir şeyi değiştirmez.",
+  "Four equal boxes": "Dört eşit kutu",
+  "One large box": "Bir büyük kutu",
+  "Large box and side list": "Büyük kutu ve yan liste",
+  "Apply layout": "Yerleşimi uygula",
+  "Applying a layout rearranges the boxes you have now.": "Yerleşimi uygulamak şu anki kutuları yeniden dizer.",
+  "The layouts, each as a list of box sizes in reading order.": "Yerleşimler; her biri okuma sırasında kutu boyutları.",
+  "The layout in use.": "Kullanılan yerleşim.",
+  "Columns that the box sizes refer to.": "Kutu boyutlarının dayandığı sütun sayısı.",
+  "Runs only from the apply button.": "Yalnız uygula düğmesiyle çalışır.",
+  "Warns that applying rearranges existing boxes.": "Uygulamanın mevcut kutuları yeniden dizeceğini söyler.",
+  "The drawings are decorative; every layout has a written name.": "Çizimler süstür; her yerleşimin yazılı adı vardır.",
+  "The drawing is made with a CSS grid, so no image file is needed.": "Çizim CSS grid ile yapılır; görsel dosyası gerekmez."
+}

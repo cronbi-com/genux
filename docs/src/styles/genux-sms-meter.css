@@ -1,0 +1,19 @@
+.genux-sms-meter,
+.genux-sms-meter-advice,
+.genux-sms-example {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-xs);
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-sms-example {
+  justify-items: stretch;
+  width: 100%;
+  gap: var(--space-sm);
+}
+.genux-sms-meter-advice > p {
+  margin: 0;
+  color: var(--muted);
+}

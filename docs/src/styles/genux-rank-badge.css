@@ -1,0 +1,54 @@
+.genux-rank-badge {
+  --rank-face: var(--surface);
+  --rank-edge: var(--line);
+  --rank-mark: var(--muted);
+  display: flex;
+  gap: var(--space-xs);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0 0 var(--space-xs);
+  overflow-x: auto;
+  list-style: none;
+  border-inline-start: var(--focus-marker) solid transparent;
+}
+.genux-rank-badge > li {
+  flex: none;
+  margin: 0;
+}
+.genux-rank-badge > li[data-first] {
+  --rank-face: color-mix(in srgb, var(--warning) 12%, var(--panel));
+  --rank-edge: color-mix(in srgb, var(--warning) 45%, var(--panel));
+  --rank-mark: var(--warning);
+}
+.genux-rank-badge .genux-pill {
+  margin: 0;
+  white-space: nowrap;
+}
+.genux-rank-badge-face {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.genux-rank-badge-face strong {
+  font-size: var(--text-large);
+  font-weight: var(--font-weight-strong, 600);
+}
+.genux-rank-laurel {
+  flex: none;
+  color: var(--rank-mark);
+}
+.genux-rank-laurel[data-mirrored] {
+  transform: scaleX(-1);
+}
+.genux-rank-laurel[data-mirrored] + span {
+  margin-inline-start: 4px;
+}
+.genux-rank-badge-total {
+  color: var(--muted);
+}
+:root[data-input-modality='keyboard'] .genux-rank-badge:focus-visible {
+  outline: none;
+  border-inline-start-color: var(--focus-color);
+}

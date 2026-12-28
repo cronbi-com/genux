@@ -1,0 +1,78 @@
+.genux-demo .genux-cart-group.genux-card-native.ant-card {
+  width: 100%;
+}
+.genux-cart-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.genux-cart-lines > li {
+  container-type: inline-size;
+  padding-block: var(--space-md);
+}
+.genux-cart-lines > li + li {
+  border-block-start: 1px solid var(--line);
+}
+.genux-cart-line {
+  display: grid;
+  grid-template-columns: auto 64px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--text);
+}
+.genux-cart-line-text {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+.genux-cart-line-text .genux-pill {
+  max-width: 100%;
+  height: auto;
+  margin: 0;
+  white-space: normal;
+}
+.genux-cart-line[data-unavailable] .genux-thumbnail {
+  opacity: 0.5;
+}
+.genux-cart-muted {
+  color: var(--muted);
+}
+/* On a narrow card the quantity and the total share a second row. */
+.genux-cart-line-order {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.genux-cart-line-order > :first-child {
+  flex: 0 1 128px;
+  min-width: 80px;
+}
+.genux-cart-line-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+  flex: none;
+}
+@container (min-width: 620px) {
+  .genux-cart-line {
+    grid-template-columns: auto 64px minmax(0, 1fr) auto;
+  }
+  .genux-cart-line-order {
+    grid-column: auto;
+  }
+}
+.genux-cart-subtotal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+/* The list gap owns the spacing; page prose margins do not add to it. */
+.genux-cart-lines > li {
+  margin: 0;
+}

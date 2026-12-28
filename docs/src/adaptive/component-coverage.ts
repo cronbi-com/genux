@@ -601,6 +601,112 @@ const docSlugCoverage = {
       composite: 'radio-group',
     }),
   ),
+  price: docOnly(contract('data', 'inline-intrinsic', DOC_ONLY)),
+  'masked-value': docOnly(
+    contract('data', 'inline-intrinsic', DOC_ONLY, { activation: 'delegated' }),
+  ),
+  'rank-badge': docOnly(contract('data', 'scroll-region', DOC_ONLY, { activation: 'delegated' })),
+  'social-proof': docOnly(
+    contract('data', 'inline-intrinsic', DOC_ONLY, { activation: 'delegated' }),
+  ),
+  'trust-badge': docOnly(
+    contract('data', 'inline-intrinsic', DOC_ONLY, { activation: 'delegated' }),
+  ),
+  'sla-indicator': docOnly(contract('data', 'fluid-fill', DOC_ONLY)),
+  'sms-meter': docOnly(contract('field', 'fluid-fill', DOC_ONLY, { activation: 'delegated' })),
+  'incoterm-timeline': docOnly(contract('data', 'stack-to-row', DOC_ONLY)),
+  'social-login': docOnly(
+    contract('action', 'stack-to-row', DOC_ONLY, { activation: 'delegated' }),
+  ),
+  'commerce-card': docOnly(
+    contract('content', 'fluid-fill', DOC_ONLY, { activation: 'delegated' }),
+  ),
+  reviews: docOnly(contract('content', 'stack-to-row', DOC_ONLY, { activation: 'delegated' })),
+  'search-preview': docOnly(
+    contract('content', 'fluid-fill', DOC_ONLY, { activation: 'delegated' }),
+  ),
+  'share-preview': docOnly(contract('content', 'fluid-fill', DOC_ONLY)),
+  'notification-preview': docOnly(
+    contract('content', 'fluid-fill', DOC_ONLY, { activation: 'delegated' }),
+  ),
+  'layout-picker': docOnly(
+    contract('choice', 'wrap-flow', DOC_ONLY, {
+      activation: 'native-control',
+      composite: 'radio-group',
+    }),
+  ),
+  'icon-picker': docOnly(
+    contract('field', 'inline-intrinsic', DOC_ONLY, { activation: 'delegated' }),
+  ),
+  'command-search': docOnly(
+    contract('navigation', 'overlay-adaptive', DOC_ONLY, {
+      activation: 'delegated',
+      caret: 'delegated',
+      composite: 'combobox',
+    }),
+  ),
+  'account-switcher': docOnly(
+    contract('navigation', 'inline-intrinsic', DOC_ONLY, {
+      activation: 'delegated',
+      composite: 'menu',
+    }),
+  ),
+  'region-selector': docOnly(
+    contract('field', 'overlay-adaptive', DOC_ONLY, {
+      activation: 'delegated',
+      caret: 'delegated',
+      composite: 'dialog',
+    }),
+  ),
+  'consent-banner': docOnly(
+    contract('feedback', 'stack-to-row', DOC_ONLY, { activation: 'delegated' }),
+  ),
+  'read-consent': docOnly(
+    contract('choice', 'inline-intrinsic', DOC_ONLY, {
+      activation: 'delegated',
+      composite: 'dialog',
+    }),
+  ),
+  'connection-bar': docOnly(
+    contract('feedback', 'fluid-fill', DOC_ONLY, { activation: 'delegated' }),
+  ),
+  'bottom-bar': docOnly(
+    contract('navigation', 'fluid-fill', DOC_ONLY, { activation: 'delegated' }),
+  ),
+  'drill-menu': docOnly(
+    contract('navigation', 'overlay-adaptive', DOC_ONLY, {
+      activation: 'delegated',
+      composite: 'menu',
+    }),
+  ),
+  'mega-menu': docOnly(contract('navigation', 'fluid-fill', DOC_ONLY, { activation: 'delegated' })),
+  'price-tiers': docOnly(contract('data', 'wrap-flow', DOC_ONLY, { activation: 'delegated' })),
+  'order-panel': docOnly(
+    contract('field', 'fluid-fill', DOC_ONLY, { activation: 'delegated', caret: 'delegated' }),
+  ),
+  'cart-group': docOnly(contract('data', 'stack-to-row', DOC_ONLY, { activation: 'delegated' })),
+  'filter-panel': docOnly(
+    contract('field', 'disclosure', DOC_ONLY, {
+      activation: 'delegated',
+      caret: 'delegated',
+      composite: 'disclosure',
+    }),
+  ),
+  'question-list': docOnly(
+    contract('content', 'disclosure', DOC_ONLY, {
+      activation: 'delegated',
+      caret: 'delegated',
+      composite: 'disclosure',
+    }),
+  ),
+  'variable-list': docOnly(contract('field', 'fluid-fill', DOC_ONLY, { activation: 'delegated' })),
+  'variant-wizard': docOnly(
+    contract('field', 'stack-to-row', DOC_ONLY, { activation: 'delegated', caret: 'delegated' }),
+  ),
+  'scan-input': docOnly(
+    contract('field', 'fluid-fill', DOC_ONLY, { activation: 'delegated', caret: 'owns-caret' }),
+  ),
+  'csv-import': docOnly(contract('field', 'stack-to-row', DOC_ONLY, { activation: 'delegated' })),
   'word-cloud': docOnly(
     contract('data', 'scroll-region', 'docs/src/react/GenUXWordCloud.tsx', {
       activation: 'native-control',

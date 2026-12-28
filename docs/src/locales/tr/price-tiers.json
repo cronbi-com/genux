@@ -1,0 +1,20 @@
+{
+  "Price tiers": "Kademeli fiyat",
+  "Show how the unit price falls as the quantity grows.": "Adet arttıkça birim fiyatın nasıl düştüğünü gösterin.",
+  "Show quantity discounts on a wholesale product.": "Toptan üründe adet indirimlerini gösterin.",
+  "Calculate the price in the host; the component marks the matching tier.": "Fiyatı uygulamada hesaplayın; bileşen uyan kademeyi işaretler.",
+  "Choose a tier": "Kademe seçme",
+  "A chosen tier sets its smallest quantity.": "Seçilen kademe en az adedini ayarlar.",
+  "Plain information": "Düz bilgi",
+  "Without a handler the tiers are a list, not choices.": "Olay işleyici yoksa kademeler seçenek değil listedir.",
+  "{min}+ pieces": "{min}+ adet",
+  "Exactly {min}": "Tam {min}",
+  "{min}–{max} pieces": "{min}–{max} adet",
+  "Price by quantity": "Adede göre fiyat",
+  "Your quantity": "Sizin adediniz",
+  "The tiers. Both limits belong to the tier; the last one has no upper limit.": "Kademeler. İki sınır da kademeye dahildir; sonuncunun üst sınırı yoktur.",
+  "The quantity in the order. Outside every range no tier is marked.": "Siparişteki adet. Aralık dışındaysa hiçbir kademe işaretlenmez.",
+  "Turns the tiers into choices.": "Kademeleri seçeneğe çevirir.",
+  "As choices the tiers are one radio group; as information the active tier says so in words.": "Seçenekken kademeler tek radyo grubudur; bilgiyken etkin kademe yazıyla belirtilir.",
+  "Tax notes come ready from the host.": "Vergi notları uygulamadan hazır gelir."
+}

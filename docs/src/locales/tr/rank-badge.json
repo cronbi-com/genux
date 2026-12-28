@@ -1,0 +1,18 @@
+{
+  "Rank badge": "Sıra rozeti",
+  "Show the sales rank of an item between two laurel branches.": "Bir ürünün satış sırasını iki defne dalının arasında gösterin.",
+  "Show a measured rank in a category or list.": "Bir kategori veya listedeki ölçülmüş sırayı gösterin.",
+  "Link the badge to the ranking it comes from when that page exists.": "Sıralamanın sayfası varsa rozeti oraya bağlayın.",
+  "First place and others": "Birinci ve diğerleri",
+  "The first place takes the gold tone; the number carries the meaning.": "Birinci altın ton alır; anlamı sayı taşır.",
+  "Linked ranks": "Bağlantılı sıralar",
+  "On a narrow screen the badges stay in one row and scroll.": "Dar ekranda rozetler tek satırda kalır ve kaydırılır.",
+  "Shopping bags": "Alışveriş çantaları",
+  "Office supplies": "Ofis malzemeleri",
+  "Sales ranks": "Satış sıraları",
+  "of {total}": "/ {total}",
+  "ID, label, rank and optional total and link. An empty list renders nothing.": "Kimlik, etiket, sıra ve isteğe bağlı toplam ile bağlantı. Boş liste hiçbir şey çizmez.",
+  "Accessible name of the list.": "Listenin erişilebilir adı.",
+  "The rank is text, so the gold tone is never the only signal.": "Sıra metindir; altın ton hiçbir zaman tek işaret değildir.",
+  "The host measures the ranks and decides how often they change.": "Sıraları uygulama ölçer ve ne sıklıkta değişeceğine karar verir."
+}

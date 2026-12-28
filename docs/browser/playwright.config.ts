@@ -31,6 +31,7 @@ export default defineConfig({
     'ux-completion.spec.ts',
     'ux-collection.spec.ts',
     'component-preview.spec.ts',
+    'commerce-additions.spec.ts',
   ],
   outputDir: fileURLToPath(new URL('../../evidence/browser/candidates', import.meta.url)),
   fullyParallel: true,

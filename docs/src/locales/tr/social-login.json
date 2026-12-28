@@ -1,0 +1,23 @@
+{
+  "Social login": "Sosyal giriş",
+  "Offer sign-in with an account people already have.": "İnsanların zaten sahip olduğu bir hesapla giriş sunun.",
+  "List the providers your service supports, the most used first.": "Servisinizin desteklediği sağlayıcıları, en çok kullanılan önde olacak şekilde sıralayın.",
+  "Use icons only where the names are clear from the page.": "Yalnız ikonu, adların sayfadan anlaşıldığı yerde kullanın.",
+  "Named buttons": "Adlı düğmeler",
+  "Choose a provider to see the running state; the others wait.": "İşleniyor durumunu görmek için bir sağlayıcı seçin; diğerleri bekler.",
+  "Icons only": "Yalnız ikon",
+  "Every icon button keeps its full accessible name.": "Her ikon düğmesi tam erişilebilir adını korur.",
+  "Selected: {name}": "Seçilen: {name}",
+  "Continue with Google": "Google ile devam et",
+  "Continue with Facebook": "Facebook ile devam et",
+  "Continue with LinkedIn": "LinkedIn ile devam et",
+  "Continue with Apple": "Apple ile devam et",
+  "Continue with email": "E-posta ile devam et",
+  "Sign-in options": "Giriş seçenekleri",
+  "Providers in the order they appear.": "Göründükleri sırayla sağlayıcılar.",
+  "Named buttons or icon buttons.": "Adlı düğmeler veya ikon düğmeleri.",
+  "The provider whose sign-in is running; locks the whole set.": "Girişi süren sağlayıcı; tüm düğmeleri kilitler.",
+  "Runs the sign-in in the host.": "Girişi uygulamada başlatır.",
+  "Icon buttons read the full sentence, such as Continue with Google.": "İkon düğmeleri tam cümleyi okur, örneğin Google ile devam et.",
+  "Provider names and marks belong to their owners. Check the current brand rules of each provider before release.": "Sağlayıcı adları ve işaretleri sahiplerine aittir. Yayından önce her sağlayıcının güncel marka kurallarını kontrol edin."
+}

@@ -1,0 +1,31 @@
+.genux-layout-picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  width: 100%;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-layout-picker .genux-selection-variants {
+  --genux-selection-card-min: 140px;
+}
+.genux-layout-drawing {
+  display: grid;
+  grid-auto-rows: 24px;
+  grid-auto-flow: dense;
+  gap: 4px;
+}
+.genux-layout-drawing > span {
+  background: color-mix(in srgb, var(--ink) 28%, var(--panel));
+  border-radius: var(--radius-sm);
+}
+.genux-layout-apply {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.genux-layout-apply > p {
+  margin: 0;
+  color: var(--muted);
+}

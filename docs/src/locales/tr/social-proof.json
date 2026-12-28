@@ -1,0 +1,18 @@
+{
+  "Social proof": "Sosyal kanıt",
+  "Take turns between short facts about the interest in a product.": "Bir ürüne ilgiyi anlatan kısa bilgileri sırayla gösterin.",
+  "Show two or three measured facts in the space of one badge.": "Ölçülmüş iki üç bilgiyi tek rozetlik yerde gösterin.",
+  "Leave it out when there is nothing true to say.": "Söylenecek doğru bir bilgi yoksa kullanmayın.",
+  "Rotating facts": "Dönüşümlü bilgiler",
+  "Hover or focus the badge to hold the current message.": "Mesajı sabitlemek için rozetin üzerine gelin veya odaklanın.",
+  "One fact": "Tek bilgi",
+  "A single message never moves and sets no timer.": "Tek mesaj hareket etmez ve zamanlayıcı kurmaz.",
+  "12 buyers have this in their cart": "12 alıcının sepetinde",
+  "340 views today": "Bugün 340 görüntüleme",
+  "48 orders this week": "Bu hafta 48 sipariş",
+  "Product activity": "Ürün hareketi",
+  "ID, text and optional icon of each fact, supplied by the host.": "Uygulamanın verdiği her bilginin kimliği, metni ve isteğe bağlı ikonu.",
+  "Milliseconds each message stays; at least 2000.": "Her mesajın kaldığı süre (milisaniye); en az 2000.",
+  "Changes are not announced. Focus, hover, a hidden tab and reduced motion all stop them.": "Değişimler duyurulmaz. Odak, fare, arkadaki sekme ve hareket azaltma değişimi durdurur.",
+  "Only pass numbers your service measured.": "Yalnız servisinizin ölçtüğü sayıları verin."
+}

@@ -1,0 +1,33 @@
+.genux-price-tiers {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: var(--text);
+}
+ul.genux-price-tiers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: var(--space-sm);
+  list-style: none;
+}
+.genux-price-tier {
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  min-width: 0;
+}
+ul.genux-price-tiers > li {
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface);
+  border-inline-start: 3px solid transparent;
+  border-radius: var(--radius);
+}
+ul.genux-price-tiers > li[data-active] {
+  background: var(--soft);
+  border-inline-start-color: var(--primary);
+}
+/* The list gap owns the spacing; page prose margins do not add to it. */
+ul.genux-price-tiers > li {
+  margin: 0;
+}

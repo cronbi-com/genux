@@ -1,0 +1,22 @@
+.genux-drill-heading {
+  margin: 0;
+  font-size: var(--text-large);
+  overflow-wrap: anywhere;
+}
+.genux-drill-heading:focus {
+  outline: none;
+}
+:root[data-input-modality='keyboard'] .genux-drill-heading:focus-visible {
+  color: var(--focus-color);
+}
+.genux-drill-branch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.genux-drill-menu .ant-menu-item {
+  height: auto;
+  min-height: 44px;
+  white-space: normal;
+}

@@ -1,0 +1,79 @@
+.genux-mega-menu {
+  width: 100%;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-mega-menu > ul {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.genux-mega-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  min-height: var(--target-min);
+  padding: 0 var(--space-sm);
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-inline-start: var(--focus-marker) solid transparent;
+  border-radius: var(--radius-sm);
+  transition-property: background-color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+}
+.genux-mega-trigger:hover,
+.genux-mega-trigger[aria-expanded='true'] {
+  background: var(--surface);
+}
+:root[data-input-modality='keyboard'] .genux-mega-trigger:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  border-inline-start-color: var(--focus-color);
+}
+.genux-mega-popup {
+  width: min(720px, calc(100vw - 48px));
+  max-width: none;
+}
+.genux-mega-categories {
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) minmax(0, 3fr);
+  gap: var(--space-lg);
+}
+.genux-mega-categories > :first-child {
+  max-height: min(60vh, 480px);
+  overflow-y: auto;
+}
+.genux-mega-panel {
+  min-width: 0;
+  padding: var(--space-sm);
+  overflow-wrap: anywhere;
+}
+/* A narrow screen uses the drill menu. */
+@media (max-width: 767px) {
+  .genux-mega-menu {
+    display: none;
+  }
+}
+/* Links in a panel read as a menu, not as page prose. */
+.genux-mega-menu li ul {
+  padding: 0;
+  list-style: none;
+}
+/* The list gap owns the spacing; page prose margins do not add to it. */
+.genux-mega-menu > ul > li {
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-mega-trigger {
+    transition: none;
+  }
+}

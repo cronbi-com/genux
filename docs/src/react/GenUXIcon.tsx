@@ -266,6 +266,12 @@ const extraPhosphor = {
   },
 };
 
+/** Every registered name, for pickers and validation. */
+export const genuxIconNames = [
+  ...Object.keys(genux.icons.phosphor.icons),
+  ...Object.keys(extraPhosphor),
+] as readonly GenUXIconName[];
+
 export default function GenUXIcon({
   name,
   library = 'phosphor',

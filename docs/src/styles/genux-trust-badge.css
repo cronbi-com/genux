@@ -1,0 +1,58 @@
+.genux-trust-badge {
+  display: inline-flex;
+  max-width: 100%;
+}
+.genux-trust-badge > button {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-height: var(--target-min);
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: start;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-inline-start: var(--focus-marker) solid transparent;
+}
+:root[data-input-modality='keyboard'] .genux-trust-badge > button:focus-visible {
+  outline: none;
+  border-inline-start-color: var(--focus-color);
+}
+.genux-trust-badge .genux-pill {
+  margin: 0;
+}
+.genux-trust-badge[data-surface='image'] .genux-pill.genux-pill {
+  --pill-bg: var(--panel);
+  --pill-ink: var(--ink);
+  --pill-border: var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}
+.genux-trust-badge-face {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.genux-trust-badge-logo {
+  display: inline-flex;
+  flex: none;
+}
+.genux-trust-badge-logo > :is(svg, img) {
+  width: auto;
+  height: 20px;
+}
+.genux-trust-badge-content {
+  max-width: min(320px, 72vw);
+  font-size: var(--text);
+}
+.genux-trust-badge-photo {
+  display: flex;
+  align-items: end;
+  width: 100%;
+  min-height: 160px;
+  padding: var(--space-md);
+  background: linear-gradient(135deg, #1b2a33, #5b4632);
+  border-radius: var(--radius);
+}

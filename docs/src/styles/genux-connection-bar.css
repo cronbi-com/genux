@@ -1,0 +1,19 @@
+.genux-connection-bar {
+  position: sticky;
+  bottom: calc(var(--connection-offset, 0px) + env(safe-area-inset-bottom));
+  z-index: 800;
+  width: 100%;
+  font-size: var(--text);
+}
+/* An opaque base keeps page text from showing through the tinted alert. */
+.genux-connection-bar .genux-alert {
+  flex-wrap: wrap;
+  background-color: var(--panel);
+}
+.genux-connection-bar .ant-alert-description {
+  margin: 0;
+}
+/* The action moves under the message before the message gets too narrow to read. */
+.genux-connection-bar .ant-alert-section {
+  flex: 1 1 180px;
+}

@@ -1,0 +1,29 @@
+.genux-incoterm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-incoterm > p {
+  margin: 0;
+  max-width: 65ch;
+}
+.genux-incoterm-track {
+  display: grid;
+  gap: 4px;
+}
+.genux-incoterm-line {
+  display: flex;
+  gap: 2px;
+}
+.genux-incoterm-line > span {
+  flex: 1;
+  height: 0;
+  border-block-start: 2px dashed var(--muted);
+}
+.genux-incoterm-line > span[data-seller] {
+  border-block-start: 6px solid var(--primary);
+}

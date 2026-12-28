@@ -1,12 +1,12 @@
 import { useId, useState } from 'react';
 import { useI18n } from './useI18n';
-import { Checkbox, Collapse, Select, type CollapseProps } from 'antd';
-import { toggleCollapseOnSpace } from './keyboard';
+import { Checkbox, Select } from 'antd';
+import GenUXAccordion, { type GenUXAccordionProps } from './GenUXAccordion';
 import { selectedLabel } from './selectedLabel';
 import { TweakerSettings } from './GenUXTweaker';
 import ExamplePreview from './ExamplePreview';
 
-type IconPlacement = NonNullable<CollapseProps['expandIconPlacement']>;
+type IconPlacement = NonNullable<GenUXAccordionProps['expandIconPlacement']>;
 
 export function AccordionExamples() {
   const { t } = useI18n();
@@ -17,7 +17,7 @@ export function AccordionExamples() {
     { value: 'start', label: t('Start') },
     { value: 'end', label: t('End') },
   ];
-  const accordionItems: NonNullable<CollapseProps['items']> = [
+  const accordionItems: NonNullable<GenUXAccordionProps['items']> = [
     {
       key: 'purpose',
       label: t('When to use it?'),
@@ -66,13 +66,13 @@ export function AccordionExamples() {
           />
         </div>
       </TweakerSettings>
-      <div className="pattern-stack" data-demo="accordion" onKeyDownCapture={toggleCollapseOnSpace}>
+      <div className="pattern-stack" data-demo="accordion">
         <section className="example-block" aria-labelledby="accordion-single">
           <h3 className="variant-heading" id="accordion-single">
             {t('One open panel')}
           </h3>
           <ExamplePreview id="accordion-one-open-panel" title={t('One open panel')}>
-            <Collapse
+            <GenUXAccordion
               accordion
               items={accordionItems}
               defaultActiveKey="purpose"
@@ -86,7 +86,7 @@ export function AccordionExamples() {
             {t('Multiple open panels')}
           </h3>
           <ExamplePreview id="accordion-multiple-open-panels" title={t('Multiple open panels')}>
-            <Collapse
+            <GenUXAccordion
               items={accordionItems}
               defaultActiveKey={['purpose', 'keyboard']}
               destroyOnHidden={false}
@@ -99,7 +99,7 @@ export function AccordionExamples() {
             {t('Borderless and transparent')}
           </h3>
           <ExamplePreview id="accordion-borderless" title={t('Borderless and transparent')}>
-            <Collapse
+            <GenUXAccordion
               ghost
               bordered={false}
               items={accordionItems.slice(0, 2)}
@@ -112,7 +112,7 @@ export function AccordionExamples() {
             {t('Disabled panel')}
           </h3>
           <ExamplePreview id="accordion-disabled-panel" title={t('Disabled panel')}>
-            <Collapse
+            <GenUXAccordion
               items={[
                 ...accordionItems.slice(0, 1),
                 {
@@ -131,13 +131,13 @@ export function AccordionExamples() {
             {t('Nested panels')}
           </h3>
           <ExamplePreview id="accordion-nested-panels" title={t('Nested panels')}>
-            <Collapse
+            <GenUXAccordion
               items={[
                 {
                   key: 'settings',
                   label: t('Notification settings'),
                   children: (
-                    <Collapse
+                    <GenUXAccordion
                       bordered={false}
                       items={[
                         {

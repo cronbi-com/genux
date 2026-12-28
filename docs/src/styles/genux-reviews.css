@@ -1,0 +1,122 @@
+.genux-reviews,
+.genux-reviews-list > li,
+.genux-reviews-reply {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  min-width: 0;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-reviews {
+  width: 100%;
+  gap: var(--space-lg);
+  container-type: inline-size;
+}
+.genux-reviews :is(ul, p) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.genux-reviews-summary {
+  display: grid;
+  gap: var(--space-lg);
+}
+.genux-reviews-average > strong {
+  font-size: var(--text-section);
+  font-weight: var(--font-weight-strong, 600);
+}
+.genux-reviews-summary button {
+  display: grid;
+  grid-template-columns: 1ch minmax(0, 1fr) minmax(4ch, auto);
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  min-height: 40px;
+  padding: 0 var(--space-xs);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: inherit;
+  text-align: end;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-inline-start: var(--focus-marker) solid transparent;
+  border-radius: var(--radius-sm);
+  transition-property: background-color;
+  transition-duration: var(--motion-duration-standard);
+  transition-timing-function: var(--motion-easing);
+}
+.genux-reviews-summary button:hover {
+  background: var(--surface);
+}
+.genux-reviews-summary button[aria-pressed='true'] {
+  background: var(--soft);
+  font-weight: var(--font-weight-strong, 600);
+  text-decoration: underline;
+}
+:root[data-input-modality='keyboard'] .genux-reviews-summary button:focus-visible {
+  outline: none;
+  background: var(--focus-bg);
+  border-inline-start-color: var(--focus-color);
+}
+.genux-reviews-bar .ant-progress {
+  margin: 0;
+}
+.genux-reviews-tools,
+.genux-reviews-tools > div,
+.genux-reviews-author {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.genux-reviews-tools {
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.genux-reviews-tools > .ant-select {
+  min-width: 180px;
+}
+.genux-reviews-tools .genux-pill {
+  margin: 0;
+}
+.genux-reviews-author > span:last-child {
+  display: grid;
+}
+.genux-reviews-muted {
+  color: var(--muted);
+}
+.genux-reviews-list {
+  display: grid;
+  gap: var(--space-lg);
+}
+.genux-reviews-list > li {
+  padding-block-start: var(--space-lg);
+  border-block-start: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.genux-reviews-reply {
+  gap: 4px;
+  padding: var(--space-sm) var(--space-md);
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.genux-reviews .genux-image-gallery {
+  max-width: 360px;
+}
+@container (min-width: 560px) {
+  .genux-reviews-summary {
+    grid-template-columns: minmax(160px, 1fr) minmax(0, 2fr);
+    align-items: center;
+  }
+}
+/* The list gap owns the spacing; page prose margins do not add to it. */
+.genux-reviews li {
+  margin: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .genux-reviews-summary button {
+    transition: none;
+  }
+}

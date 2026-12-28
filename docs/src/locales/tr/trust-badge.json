@@ -1,0 +1,19 @@
+{
+  "Trust badge": "Güvence rozeti",
+  "Mark a protected purchase and explain what the protection covers.": "Korumalı alışverişi işaretleyin ve korumanın neyi kapsadığını açıklayın.",
+  "Show a protection the buyer can rely on, next to the action it covers.": "Alıcının güvenebileceği korumayı, ilgili eylemin yanında gösterin.",
+  "Add a description when the promise has conditions.": "Sözün koşulları varsa açıklama ekleyin.",
+  "Badge with an explanation": "Açıklamalı rozet",
+  "Open the badge to read the terms; Escape returns to it.": "Koşulları okumak için rozeti açın; Escape rozete döndürür.",
+  "On an image": "Görsel üstünde",
+  "An opaque face keeps the text readable on a dark photo.": "Opak zemin, koyu fotoğraf üstünde metni okunur tutar.",
+  "Protected payment": "Korumalı ödeme",
+  "The payment reaches the seller after you confirm the delivery.": "Ödeme, siz teslimatı onayladıktan sonra satıcıya geçer.",
+  "Visible name of the protection.": "Korumanın görünen adı.",
+  "Decorative mark supplied by the host.": "Uygulamanın verdiği süsleyici işaret.",
+  "Turns the badge into a button that opens this explanation.": "Rozeti, bu açıklamayı açan bir düğmeye çevirir.",
+  "Use image on top of a photo.": "Fotoğraf üstünde image kullanın.",
+  "The badge is a button only when it opens something.": "Rozet yalnız bir şey açtığında düğmedir.",
+  "Escape closes the explanation and returns the focus to the badge.": "Escape açıklamayı kapatır ve odağı rozete döndürür.",
+  "The host owns the promise and its legal text.": "Söz ve hukuki metni uygulamaya aittir."
+}

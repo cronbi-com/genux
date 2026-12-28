@@ -119,6 +119,40 @@ import systemNotificationDocs from './system-notification.json';
 import chartShareDocs from './chart-share.json';
 import chartNestDocs from './chart-nest.json';
 import chartRelationDocs from './chart-relation.json';
+import priceDocs from './price.json';
+import maskedValueDocs from './masked-value.json';
+import rankBadgeDocs from './rank-badge.json';
+import socialProofDocs from './social-proof.json';
+import trustBadgeDocs from './trust-badge.json';
+import slaIndicatorDocs from './sla-indicator.json';
+import smsMeterDocs from './sms-meter.json';
+import incotermTimelineDocs from './incoterm-timeline.json';
+import socialLoginDocs from './social-login.json';
+import commerceCardDocs from './commerce-card.json';
+import reviewsDocs from './reviews.json';
+import searchPreviewDocs from './search-preview.json';
+import sharePreviewDocs from './share-preview.json';
+import notificationPreviewDocs from './notification-preview.json';
+import layoutPickerDocs from './layout-picker.json';
+import iconPickerDocs from './icon-picker.json';
+import commandSearchDocs from './command-search.json';
+import accountSwitcherDocs from './account-switcher.json';
+import regionSelectorDocs from './region-selector.json';
+import consentBannerDocs from './consent-banner.json';
+import readConsentDocs from './read-consent.json';
+import connectionBarDocs from './connection-bar.json';
+import bottomBarDocs from './bottom-bar.json';
+import drillMenuDocs from './drill-menu.json';
+import megaMenuDocs from './mega-menu.json';
+import priceTiersDocs from './price-tiers.json';
+import orderPanelDocs from './order-panel.json';
+import cartGroupDocs from './cart-group.json';
+import filterPanelDocs from './filter-panel.json';
+import questionListDocs from './question-list.json';
+import variableListDocs from './variable-list.json';
+import variantWizardDocs from './variant-wizard.json';
+import scanInputDocs from './scan-input.json';
+import csvImportDocs from './csv-import.json';
 import componentsOverview from './components-overview.json';
 
 const messages: Readonly<Record<string, string>> = {
@@ -159,6 +193,40 @@ const messages: Readonly<Record<string, string>> = {
   ...chartShareDocs,
   ...chartNestDocs,
   ...chartRelationDocs,
+  ...priceDocs,
+  ...maskedValueDocs,
+  ...rankBadgeDocs,
+  ...socialProofDocs,
+  ...trustBadgeDocs,
+  ...slaIndicatorDocs,
+  ...smsMeterDocs,
+  ...incotermTimelineDocs,
+  ...socialLoginDocs,
+  ...commerceCardDocs,
+  ...reviewsDocs,
+  ...searchPreviewDocs,
+  ...sharePreviewDocs,
+  ...notificationPreviewDocs,
+  ...layoutPickerDocs,
+  ...iconPickerDocs,
+  ...commandSearchDocs,
+  ...accountSwitcherDocs,
+  ...regionSelectorDocs,
+  ...consentBannerDocs,
+  ...readConsentDocs,
+  ...connectionBarDocs,
+  ...bottomBarDocs,
+  ...drillMenuDocs,
+  ...megaMenuDocs,
+  ...priceTiersDocs,
+  ...orderPanelDocs,
+  ...cartGroupDocs,
+  ...filterPanelDocs,
+  ...questionListDocs,
+  ...variableListDocs,
+  ...variantWizardDocs,
+  ...scanInputDocs,
+  ...csvImportDocs,
   ...componentsOverview,
   ...exampleOptions,
   ...fabDocs,

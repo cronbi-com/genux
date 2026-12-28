@@ -174,6 +174,144 @@ export const componentRoutes: Readonly<Record<string, ComponentRoute>> = {
   sankey: route('SankeyDemo', 'default', 'genux-chart-relation'),
   venn: route('VennDemo', 'default', 'genux-chart-relation'),
   'word-cloud': route('WordCloudDemo', 'default', 'genux-chart-relation'),
+  price: route('PriceDemo', 'default', 'genux-price'),
+  'masked-value': route('MaskedValueDemo', 'default', 'genux-masked-value genux-status'),
+  'rank-badge': route('RankBadgeDemo', 'default', 'genux-rank-badge'),
+  'social-proof': route('SocialProofDemo', 'default', 'genux-social-proof'),
+  'trust-badge': route('TrustBadgeDemo', 'default', 'genux-trust-badge'),
+  'sla-indicator': route(
+    'SlaIndicatorDemo',
+    'default',
+    'genux-statistic genux-status genux-sla-indicator',
+  ),
+  'sms-meter': route('SmsMeterDemo', 'default', 'genux-sms-meter'),
+  'incoterm-timeline': route(
+    'IncotermTimelineDemo',
+    'default',
+    'genux-steps genux-incoterm-timeline',
+  ),
+  'social-login': route('SocialLoginDemo', 'default', 'genux-social-login'),
+  'commerce-card': route(
+    'CommerceCardDemo',
+    'default',
+    'genux-card genux-price genux-commerce-card',
+  ),
+  reviews: route(
+    'ReviewsDemo',
+    'default',
+    'genux-flex data-entry-catalog genux-rate genux-avatar genux-media genux-feedback genux-image genux-reviews',
+  ),
+  'search-preview': route(
+    'SearchPreviewDemo',
+    'default',
+    'genux-card genux-typography genux-search-result',
+  ),
+  'share-preview': route(
+    'SharePreviewDemo',
+    'default',
+    'genux-card genux-media genux-feedback genux-image genux-share-card',
+  ),
+  'notification-preview': route(
+    'NotificationPreviewDemo',
+    'default',
+    'genux-card genux-feedback genux-badge genux-tabs data-entry-catalog genux-message-view',
+  ),
+  'layout-picker': route(
+    'LayoutPickerDemo',
+    'default',
+    'data-entry-catalog genux-selection-variants genux-layout-picker',
+  ),
+  'icon-picker': route(
+    'IconPickerDemo',
+    'default',
+    'data-entry-catalog genux-status genux-icon-picker',
+  ),
+  'command-search': route(
+    'CommandSearchDemo',
+    'default',
+    'genux-flex data-entry-catalog genux-feedback genux-command-search',
+  ),
+  'account-switcher': route(
+    'AccountSwitcherDemo',
+    'default',
+    'genux-dropdown genux-avatar genux-account-switcher',
+  ),
+  'region-selector': route(
+    'RegionSelectorDemo',
+    'default',
+    'genux-flex data-entry-catalog genux-feedback genux-region-selector',
+  ),
+  'consent-banner': route(
+    'ConsentBannerDemo',
+    'default',
+    'genux-flex data-entry-catalog genux-selection-variants genux-consent-banner',
+  ),
+  'read-consent': route(
+    'ReadConsentDemo',
+    'default',
+    'data-entry-catalog genux-selection-variants genux-feedback genux-read-consent',
+  ),
+  'connection-bar': route(
+    'ConnectionBarDemo',
+    'default',
+    'genux-flex genux-feedback genux-connection-bar',
+  ),
+  'bottom-bar': route('BottomBarDemo', 'default', 'genux-badge genux-flex genux-bottom-bar'),
+  'drill-menu': route(
+    'DrillMenuDemo',
+    'default',
+    'genux-flex genux-badge genux-menu genux-drill-menu',
+  ),
+  'mega-menu': route(
+    'MegaMenuDemo',
+    'default',
+    'genux-badge genux-menu genux-status genux-mega-menu',
+  ),
+  'price-tiers': route(
+    'PriceTiersDemo',
+    'default',
+    'genux-flex data-entry-catalog genux-selection-variants genux-price genux-price-tiers',
+  ),
+  'order-panel': route(
+    'OrderPanelDemo',
+    'default',
+    'genux-flex data-entry-catalog genux-card genux-price genux-order-panel',
+  ),
+  'cart-group': route(
+    'CartGroupDemo',
+    'default',
+    'data-entry-catalog genux-selection-variants genux-card genux-commerce-card genux-price genux-cart-group',
+  ),
+  'filter-panel': route(
+    'FilterPanelDemo',
+    'default',
+    'genux-flex slider data-entry-catalog genux-selection-variants genux-tree genux-filter-panel',
+  ),
+  'question-list': route(
+    'QuestionListDemo',
+    'default',
+    'data-entry-catalog genux-feedback genux-question-list',
+  ),
+  'variable-list': route(
+    'VariableListDemo',
+    'default',
+    'genux-flex genux-feedback data-entry-catalog genux-variable-list',
+  ),
+  'variant-wizard': route(
+    'VariantWizardDemo',
+    'default',
+    'genux-flex data-entry-catalog genux-steps genux-feedback genux-variant-wizard',
+  ),
+  'scan-input': route(
+    'ScanInputDemo',
+    'default',
+    'genux-flex data-entry-catalog genux-feedback genux-scan-input',
+  ),
+  'csv-import': route(
+    'CsvImportDemo',
+    'default',
+    'genux-flex data-entry-catalog genux-upload genux-steps genux-feedback genux-csv-import',
+  ),
 };
 
 /** Name the island is imported under: the export, or the module's file name for a default. */

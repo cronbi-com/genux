@@ -1,0 +1,17 @@
+.genux-demo .genux-share-preview.genux-card-native.ant-card {
+  width: 100%;
+  max-width: 500px;
+}
+.genux-share-preview .genux-card-media-slot {
+  order: -1;
+}
+.genux-share-preview .genux-card-media-slot > p {
+  margin-block-start: var(--space-xs);
+  color: var(--muted);
+}
+.genux-share-preview .genux-media .genux-media-frame {
+  aspect-ratio: 1.91;
+}
+.genux-share-preview .genux-card-content:empty {
+  display: none;
+}

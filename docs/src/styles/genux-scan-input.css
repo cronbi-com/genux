@@ -1,0 +1,24 @@
+.genux-scan-input {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-sm);
+  width: 100%;
+  max-width: 480px;
+  color: var(--ink);
+  font-size: var(--text);
+}
+.genux-scan-head,
+.genux-scan-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-xs) var(--space-sm);
+}
+.genux-scan-head {
+  justify-content: space-between;
+}
+.genux-scan-head .genux-pill {
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
